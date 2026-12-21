@@ -1,29 +1,37 @@
 name = "chinamednav"
+main = "src/worker.js"
 compatibility_date = "2025-01-01"
-pages_build_output_dir = "dist"
+
+# ---------------------------------------------------------------------------
+# Static assets — the build output of `node build.mjs`
+# `not_found_handling = "404-page"` serves dist/404.html for unknown paths.
+# ---------------------------------------------------------------------------
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
 
 # ---------------------------------------------------------------------------
 # Non-secret variables. Secrets go in the Cloudflare dashboard
-# (Settings → Environment variables), never in this file.
+# (Settings → Variables and Secrets), never in this file.
 # ---------------------------------------------------------------------------
 [vars]
 # Inbox that receives case evaluation requests (must be a verified Email Routing destination)
 TO_EMAIL = "contact@yourdomain.com"
 # Sender address — must be on a domain with Email Routing enabled
 FROM_EMAIL = "inquiry@yourdomain.com"
-# Optional: restrict the form endpoint to your production origin
-ALLOWED_ORIGIN = "https://www.chinamednav.com"
+
+# Optional: restrict the form endpoint to your production origin.
+# Leave commented out until the custom domain is live, otherwise submissions
+# from the *.workers.dev preview URL are rejected with 403.
+# ALLOWED_ORIGIN = "https://www.chinamednav.com"
 
 # ---------------------------------------------------------------------------
 # Email binding
 # ---------------------------------------------------------------------------
-# The `send_email` binding for Cloudflare Pages cannot be declared in
-# wrangler.toml — add it in the dashboard:
-#   Workers & Pages → chinamednav → Settings → Functions → Email bindings
-#     Binding name : SEND_EMAIL
-#     Destination  : contact@yourdomain.com
-#
-# For a standalone Worker deployment (instead of Pages), uncomment:
+# Uncomment after enabling Cloudflare Email Routing for your domain and
+# creating the destination address. Without this binding the form still works
+# but falls back to RESEND_API_KEY, and returns 500 if neither is configured.
 #
 # [[send_email]]
 # name = "SEND_EMAIL"

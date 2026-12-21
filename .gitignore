@@ -1,0 +1,10 @@
+# build output
+dist/
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db

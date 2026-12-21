@@ -2,7 +2,7 @@
 
 International medical travel coordination site — a static, conversion-focused trust site for overseas patients seeking treatment at China's top-tier tertiary hospitals and JCI-accredited international hospitals.
 
-**Stack:** plain Node build script (zero dependencies) → static HTML → Cloudflare Pages + Cloudflare Pages Functions. No servers, no databases, no payment gateways. Everything runs on Cloudflare's free tier.
+**Stack:** plain Node build script (zero dependencies) → static HTML → **Cloudflare Workers with static assets** (one Worker serves the site and handles the form). No servers, no databases, no payment gateways. Everything runs on Cloudflare's free tier.
 
 ---
 
@@ -12,12 +12,9 @@ International medical travel coordination site — a static, conversion-focused 
 chinamednav/
 ├── build.mjs                     # static site generator + SEO/structure checks
 ├── package.json
-├── wrangler.toml                 # Cloudflare Pages config (non-secret vars)
+├── wrangler.toml                 # Worker config: entry point, assets, vars, bindings
 ├── README.md
 ├── .gitignore
-│
-├── functions/
-│   └── api/inquiry.js            # POST /api/inquiry — validation + email forwarding
 │
 ├── public/                       # copied verbatim into dist/
 │   └── assets/
@@ -26,6 +23,8 @@ chinamednav/
 │       └── img/{favicon.svg, og-cover.svg}
 │
 ├── src/
+│   ├── worker.js                 # Worker entry point (routing: /api/inquiry + assets)
+│   ├── inquiry.js                # POST /api/inquiry — validation + email forwarding
 │   ├── site.config.mjs           # brand, domain, contacts, routes, verification tokens
 │   ├── content/
 │   │   ├── en.js                 # all English copy
@@ -58,7 +57,9 @@ Every route exists in three languages with reciprocal `hreflang` (including `x-d
 
 ---
 
-## 2. Deploy to Cloudflare Pages (free)
+## 2. Deploy to Cloudflare Workers (free)
+
+This project is a **Worker with static assets**: `src/worker.js` handles `POST /api/inquiry` and delegates everything else to the files in `dist/`. The `wrangler.toml` already declares `main`, `[assets]` and `pages_build_output_dir` is **not** used.
 
 ### 2.1 Push to GitHub
 
@@ -74,24 +75,25 @@ git push -u origin main
 
 ### 2.2 Connect the repository
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Import a repository** (Workers Builds).
 2. Authorize GitHub and pick the `chinamednav` repository.
 3. Build settings:
 
    | Setting | Value |
    | --- | --- |
-   | Framework preset | None |
-   | Build command | `node build.mjs` |
-   | Build output directory | `dist` |
+   | Build command | `npm run build` |
+   | Deploy command | `npx wrangler deploy` |
    | Root directory | `/` |
 
 4. Click **Save and Deploy**. The first build takes about a minute.
 
-Every push to `main` redeploys automatically. Pull requests get preview URLs.
+Every push to `main` redeploys automatically.
+
+> If your build fails with `Missing entry-point to Worker script or to assets directory`, the project is missing `main` / `[assets]` in `wrangler.toml` — this repository already includes both.
 
 ### 2.3 Attach your domain
 
-**Workers & Pages → your project → Custom domains → Set up a custom domain**, then add the CNAME record Cloudflare shows you. SSL is provisioned automatically.
+**Workers & Pages → your project → Settings → Domains & Routes → Add → Custom domain**, then add the CNAME record Cloudflare shows you. SSL is provisioned automatically.
 
 > After attaching a domain, update `origin` in `src/site.config.mjs` and redeploy — canonical URLs, `hreflang`, sitemap and `llms.txt` all derive from it.
 
@@ -100,21 +102,21 @@ Every push to `main` redeploys automatically. Pull requests get preview URLs.
 ```bash
 npm install -g wrangler
 npm run build
-npx wrangler pages deploy dist --project-name=chinamednav
+npx wrangler deploy
 ```
 
 ### 2.5 Local preview
 
 ```bash
 npm run build
-npx wrangler pages dev dist        # http://localhost:8788
+npx wrangler dev              # http://localhost:8787
 ```
 
 ---
 
 ## 3. Email forwarding for the inquiry form
 
-The form posts JSON to `/api/inquiry`. The Pages Function validates it, rejects bots, and emails you.
+The form posts JSON to `/api/inquiry`. The Worker validates it, rejects bots, and emails you.
 
 ### 3.1 Enable Cloudflare Email Routing
 
@@ -122,31 +124,27 @@ The form posts JSON to `/api/inquiry`. The Pages Function validates it, rejects 
 2. **Destination addresses** → add `contact@yourdomain.com` (or your real inbox) → click the verification link in the email you receive.
 3. **Routing rules** → create a rule so that `contact@yourdomain.com` delivers to your verified destination.
 
-### 3.2 Bind email sending to the Pages project
+### 3.2 Bind email sending to the Worker
 
-1. **Workers & Pages → chinamednav → Settings → Functions**.
-2. Scroll to **Email bindings** (some accounts show this under *Bindings*) → **Add**.
-3. Fill in:
+Uncomment the block at the bottom of `wrangler.toml` and set your real destination address:
 
-   | Field | Value |
-   | --- | --- |
-   | Binding name | `SEND_EMAIL` |
-   | Type | `send_email` |
-   | Destination address | `contact@yourdomain.com` |
+```toml
+[[send_email]]
+name = "SEND_EMAIL"
+destination_address = "contact@yourdomain.com"
+```
 
-4. Save. `functions/api/inquiry.js` picks the binding up automatically as `env.SEND_EMAIL`.
-
-> The Pages `send_email` binding must be created in the dashboard — it cannot be declared in `wrangler.toml`. A commented example for a standalone Worker deployment is included in `wrangler.toml`.
+Then redeploy. `src/inquiry.js` picks the binding up automatically as `env.SEND_EMAIL`.
 
 ### 3.3 Environment variables
 
-**Settings → Environment variables → Add** (Production):
+Already set as placeholders in `wrangler.toml` under `[vars]` — replace them with your real addresses. Secrets go in **Settings → Variables and Secrets**:
 
 | Variable | Value | Required |
 | --- | --- | --- |
 | `TO_EMAIL` | `contact@yourdomain.com` | Yes |
 | `FROM_EMAIL` | `inquiry@yourdomain.com` | Yes |
-| `ALLOWED_ORIGIN` | `https://www.chinamednav.com` | Recommended |
+| `ALLOWED_ORIGIN` | `https://www.chinamednav.com` | Optional — leave commented until the custom domain is live, otherwise submissions from the `*.workers.dev` URL are rejected with 403 |
 | `TURNSTILE_SECRET_KEY` | *(secret)* | Optional |
 | `RESEND_API_KEY` | *(secret)* | Optional fallback |
 
@@ -154,7 +152,7 @@ The form posts JSON to `/api/inquiry`. The Pages Function validates it, rejects 
 
 ### 3.4 Anti-spam
 
-Already implemented in `functions/api/inquiry.js`:
+Already implemented in `src/inquiry.js`:
 
 - **Honeypot** — a hidden `website` field; any non-empty value gets a fake `200`.
 - **Rate limiting** — 5 requests per IP per 10 minutes, in memory. For durable limits, bind a KV namespace (commented block in `wrangler.toml`).
@@ -164,7 +162,7 @@ Already implemented in `functions/api/inquiry.js`:
 
 ### 3.5 Test the form
 
-Submit the form on your preview URL, then check the Cloudflare **Logs** tab for the Pages Function. You should receive an email with the case details and a `Reply-To` set to the patient's address.
+Submit the form on your deployed URL, then check the Cloudflare **Logs** tab for the Worker. You should receive an email with the case details and a `Reply-To` set to the patient's address.
 
 If delivery fails, the visitor sees a fallback panel offering direct email and WhatsApp links — the lead is never silently lost.
 
@@ -212,8 +210,8 @@ Then `npm run build` (or just push — Cloudflare rebuilds).
 ### Email & form
 
 - [ ] Email Routing enabled and destination address verified.
-- [ ] `SEND_EMAIL` binding added to the Pages project.
-- [ ] `TO_EMAIL`, `FROM_EMAIL`, `ALLOWED_ORIGIN` set for Production.
+- [ ] `[[send_email]]` binding uncommented in `wrangler.toml` and redeployed.
+- [ ] `TO_EMAIL`, `FROM_EMAIL` set to real addresses; `ALLOWED_ORIGIN` uncommented only after the custom domain is live.
 - [ ] Submit a real test inquiry from each language version; confirm the email arrives and `Reply-To` is correct.
 - [ ] Submit with the honeypot filled (via DevTools) and confirm a `200` with no email sent.
 - [ ] Optionally enable Turnstile and confirm the widget renders.
