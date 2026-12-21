@@ -15,7 +15,7 @@ import en from './src/content/en.js';
 import zh from './src/content/zh.js';
 import es from './src/content/es.js';
 import { layout, breadcrumbSchema, breadcrumbNav } from './src/lib/layout.mjs';
-import { renderHome, renderGuide, renderCity, renderIndependence, renderLegal } from './src/lib/pages.mjs';
+import { renderHome, renderGuide, renderCity, renderIndependence, renderAbout, renderContact, renderLegal } from './src/lib/pages.mjs';
 import { renderError } from './src/lib/errors.mjs';
 import { faqSchema, jsonLd } from './src/lib/html.mjs';
 
@@ -38,6 +38,8 @@ const BODIES = {
   'city-beijing': (l, c) => renderCity(l, c, 'beijing'),
   'city-guangzhou': (l, c) => renderCity(l, c, 'guangzhou'),
   independence: (l, c) => renderIndependence(l, c),
+  about: (l, c) => renderAbout(l, c),
+  contact: (l, c) => renderContact(l, c),
   privacy: (l, c) => renderLegal(l, c, 'privacy'),
   terms: (l, c) => renderLegal(l, c, 'terms'),
   disclaimer: (l, c) => renderLegal(l, c, 'disclaimer'),
@@ -70,6 +72,14 @@ const CRUMBS = {
   independence: (c) => [
     { key: 'home', name: c.common.breadcrumbHome },
     { key: 'independence', name: c.nav.pricing }
+  ],
+  about: (c) => [
+    { key: 'home', name: c.common.breadcrumbHome },
+    { key: 'about', name: c.nav.about }
+  ],
+  contact: (c) => [
+    { key: 'home', name: c.common.breadcrumbHome },
+    { key: 'contact', name: c.nav.contact }
   ],
   privacy: (c) => [
     { key: 'home', name: c.common.breadcrumbHome },
@@ -118,6 +128,42 @@ function extraSchema(key, lang, c) {
   if (key === 'city-beijing') out.push(faqSchema(c.cities.beijing.faq));
   if (key === 'city-guangzhou') out.push(faqSchema(c.cities.guangzhou.faq));
   if (key === 'independence') out.push(faqSchema(c.independence.faq));
+  if (key === 'about') {
+    out.push({
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: c.about.h1,
+      description: c.meta.about.description,
+      inLanguage: LANG_META[lang].htmlLang,
+      url: routeUrl('about', lang),
+      mainEntity: { '@id': `${SITE.origin}/#organization` }
+    });
+    out.push(faqSchema(c.about.faq));
+  }
+  if (key === 'contact') {
+    out.push({
+      '@context': 'https://schema.org',
+      '@type': 'ContactPage',
+      name: c.contact.h1,
+      description: c.meta.contact.description,
+      inLanguage: LANG_META[lang].htmlLang,
+      url: routeUrl('contact', lang),
+      mainEntity: {
+        '@type': 'Organization',
+        '@id': `${SITE.origin}/#organization`,
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            contactType: 'customer service',
+            email: SITE.email,
+            telephone: SITE.whatsappDisplay,
+            availableLanguage: ['en', 'zh-Hans', 'es'],
+            areaServed: 'Worldwide'
+          }
+        ]
+      }
+    });
+  }
   if (key.startsWith('guide-') || key.startsWith('city-')) {
     out.push({
       '@context': 'https://schema.org',
@@ -186,7 +232,7 @@ function buildPages() {
         content: c,
         body: bodyWithCrumbs,
         schema: extraSchema(route.key, lang, c),
-        ogType: route.key === 'home' ? 'website' : 'article'
+        ogType: route.key === 'home' || route.key === 'about' || route.key === 'contact' ? 'website' : 'article'
       });
 
       const rel = fileFor(route.key, lang);
@@ -223,7 +269,7 @@ function buildSitemap() {
     <loc>${routeUrl(route.key, l)}</loc>
     <lastmod>${SITE.lastmod}</lastmod>
     <changefreq>${route.key === 'home' ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${route.key === 'home' ? '1.0' : route.key.startsWith('city-') || route.key.startsWith('guide-') ? '0.8' : '0.6'}</priority>
+    <priority>${route.key === 'home' ? '1.0' : route.key.startsWith('city-') || route.key.startsWith('guide-') ? '0.8' : route.key === 'about' || route.key === 'contact' ? '0.7' : '0.6'}</priority>
 ${alternates}
   </url>`
     ).join('\n');
@@ -282,7 +328,7 @@ function buildLlms() {
 > Independent medical travel coordination for international patients seeking treatment at China's top-tier tertiary hospitals (Grade A, Class 3) and JCI-accredited international hospitals. ${SITE.name} is NOT a healthcare provider, does not practice medicine, and takes no referral commissions from hospitals.
 
 ## What we do
-- Free initial case evaluation within 24–48 hours.
+- Free initial case evaluation within 2–12 hours.
 - Medical record translation and written hospital pre-review ($99–$299).
 - Appointment scheduling, medical visa documentation support (visa-free entry, 240-hour transit exemption, S2 medical visa).
 - On-the-ground accompaniment, medical interpretation, English-labeled medication instructions.
@@ -315,6 +361,8 @@ ${guide('home')}
 ${guide('guide-costs')}
 ${guide('guide-visa')}
 ${guide('independence')}
+${guide('about')}
+${guide('contact')}
 ${guide('privacy')}
 ${guide('terms')}
 ${guide('disclaimer')}

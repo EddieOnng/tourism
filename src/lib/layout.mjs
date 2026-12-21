@@ -183,6 +183,8 @@ ${LANGS.filter((l) => l !== lang)
           <li><a href="${routePath('guide-costs', lang)}">${esc(n.guides)}</a></li>
           <li><a href="${routePath('city-shanghai', lang)}">${esc(n.cities)}</a></li>
           <li><a href="${routePath('independence', lang)}">${esc(n.pricing)}</a></li>
+          <li><a href="${routePath('about', lang)}">${esc(n.about)}</a></li>
+          <li><a href="${routePath('contact', lang)}">${esc(n.contact)}</a></li>
         </ul>
         <div class="nav-cta">
           <div class="lang-switch" role="group" aria-label="${esc(c.languageSwitch)}">
@@ -235,6 +237,8 @@ ${body}
         <nav class="footer-col" aria-label="${esc(content.footer.colCompany)}">
           <h2 class="footer-heading">${esc(content.footer.colCompany)}</h2>
           <ul>
+            <li><a href="${routePath('about', lang)}">${esc(n.about)}</a></li>
+            <li><a href="${routePath('contact', lang)}">${esc(n.contact)}</a></li>
             <li><a href="${routePath('privacy', lang)}">${esc(n.privacy)}</a></li>
             <li><a href="${routePath('terms', lang)}">${esc(n.terms)}</a></li>
             <li><a href="${routePath('disclaimer', lang)}">${esc(n.disclaimer)}</a></li>

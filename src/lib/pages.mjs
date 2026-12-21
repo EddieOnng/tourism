@@ -551,6 +551,221 @@ ${ctaBand(lang, content)}
 }
 
 /* ------------------------------------------------------------------ */
+/* About us                                                            */
+/* ------------------------------------------------------------------ */
+
+export function renderAbout(lang, content) {
+  const a = content.about;
+
+  const pillars = a.pillars.items
+    .map(
+      (it) => `            <article class="card">
+              <h3>${esc(it.title)}</h3>
+              <p>${esc(it.desc)}</p>
+            </article>`
+    )
+    .join('\n');
+
+  const stats = a.stats
+    .map((s) => `            <li><strong>${esc(s.v)}</strong><span>${esc(s.k)}</span></li>`)
+    .join('\n');
+
+  const vmv = a.vmv.items
+    .map((it) => {
+      const values = it.values
+        ? `\n              <ul class="value-list">\n${it.values
+            .map((v) => `                <li>${esc(v)}</li>`)
+            .join('\n')}\n              </ul>`
+        : '';
+      return `            <article class="card">
+              <p class="card-kicker">${esc(it.label)}</p>
+              <h3>${esc(it.title)}</h3>
+              ${it.desc ? `<p>${esc(it.desc)}</p>` : ''}${values}
+            </article>`;
+    })
+    .join('\n');
+
+  const list = (items) => items.map((i) => `                <li>${esc(i)}</li>`).join('\n');
+
+  return `    <article class="page">
+      <header class="page-hero">
+        <div class="container narrow">
+          <p class="eyebrow">${esc(a.eyebrow)}</p>
+          <h1>${esc(a.h1)}</h1>
+          <p class="hero-lead">${esc(a.lead)}</p>
+        </div>
+      </header>
+
+      <div class="container page-body">
+        <div class="page-layout">
+          <div class="page-main">
+            <section class="prose-section" id="${esc(slugify(a.story.h2))}">
+              <h2>${esc(a.story.h2)}</h2>
+              ${paragraphs(a.story.p, 'prose-p')}
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <section class="section section-alt" id="commitments">
+        <div class="container">
+          <header class="section-head">
+            <h2>${esc(a.pillars.h2)}</h2>
+            <p class="lead">${esc(a.pillars.sub)}</p>
+          </header>
+          <div class="card-grid card-grid-3">
+${pillars}
+          </div>
+          <ul class="stat-row">
+${stats}
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="vision">
+        <div class="container">
+          <header class="section-head">
+            <h2>${esc(a.vmv.h2)}</h2>
+            <p class="lead">${esc(a.vmv.sub)}</p>
+          </header>
+          <div class="card-grid card-grid-3">
+${vmv}
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="scope">
+        <div class="container">
+          <header class="section-head">
+            <h2>${esc(a.scope.h2)}</h2>
+          </header>
+          <div class="dual-grid">
+            <div class="card dual-card">
+              <h3>${esc(a.scope.doTitle)}</h3>
+              <ul>
+${list(a.scope.doList)}
+              </ul>
+            </div>
+            <div class="card dual-card dual-card-restricted">
+              <h3>${esc(a.scope.dontTitle)}</h3>
+              <ul>
+${list(a.scope.dontList)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container narrow">
+          <h2>${esc(content.home.faq.heading)}</h2>
+          ${faqBlock(a.faq)}
+${relatedLinks(lang, content, a.related)}
+        </div>
+      </section>
+    </article>
+${ctaBand(lang, content)}
+`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Contact us                                                          */
+/* ------------------------------------------------------------------ */
+
+export function renderContact(lang, content) {
+  const k = content.contact;
+  const c = content.common;
+
+  const channelValue = (key) => {
+    if (key === 'email') {
+      return `<a class="channel-value" href="mailto:${SITE.email}">${SITE.email}</a>`;
+    }
+    if (key === 'whatsapp') {
+      return `<a class="channel-value" href="${waHref(content)}" rel="noopener noreferrer" target="_blank">WhatsApp ${SITE.whatsappDisplay}</a>`;
+    }
+    return `<a class="channel-value" href="#contact-form">${esc(c.freeEval)}</a>`;
+  };
+
+  const channels = k.channels.items
+    .map(
+      (it) => `            <article class="card channel-card">
+              <h3>${esc(it.title)}</h3>
+              ${channelValue(it.key)}
+              <p>${esc(it.desc)}</p>
+            </article>`
+    )
+    .join('\n');
+
+  const desks = k.desks.items
+    .map((d) => {
+      const link = d.slug
+        ? `\n              <a class="card-link" href="${routePath(d.slug, lang)}">${esc(c.readMore)}<span class="arrow" aria-hidden="true">→</span></a>`
+        : '';
+      return `            <article class="card">
+              <h3>${esc(d.name)}</h3>
+              <dl class="desk-meta">
+                <div><dt>${esc(k.deskLabels.coverage)}</dt><dd>${esc(d.coverage)}</dd></div>
+                <div><dt>${esc(k.deskLabels.languages)}</dt><dd>${esc(d.langs)}</dd></div>
+              </dl>${link}
+            </article>`;
+    })
+    .join('\n');
+
+  return `    <article class="page">
+      <header class="page-hero">
+        <div class="container narrow">
+          <p class="eyebrow">${esc(k.eyebrow)}</p>
+          <h1>${esc(k.h1)}</h1>
+          <p class="hero-lead">${esc(k.lead)}</p>
+        </div>
+      </header>
+
+      <section class="section" id="channels">
+        <div class="container">
+          <header class="section-head">
+            <h2>${esc(k.channels.h2)}</h2>
+            <p class="lead">${esc(k.channels.sub)}</p>
+          </header>
+          <div class="card-grid card-grid-3">
+${channels}
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="desks">
+        <div class="container">
+          <header class="section-head">
+            <h2>${esc(k.desks.h2)}</h2>
+            <p class="lead">${esc(k.desks.sub)}</p>
+          </header>
+          <div class="card-grid card-grid-3">
+${desks}
+          </div>
+          <p class="callout">${esc(k.desks.note)}</p>
+        </div>
+      </section>
+
+      <section class="section" id="prepare">
+        <div class="container narrow">
+          <header class="section-head">
+            <h2>${esc(k.prepare.h2)}</h2>
+            <p class="lead">${esc(k.prepare.sub)}</p>
+          </header>
+          ${bullets(k.prepare.ul)}
+          <p class="callout">${esc(k.prepare.note)}</p>
+
+          <h2 class="section-subhead">${esc(k.hours.h2)}</h2>
+          ${table(k.hours.table)}
+          <p class="callout">${esc(k.scopeNote)}</p>
+        </div>
+      </section>
+
+${renderForm(lang, content, 'contact-form')}
+    </article>
+`;
+}
+
+/* ------------------------------------------------------------------ */
 /* Legal pages                                                         */
 /* ------------------------------------------------------------------ */
 

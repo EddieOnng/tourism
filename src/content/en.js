@@ -10,7 +10,7 @@ export default {
     home: {
       title: 'China Medical Tourism: Free Case Review & Top Hospitals',
       description:
-        'Independent coordination for treatment at China\'s top tertiary and JCI-accredited hospitals. Free case review in 24-48 hours, with clear fees.'
+        'Independent coordination for treatment at China\'s top tertiary and JCI-accredited hospitals. Free case review in 2-12 hours, with clear fees.'
     },
     'guide-costs': {
       title: 'China Medical Tourism Costs vs. US & Europe (2026 Guide)',
@@ -42,6 +42,16 @@ export default {
       description:
         'How ChinaMedNav is paid, why we refuse hospital referral commissions, and what our coordination fee covers. We are not a medical provider or a hospital agent.'
     },
+    about: {
+      title: 'About ChinaMedNav: Independent Medical Travel Coordination',
+      description:
+        'Who ChinaMedNav is, how our coordination desk works, and why we refuse hospital referral commissions. Independent medical travel coordination, not a provider.'
+    },
+    contact: {
+      title: 'Contact ChinaMedNav: Talk to a Medical Travel Coordinator',
+      description:
+        'Reach a coordinator by email, WhatsApp or the free case evaluation form. Written reply within 2-12 hours, with coordination desks in five Chinese medical hubs.'
+    },
     privacy: {
       title: 'Privacy Policy: How We Handle Your Health Inquiry Data',
       description:
@@ -70,6 +80,8 @@ export default {
     guides: 'Guides',
     cities: 'Cities',
     pricing: 'Pricing & Independence',
+    about: 'About Us',
+    contact: 'Contact Us',
     privacy: 'Privacy',
     terms: 'Terms',
     disclaimer: 'Disclaimer',
@@ -100,7 +112,7 @@ export default {
 
   trust: {
     hospitals: '20+ Partnered Top-Tier Hospitals',
-    response: '24–48h Triage Response',
+    response: '2–12h Triage Response',
     prep: '12–21 Days Avg. Preparation',
     billing: 'Direct Hospital Billing'
   },
@@ -242,8 +254,8 @@ export default {
         },
         {
           n: '02',
-          title: 'Human triage in 24–48 hours',
-          time: '24–48 hours',
+          title: 'Human triage in 2–12 hours',
+          time: '2–12 hours',
           desc: 'A coordinator with medical translation training reviews your case, identifies the right specialty and city, and tells you honestly if we cannot help.'
         },
         {
@@ -336,7 +348,7 @@ export default {
 
   form: {
     heading: 'Free case evaluation',
-    sub: 'A coordinator replies within 24–48 hours with a realistic assessment — including an honest "this is not the right destination for you" when that is the truth.',
+    sub: 'A coordinator replies within 2–12 hours with a realistic assessment — including an honest "this is not the right destination for you" when that is the truth.',
     fields: {
       name: 'Full name',
       email: 'Email address',
@@ -389,7 +401,7 @@ export default {
     },
     success: {
       title: 'Thank you — your request has been received.',
-      body: 'A coordinator will review your case and reply within 24–48 hours. If your situation is urgent, message us on WhatsApp now.',
+      body: 'A coordinator will review your case and reply within 2–12 hours. If your situation is urgent, message us on WhatsApp now.',
       again: 'Submit another inquiry'
     },
     failure: {
@@ -939,6 +951,206 @@ export default {
     related: ['guide-costs', 'disclaimer']
   },
 
+  about: {
+    eyebrow: 'About us',
+    h1: 'An independent coordination desk — not a hospital, not an agent',
+    lead:
+      'ChinaMedNav arranges treatment for international patients at China\'s top-tier hospitals. We translate and submit your records, schedule the right department, prepare visa documentation, interpret on the ground and archive an English discharge summary for your physician at home. Every clinical decision stays with the doctors who treat you.',
+    story: {
+      h2: 'Why we exist',
+      p: [
+        'Most patients who contact us have already done the obvious work. They have a diagnosis, a folder of imaging and a hospital name from a forum, a friend or a search engine. What they do not have is a way to tell whether that hospital is the right department for their case — or simply the one that pays intermediaries best.',
+        'ChinaMedNav was built to remove that uncertainty. We work as a coordination desk: one named coordinator takes your case from the first message to the discharge summary, and our only income is the fee you pay us.',
+        'We do not practise medicine, we do not employ physicians, and we hold no contract with any hospital. The hospital bills you directly, at its own prices. Our coordination fee is quoted separately, in writing, before you commit to anything.'
+      ]
+    },
+    pillars: {
+      h2: 'Three commitments behind every case',
+      sub: 'All three are written into the service confirmation you receive before you pay anything.',
+      items: [
+        {
+          title: 'Independent by design',
+          desc: 'No referral fees, no revenue share, no discounted treatment from any hospital. Our shortlist follows department case volume, subspecialty fit and accreditation — nothing else.'
+        },
+        {
+          title: 'Written scope before payment',
+          desc: 'You receive a service confirmation listing the scope of work, the exact fee, the payment schedule, the refund boundary and your coordinator\'s name. If a term is not in that document, it is not part of the agreement.'
+        },
+        {
+          title: 'One named coordinator',
+          desc: 'The person who reviews your records is the person who meets you at the hospital. No call centre, and no hand-off to a local agent you have never spoken to.'
+        }
+      ]
+    },
+    stats: [
+      { v: '20+', k: 'Tertiary and JCI-accredited hospitals we coordinate with' },
+      { v: '2–12h', k: 'First written reply to a case evaluation' },
+      { v: '12–21', k: 'Days of average preparation before you travel' },
+      { v: '3', k: 'Working languages: English, 简体中文, Español' },
+      { v: '100%', k: 'Medical fees billed by the hospital, directly to you' },
+      { v: '0', k: 'Referral commissions accepted from any hospital' }
+    ],
+    vmv: {
+      h2: 'Vision, mission and values',
+      sub: 'The standard we hold ourselves to when a case is difficult and the honest answer is not the one the patient hoped to hear.',
+      items: [
+        {
+          label: 'Our vision',
+          title: 'A patient who can verify every step',
+          desc: 'Medical travel should be auditable: who reviewed your records, which department answered, what the hospital charges, what we charge, and what happens if you cancel.'
+        },
+        {
+          label: 'Our mission',
+          title: 'Make China\'s top-tier hospitals legible to international patients',
+          desc: 'We turn a vague referral into a documented plan — translated records, a named department, a written cost estimate and a coordinator on the ground.'
+        },
+        {
+          label: 'Our values',
+          title: 'Five rules we do not bend',
+          desc: '',
+          values: [
+            'The patient\'s interest comes before our fee',
+            'Written before verbal — every promise in the confirmation',
+            'We say no when coordination cannot genuinely help',
+            'Medical fees and coordination fees are never blended',
+            'Your health information stays confidential'
+          ]
+        }
+      ]
+    },
+    scope: {
+      h2: 'What we do — and what we never do',
+      doTitle: 'What we do',
+      doList: [
+        'Triage your case and give an honest feasibility opinion, free of charge.',
+        'Translate medical records and submit them to two or three departments that actually treat your diagnosis.',
+        'Schedule appointments and prepare the documentation your visa application needs.',
+        'Accompany you at the hospital, interpret in consultations and label your medication in English.',
+        'Archive an English discharge summary so your physician at home can continue your care.'
+      ],
+      dontTitle: 'What we never do',
+      dontList: [
+        'Diagnose, prescribe, treat, or give a second opinion — that is your physician\'s job.',
+        'Accept referral fees, kickbacks or revenue share from any hospital.',
+        'Mark up medical fees, or blend them with our coordination fee in one invoice.',
+        'Guarantee a clinical outcome, a hospital admission or a visa approval.',
+        'Send you to a department because it is convenient for us rather than right for you.'
+      ]
+    },
+    faq: [
+      {
+        q: 'Are you a hospital group or a medical tourism agency?',
+        a: 'Neither. We are an independent coordination desk. We do not own hospitals, we do not employ the physicians who treat you, and we are not paid by any hospital. You can read exactly how we are paid on the Independence & Pricing page.'
+      },
+      {
+        q: 'Do I have to use your coordination service to be treated in China?',
+        a: 'No. You can contact a hospital directly. If you already have a confirmed department and a fluent Mandarin speaker with you, we will tell you that you probably do not need us.'
+      },
+      {
+        q: 'Which languages do you work in?',
+        a: 'English, Simplified Chinese and Spanish for written communication. On the ground in China we work in English and Mandarin, with Cantonese available in Guangzhou.'
+      }
+    ],
+    related: ['independence', 'contact']
+  },
+
+  contact: {
+    eyebrow: 'Contact us',
+    h1: 'Talk to a coordinator',
+    lead:
+      'Every message is answered by a coordinator who can actually read your records — not by an automated queue. Tell us the diagnosis, what you are looking for and your travel window, and we will reply in writing within 2–12 hours.',
+    channels: {
+      h2: 'How to reach us',
+      sub: 'Three ways in. All three end with the same named coordinator.',
+      items: [
+        {
+          key: 'email',
+          title: 'Email',
+          desc: 'Best for medical records, physician letters and anything that needs a written trail.'
+        },
+        {
+          key: 'whatsapp',
+          title: 'WhatsApp',
+          desc: 'Best for a quick first question, a scheduling change, or a message while you are already in China.'
+        },
+        {
+          key: 'form',
+          title: 'Case evaluation form',
+          desc: 'Best for a new case. It asks the questions we would ask anyway, so the first reply is useful.'
+        }
+      ]
+    },
+    deskLabels: {
+      coverage: 'Main specialties',
+      languages: 'Languages'
+    },
+    desks: {
+      h2: 'Coordination desks',
+      sub: 'We coordinate on the ground in five medical hubs. We do not run clinics of our own: hospital visits are arranged with the hospital\'s international department, and we accompany you there.',
+      items: [
+        {
+          name: 'Shanghai',
+          slug: 'city-shanghai',
+          coverage: 'Oncology, hematology & CAR-T, cardiology, fertility, executive screening',
+          langs: 'English, Mandarin'
+        },
+        {
+          name: 'Beijing',
+          slug: 'city-beijing',
+          coverage: 'Neurosurgery, orthopedics, cardiovascular, oncology, rare disease',
+          langs: 'English, Mandarin'
+        },
+        {
+          name: 'Guangzhou',
+          slug: 'city-guangzhou',
+          coverage: 'Oncology, respiratory, fertility, dental, ophthalmology',
+          langs: 'English, Mandarin, Cantonese'
+        },
+        {
+          name: 'Shenzhen',
+          slug: null,
+          coverage: 'Executive screening, dental, ophthalmology, rehabilitation',
+          langs: 'English, Mandarin'
+        },
+        {
+          name: 'Chengdu',
+          slug: null,
+          coverage: 'TCM & rehabilitation, orthopedics, executive screening',
+          langs: 'English, Mandarin'
+        }
+      ],
+      note: 'Desks are coordination points, not clinics. Your written plan names the hospital, the department and the coordinator who will meet you there.'
+    },
+    prepare: {
+      h2: 'What to include in your first message',
+      sub: 'You do not need a complete file to start. This is enough for a useful first reply.',
+      ul: [
+        'The diagnosis, when it was made, and whether it has been confirmed by pathology or imaging.',
+        'What treatment you have already had, and how you responded to it.',
+        'What you are looking for: a second opinion, active treatment, surgery, screening or rehabilitation.',
+        'Your preferred city and the travel window you are working with.',
+        'Whether you need visa documentation, and the passport you will travel on.',
+        'Anything that makes travel difficult: mobility, oxygen, dialysis, a companion, a child.'
+      ],
+      note: 'Please do not send passport numbers, national ID numbers or raw imaging files in the first message. Once your case is open we give you a secure upload path.'
+    },
+    hours: {
+      h2: 'Response times',
+      table: {
+        caption: 'What to expect, by channel',
+        head: ['Channel', 'Hours', 'First reply', 'Best for'],
+        rows: [
+          ['Case evaluation form', '24/7', 'Within 2–12 hours', 'New cases'],
+          ['Email', 'Mon–Sat, 09:00–19:00 (UTC+8)', 'Same working day', 'Records, letters, written questions'],
+          ['WhatsApp', 'Mon–Sat, 09:00–19:00 (UTC+8)', 'Within 4 working hours', 'Quick questions and changes while in China'],
+          ['Your coordinator on the ground', 'During your treatment stay', 'By phone, immediately', 'Anything happening at the hospital']
+        ]
+      }
+    },
+    scopeNote:
+      'ChinaMedNav is a coordination service, not a hospital. We cannot give medical advice, confirm an appointment without a written plan, or arrange a treatment that a physician has not agreed to provide.'
+  },
+
   legal: {
     privacy: {
       h1: 'Privacy Policy',
@@ -1295,7 +1507,7 @@ export default {
         {
           h2: '5. No emergency or urgent care capability',
           p: [
-            'We do not provide emergency care, urgent care, crisis intervention or after-hours clinical triage. Our response time is 24–48 hours for case evaluations, and messages are not monitored continuously. If your condition is deteriorating, seek immediate local medical attention.'
+            'We do not provide emergency care, urgent care, crisis intervention or after-hours clinical triage. Our response time is 2–12 hours for case evaluations, and messages are not monitored continuously. If your condition is deteriorating, seek immediate local medical attention.'
           ]
         },
         {

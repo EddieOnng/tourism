@@ -85,6 +85,8 @@ export const ROUTES = [
   { key: 'city-beijing', path: '/cities/beijing/' },
   { key: 'city-guangzhou', path: '/cities/guangzhou/' },
   { key: 'independence', path: '/independence-and-pricing/' },
+  { key: 'about', path: '/about-us/' },
+  { key: 'contact', path: '/contact-us/' },
   { key: 'privacy', path: '/privacy/' },
   { key: 'terms', path: '/terms/' },
   { key: 'disclaimer', path: '/disclaimer/' },

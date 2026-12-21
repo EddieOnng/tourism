@@ -952,6 +952,17 @@ li {
   transform: translateX(3px);
 }
 
+/* City cards: pin the guide link to the bottom so links align across a row */
+.city-card {
+  display: flex;
+  flex-direction: column;
+}
+.city-card .card-link {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  align-self: flex-start;
+}
+
 /* ---------- tabs ---------- */
 
 .tab-list {
@@ -1682,7 +1693,157 @@ textarea:focus-visible {
   color: var(--text-secondary-alt);
 }
 
+/* ---------- about us / contact us ---------- */
+
+/* Small uppercase label above a card heading (vision / mission / values). */
+.card .card-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--secondary-strong);
+  margin-bottom: 0.45rem;
+}
+
+.value-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0;
+}
+.value-list li {
+  position: relative;
+  padding-left: 1.45rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text-body);
+}
+.value-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--secondary);
+}
+
+/* "What we do / What we never do" — two facing cards. */
+.dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.dual-card ul {
+  margin: 0.6rem 0 0;
+  padding-left: 1.15em;
+}
+.dual-card li {
+  font-size: 0.95rem;
+  color: var(--text-body);
+}
+.dual-card-restricted {
+  border-top: 3px solid var(--secondary);
+}
+
+/* Contact channel cards — the actionable line sits above the description. */
+.channel-card .channel-value {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--primary);
+  word-break: break-word;
+}
+.channel-card .channel-value:hover {
+  color: var(--primary-hover);
+}
+
+/* Coordination desk cards — same visual language as city / hospital cards. */
+.desk-meta {
+  margin: 0.85rem 0 0;
+  font-size: 0.88rem;
+}
+.desk-meta div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+}
+.desk-meta dt {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.desk-meta dd {
+  margin: 0;
+  color: var(--text-body);
+}
+
+.section-subhead {
+  margin-top: 2.6rem;
+}
+
 /* ---------- responsive ---------- */
+
+@media (max-width: 1180px) {
+  /* Six nav items + language switch + CTA need a little more room. */
+  .primary-nav {
+    gap: 1rem;
+  }
+  .nav-list {
+    gap: 0.95rem;
+  }
+  .nav-list a {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 1080px) {
+  /* Below this width six nav items + language switch + CTA no longer fit,
+     so the header switches to the same collapsed menu used on mobile. */
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .primary-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1.25rem;
+    display: none;
+  }
+  .primary-nav.is-open {
+    display: flex;
+  }
+  .nav-list {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .nav-list a {
+    display: block;
+    padding: 0.6rem 0;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nav-cta .lang-switch {
+    justify-content: center;
+  }
+}
 
 @media (max-width: 1024px) {
   .footer-grid {
@@ -1744,6 +1905,9 @@ textarea:focus-visible {
   .stat-row {
     grid-template-columns: 1fr;
   }
+  .dual-grid {
+    grid-template-columns: 1fr;
+  }
   .toc ul {
     columns: 1;
   }
@@ -1800,7 +1964,8 @@ textarea:focus-visible {
     width: 100%;
   }
   .city-meta div,
-  .hospital-meta div {
+  .hospital-meta div,
+  .desk-meta div {
     grid-template-columns: 1fr;
     gap: 0.15rem;
   }

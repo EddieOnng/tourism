@@ -9,7 +9,7 @@ export default {
     home: {
       title: 'Turismo Médico en China: Evaluación Gratuita y Hospitales',
       description:
-        'Coordinación independiente para tratamiento en los mejores hospitales terciarios de China y hospitales internacionales con acreditación JCI. Evaluación gratuita en 24-48 h y tarifas transparentes.'
+        'Coordinación independiente para tratamiento en los mejores hospitales terciarios de China y hospitales internacionales con acreditación JCI. Evaluación gratuita en 2-12 h y tarifas transparentes.'
     },
     'guide-costs': {
       title: 'Costos del Turismo Médico en China vs. EE. UU. y Europa (2026)',
@@ -41,6 +41,16 @@ export default {
       description:
         'Cómo se financia ChinaMedNav, por qué rechazamos comisiones de derivación hospitalaria y qué cubre exactamente nuestra tarifa de coordinación. No somos un proveedor médico.'
     },
+    about: {
+      title: 'Sobre ChinaMedNav: Coordinación Independiente de Viaje Médico',
+      description:
+        'Quién es ChinaMedNav, cómo trabaja nuestra mesa de coordinación y por qué rechazamos comisiones de derivación hospitalaria. Coordinación independiente, no un proveedor médico.'
+    },
+    contact: {
+      title: 'Contacto: Hable con un Coordinador de Viaje Médico',
+      description:
+        'Escriba a un coordinador por correo, WhatsApp o el formulario de evaluación gratuita. Respuesta escrita en 2-12 horas y mesas de coordinación en cinco ciudades chinas.'
+    },
     privacy: {
       title: 'Política de Privacidad: Cómo Tratamos sus Datos de Salud',
       description:
@@ -69,6 +79,8 @@ export default {
     guides: 'Guías',
     cities: 'Ciudades',
     pricing: 'Precios e independencia',
+    about: 'Quiénes somos',
+    contact: 'Contacto',
     privacy: 'Privacidad',
     terms: 'Términos',
     disclaimer: 'Aviso legal',
@@ -97,7 +109,7 @@ export default {
 
   trust: {
     hospitals: '20+ hospitales de primer nivel',
-    response: 'Respuesta de triaje en 24–48 h',
+    response: 'Respuesta de triaje en 2–12 h',
     prep: '12–21 días de preparación media',
     billing: 'Pago directo al hospital'
   },
@@ -239,8 +251,8 @@ export default {
         },
         {
           n: '02',
-          title: 'Triaje humano en 24–48 horas',
-          time: '24–48 horas',
+          title: 'Triaje humano en 2–12 horas',
+          time: '2–12 horas',
           desc: 'Un coordinador con formación en traducción médica revisa su caso, identifica la especialidad y la ciudad adecuadas, y le dice con honestidad si no podemos ayudarle.'
         },
         {
@@ -333,7 +345,7 @@ export default {
 
   form: {
     heading: 'Evaluación gratuita del caso',
-    sub: 'Un coordinador responde en 24–48 horas con una valoración realista, incluido un honesto "este no es el destino adecuado para usted" cuando esa es la verdad.',
+    sub: 'Un coordinador responde en 2–12 horas con una valoración realista, incluido un honesto "este no es el destino adecuado para usted" cuando esa es la verdad.',
     fields: {
       name: 'Nombre completo',
       email: 'Correo electrónico',
@@ -386,7 +398,7 @@ export default {
     },
     success: {
       title: 'Gracias — hemos recibido su solicitud.',
-      body: 'Un coordinador revisará su caso y responderá en 24–48 horas. Si su situación es urgente, escríbanos por WhatsApp ahora.',
+      body: 'Un coordinador revisará su caso y responderá en 2–12 horas. Si su situación es urgente, escríbanos por WhatsApp ahora.',
       again: 'Enviar otra consulta'
     },
     failure: {
@@ -935,6 +947,206 @@ export default {
     related: ['guide-costs', 'disclaimer']
   },
 
+  about: {
+    eyebrow: 'Quiénes somos',
+    h1: 'Una mesa de coordinación independiente: ni hospital ni agencia',
+    lead:
+      'ChinaMedNav organiza el tratamiento de pacientes internacionales en los mejores hospitales de China. Traducimos y enviamos su historial, coordinamos el servicio correcto, preparamos la documentación de visa, interpretamos sobre el terreno y archivamos un informe de alta en inglés para su médico de cabecera. Toda decisión clínica sigue en manos de los médicos que le tratan.',
+    story: {
+      h2: 'Por qué existimos',
+      p: [
+        'La mayoría de los pacientes que nos escriben ya han hecho lo evidente: tienen un diagnóstico, una carpeta de imágenes y el nombre de un hospital que encontraron en un foro, por un amigo o en un buscador. Lo que no tienen es una forma de saber si ese hospital es el servicio adecuado para su caso, o simplemente el que mejor paga a los intermediarios.',
+        'ChinaMedNav existe para eliminar esa incertidumbre. Trabajamos como una mesa de coordinación: un coordinador con nombre y apellido lleva su caso desde el primer mensaje hasta el informe de alta, y nuestro único ingreso es la tarifa que usted nos paga.',
+        'No ejercemos la medicina, no empleamos médicos y no tenemos contrato con ningún hospital. El hospital le factura directamente, a sus propios precios. Nuestra tarifa de coordinación se cotiza aparte y por escrito, antes de que usted se comprometa a nada.'
+      ]
+    },
+    pillars: {
+      h2: 'Tres compromisos detrás de cada caso',
+      sub: 'Los tres están escritos en la confirmación de servicio que usted recibe antes de pagar.',
+      items: [
+        {
+          title: 'Independientes por diseño',
+          desc: 'Sin comisiones de derivación, sin reparto de ingresos y sin tratamientos bonificados de ningún hospital. Nuestra lista corta se basa en volumen de casos del servicio, encaje de subespecialidad y acreditación, y en nada más.'
+        },
+        {
+          title: 'Alcance por escrito antes de pagar',
+          desc: 'Recibe una confirmación de servicio con el alcance del trabajo, la tarifa exacta, el calendario de pagos, el límite de reembolso y el nombre de su coordinador. Si una condición no está en ese documento, no forma parte del acuerdo.'
+        },
+        {
+          title: 'Un único coordinador con nombre',
+          desc: 'Quien revisa su historial es quien le recibe en el hospital. Sin centro de llamadas y sin delegar en un agente local con el que usted nunca ha hablado.'
+        }
+      ]
+    },
+    stats: [
+      { v: '20+', k: 'Hospitales terciarios y con acreditación JCI que coordinamos' },
+      { v: '2–12h', k: 'Primera respuesta escrita a una evaluación de caso' },
+      { v: '12–21', k: 'Días de preparación media antes de viajar' },
+      { v: '3', k: 'Idiomas de trabajo: inglés, 简体中文 y español' },
+      { v: '100%', k: 'Honorarios médicos facturados por el hospital, directamente a usted' },
+      { v: '0', k: 'Comisiones de derivación aceptadas de cualquier hospital' }
+    ],
+    vmv: {
+      h2: 'Visión, misión y valores',
+      sub: 'El estándar que nos exigimos cuando el caso es difícil y la respuesta honesta no es la que el paciente esperaba.',
+      items: [
+        {
+          label: 'Nuestra visión',
+          title: 'Un paciente que puede verificar cada paso',
+          desc: 'El viaje médico debería ser auditable: quién revisó su historial, qué servicio respondió, cuánto cobra el hospital, cuánto cobramos nosotros y qué ocurre si usted cancela.'
+        },
+        {
+          label: 'Nuestra misión',
+          title: 'Hacer legibles los mejores hospitales de China para los pacientes internacionales',
+          desc: 'Convertimos una derivación vaga en un plan documentado: historial traducido, servicio identificado, presupuesto escrito y un coordinador sobre el terreno.'
+        },
+        {
+          label: 'Nuestros valores',
+          title: 'Cinco reglas que no negociamos',
+          desc: '',
+          values: [
+            'El interés del paciente va antes que nuestra tarifa',
+            'Escrito antes que verbal: cada promesa en la confirmación',
+            'Decimos que no cuando la coordinación no puede ayudar',
+            'Los honorarios médicos y los de coordinación nunca se mezclan',
+            'Su información de salud se mantiene confidencial'
+          ]
+        }
+      ]
+    },
+    scope: {
+      h2: 'Lo que hacemos y lo que nunca hacemos',
+      doTitle: 'Lo que hacemos',
+      doList: [
+        'Clasificamos su caso y damos una opinión de viabilidad honesta, sin coste.',
+        'Traducimos el historial médico y lo enviamos a dos o tres servicios que realmente tratan ese diagnóstico.',
+        'Coordinamos citas y preparamos la documentación que exige su solicitud de visa.',
+        'Le acompañamos en el hospital, interpretamos en las consultas y etiquetamos su medicación en inglés.',
+        'Archivamos un informe de alta en inglés para que su médico pueda continuar el seguimiento.'
+      ],
+      dontTitle: 'Lo que nunca hacemos',
+      dontList: [
+        'Diagnosticar, recetar, tratar ni emitir una segunda opinión: eso corresponde a su médico.',
+        'Aceptar comisiones, rebates o reparto de ingresos de cualquier hospital.',
+        'Recargar los honorarios médicos o mezclarlos con nuestra tarifa en una sola factura.',
+        'Garantizar un resultado clínico, un ingreso hospitalario o la aprobación de una visa.',
+        'Enviarle a un servicio porque nos resulta cómodo y no porque sea el adecuado para usted.'
+      ]
+    },
+    faq: [
+      {
+        q: '¿Son un grupo hospitalario o una agencia de turismo médico?',
+        a: 'Ninguno de los dos. Somos una mesa de coordinación independiente: no somos propietarios de hospitales, no empleamos a los médicos que le tratan y ningún hospital nos paga. En la página de Independencia y precios detallamos exactamente cómo cobramos.'
+      },
+      {
+        q: '¿Estoy obligado a usar su coordinación para tratarme en China?',
+        a: 'No. Puede contactar directamente con el hospital. Si ya tiene un servicio confirmado y una persona que hable chino con fluidez a su lado, le diremos con franqueza que probablemente no nos necesita.'
+      },
+      {
+        q: '¿En qué idiomas trabajan?',
+        a: 'En inglés, chino simplificado y español para la comunicación escrita. Sobre el terreno en China trabajamos en inglés y mandarín, con cantonés disponible en Cantón.'
+      }
+    ],
+    related: ['independence', 'contact']
+  },
+
+  contact: {
+    eyebrow: 'Contacto',
+    h1: 'Hable con un coordinador',
+    lead:
+      'Cada mensaje lo responde un coordinador que sabe leer su historial, no una cola automática. Cuéntenos el diagnóstico, qué busca y su ventana de viaje, y responderemos por escrito en 2–12 horas.',
+    channels: {
+      h2: 'Cómo contactarnos',
+      sub: 'Tres vías de entrada. Las tres terminan en el mismo coordinador con nombre.',
+      items: [
+        {
+          key: 'email',
+          title: 'Correo electrónico',
+          desc: 'Ideal para historiales médicos, cartas de médicos y todo lo que necesite constancia escrita.'
+        },
+        {
+          key: 'whatsapp',
+          title: 'WhatsApp',
+          desc: 'Ideal para una primera consulta rápida, un cambio de cita o un mensaje mientras ya está en China.'
+        },
+        {
+          key: 'form',
+          title: 'Formulario de evaluación',
+          desc: 'Ideal para un caso nuevo. Hace las preguntas que haríamos de todos modos, así la primera respuesta es útil.'
+        }
+      ]
+    },
+    deskLabels: {
+      coverage: 'Especialidades',
+      languages: 'Idiomas'
+    },
+    desks: {
+      h2: 'Mesas de coordinación',
+      sub: 'Coordinamos sobre el terreno en cinco ciudades médicas. No tenemos clínicas propias: las visitas se organizan con el departamento internacional del hospital y le acompañamos allí.',
+      items: [
+        {
+          name: 'Shanghái',
+          slug: 'city-shanghai',
+          coverage: 'Oncología, hematología y CAR-T, cardiología, fertilidad, chequeo ejecutivo',
+          langs: 'Inglés, mandarín'
+        },
+        {
+          name: 'Pekín',
+          slug: 'city-beijing',
+          coverage: 'Neurocirugía, traumatología, cardiovascular, oncología, enfermedades raras',
+          langs: 'Inglés, mandarín'
+        },
+        {
+          name: 'Cantón',
+          slug: 'city-guangzhou',
+          coverage: 'Oncología, respiratorio, fertilidad, odontología, oftalmología',
+          langs: 'Inglés, mandarín, cantonés'
+        },
+        {
+          name: 'Shenzhen',
+          slug: null,
+          coverage: 'Chequeo ejecutivo, odontología, oftalmología, rehabilitación',
+          langs: 'Inglés, mandarín'
+        },
+        {
+          name: 'Chengdú',
+          slug: null,
+          coverage: 'MTC y rehabilitación, traumatología, chequeo ejecutivo',
+          langs: 'Inglés, mandarín'
+        }
+      ],
+      note: 'Las mesas son puntos de coordinación, no clínicas. Su plan escrito indica el hospital, el servicio y el coordinador que le recibirá allí.'
+    },
+    prepare: {
+      h2: 'Qué incluir en su primer mensaje',
+      sub: 'No necesita un expediente completo para empezar. Esto basta para una primera respuesta útil.',
+      ul: [
+        'El diagnóstico, cuándo se realizó y si está confirmado por anatomía patológica o imagen.',
+        'Qué tratamiento ha recibido ya y cómo respondió.',
+        'Qué busca: segunda opinión, tratamiento activo, cirugía, chequeo o rehabilitación.',
+        'La ciudad que prefiere y la ventana de viaje con la que cuenta.',
+        'Si necesita documentación de visa y con qué pasaporte viajará.',
+        'Cualquier factor que complique el viaje: movilidad, oxígeno, diálisis, acompañante, niños.'
+      ],
+      note: 'No envíe números de pasaporte, documentos de identidad ni archivos de imagen en bruto en el primer mensaje. Cuando abramos su caso le facilitaremos una vía de carga segura.'
+    },
+    hours: {
+      h2: 'Tiempos de respuesta',
+      table: {
+        caption: 'Qué esperar, según el canal',
+        head: ['Canal', 'Horario', 'Primera respuesta', 'Ideal para'],
+        rows: [
+          ['Formulario de evaluación', '24/7', 'En 2–12 horas', 'Casos nuevos'],
+          ['Correo electrónico', 'Lun–Sáb, 09:00–19:00 (UTC+8)', 'En el mismo día hábil', 'Historiales, cartas y preguntas escritas'],
+          ['WhatsApp', 'Lun–Sáb, 09:00–19:00 (UTC+8)', 'En 4 horas hábiles', 'Consultas rápidas y cambios durante la estancia'],
+          ['Su coordinador sobre el terreno', 'Durante toda la estancia', 'Por teléfono, de inmediato', 'Cualquier cosa que ocurra en el hospital']
+        ]
+      }
+    },
+    scopeNote:
+      'ChinaMedNav es un servicio de coordinación, no un hospital. No podemos dar consejo médico, confirmar una cita sin un plan escrito ni gestionar un tratamiento que un médico no haya aceptado realizar.'
+  },
+
   legal: {
     privacy: {
       h1: 'Política de Privacidad',
@@ -1289,7 +1501,7 @@ export default {
         {
           h2: '5. Sin capacidad de atención urgente',
           p: [
-            'No prestamos atención de emergencia, atención urgente, intervención en crisis ni triaje clínico fuera del horario laboral. Nuestro tiempo de respuesta es de 24–48 horas para evaluaciones de casos y los mensajes no se supervisan de forma continua. Si su condición empeora, busque atención médica local inmediata.'
+            'No prestamos atención de emergencia, atención urgente, intervención en crisis ni triaje clínico fuera del horario laboral. Nuestro tiempo de respuesta es de 2–12 horas para evaluaciones de casos y los mensajes no se supervisan de forma continua. Si su condición empeora, busque atención médica local inmediata.'
           ]
         },
         {
