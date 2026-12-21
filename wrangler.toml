@@ -1,0 +1,46 @@
+name = "chinamednav"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"
+
+# ---------------------------------------------------------------------------
+# Non-secret variables. Secrets go in the Cloudflare dashboard
+# (Settings → Environment variables), never in this file.
+# ---------------------------------------------------------------------------
+[vars]
+# Inbox that receives case evaluation requests (must be a verified Email Routing destination)
+TO_EMAIL = "contact@yourdomain.com"
+# Sender address — must be on a domain with Email Routing enabled
+FROM_EMAIL = "inquiry@yourdomain.com"
+# Optional: restrict the form endpoint to your production origin
+ALLOWED_ORIGIN = "https://www.chinamednav.com"
+
+# ---------------------------------------------------------------------------
+# Email binding
+# ---------------------------------------------------------------------------
+# The `send_email` binding for Cloudflare Pages cannot be declared in
+# wrangler.toml — add it in the dashboard:
+#   Workers & Pages → chinamednav → Settings → Functions → Email bindings
+#     Binding name : SEND_EMAIL
+#     Destination  : contact@yourdomain.com
+#
+# For a standalone Worker deployment (instead of Pages), uncomment:
+#
+# [[send_email]]
+# name = "SEND_EMAIL"
+# destination_address = "contact@yourdomain.com"
+
+# ---------------------------------------------------------------------------
+# Optional: durable rate limiting
+# ---------------------------------------------------------------------------
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "<your-kv-namespace-id>"
+
+# ---------------------------------------------------------------------------
+# Optional: Turnstile anti-spam
+# ---------------------------------------------------------------------------
+# Set TURNSTILE_SECRET_KEY as a secret in the dashboard, and the public site key
+# in src/site.config.mjs (turnstileSiteKey), then rebuild.
+
+[observability]
+enabled = true
