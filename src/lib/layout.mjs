@@ -162,8 +162,6 @@ ${LANGS.filter((l) => l !== lang)
 <body class="${bodyClass}">
   <a class="skip-link" href="#main">${esc(n.skip)}</a>
 
-  <div class="notice-bar" role="note">${esc(c.emergencyNote)}</div>
-
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="${routePath('home', lang)}" aria-label="${SITE.name}">
