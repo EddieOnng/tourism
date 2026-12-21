@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="ChinaMedNav — independent medical travel coordination for China">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0F2C4C"/>
-      <stop offset="55%" stop-color="#16395F"/>
-      <stop offset="100%" stop-color="#1D4A73"/>
+      <stop offset="0%" stop-color="#005F4C"/>
+      <stop offset="55%" stop-color="#005446"/>
+      <stop offset="100%" stop-color="#004638"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.85" cy="0.1" r="0.6">
-      <stop offset="0%" stop-color="#1CA89B" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#1CA89B" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#A5E6D3" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#A5E6D3" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
@@ -15,15 +15,15 @@
 
   <g transform="translate(96,96)">
     <rect width="56" height="56" rx="14" fill="#ffffff"/>
-    <path d="M28 13v30M13 28h30" stroke="#1CA89B" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M28 13v30M13 28h30" stroke="#007F66" stroke-width="5.5" stroke-linecap="round"/>
     <text x="76" y="39" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#ffffff">ChinaMedNav</text>
   </g>
 
   <text x="96" y="290" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="62" font-weight="700" fill="#ffffff">Treatment at China's</text>
   <text x="96" y="362" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="62" font-weight="700" fill="#ffffff">top-tier hospitals,</text>
-  <text x="96" y="434" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="62" font-weight="700" fill="#7FE0D4">coordinated end to end</text>
+  <text x="96" y="434" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="62" font-weight="700" fill="#8FDCC7">coordinated end to end</text>
 
-  <g transform="translate(96,490)" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#B9CBE0">
+  <g transform="translate(96,490)" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#D7EBE3">
     <text x="0" y="0">20+ partnered top-tier hospitals</text>
     <text x="392" y="0">·</text>
     <text x="420" y="0">24–48h triage response</text>

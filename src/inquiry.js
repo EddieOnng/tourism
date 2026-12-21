@@ -234,22 +234,22 @@ export async function handleInquiry(request, env) {
     'Consent: privacy & non-medical consent confirmed by the submitter.'
   ].join('\n');
 
-  const html = `<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#14212f">
-  <h2 style="color:#0F2C4C;margin:0 0 12px">New free case evaluation request</h2>
+  const html = `<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#2B3235">
+  <h2 style="color:#007F66;margin:0 0 12px">New free case evaluation request</h2>
   <table cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;max-width:640px">
-    <tr><td style="color:#6c7b8c;width:120px">Name</td><td><strong>${escapeHtml(name)}</strong></td></tr>
-    <tr><td style="color:#6c7b8c">Email</td><td><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
-    <tr><td style="color:#6c7b8c">WhatsApp</td><td>${escapeHtml(phone)}</td></tr>
-    <tr><td style="color:#6c7b8c">Country</td><td>${escapeHtml(country)}</td></tr>
-    <tr><td style="color:#6c7b8c">Category</td><td>${escapeHtml(category)}</td></tr>
-    <tr><td style="color:#6c7b8c">City</td><td>${escapeHtml(city || '—')}</td></tr>
-    <tr><td style="color:#6c7b8c">Language</td><td>${escapeHtml(lang)}</td></tr>
-    <tr><td style="color:#6c7b8c">Source</td><td>${escapeHtml(sourceUrl)}</td></tr>
-    <tr><td style="color:#6c7b8c">Submitted</td><td>${new Date().toISOString()}</td></tr>
+    <tr><td style="color:#6B7377;width:120px">Name</td><td><strong>${escapeHtml(name)}</strong></td></tr>
+    <tr><td style="color:#6B7377">Email</td><td><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
+    <tr><td style="color:#6B7377">WhatsApp</td><td>${escapeHtml(phone)}</td></tr>
+    <tr><td style="color:#6B7377">Country</td><td>${escapeHtml(country)}</td></tr>
+    <tr><td style="color:#6B7377">Category</td><td>${escapeHtml(category)}</td></tr>
+    <tr><td style="color:#6B7377">City</td><td>${escapeHtml(city || '—')}</td></tr>
+    <tr><td style="color:#6B7377">Language</td><td>${escapeHtml(lang)}</td></tr>
+    <tr><td style="color:#6B7377">Source</td><td>${escapeHtml(sourceUrl)}</td></tr>
+    <tr><td style="color:#6B7377">Submitted</td><td>${new Date().toISOString()}</td></tr>
   </table>
-  <h3 style="color:#0F2C4C;margin:18px 0 6px">Inquiry</h3>
-  <p style="white-space:pre-wrap;background:#F7F9FC;border-left:4px solid #1CA89B;padding:12px 14px;margin:0">${escapeHtml(inquiry)}</p>
-  <p style="color:#6c7b8c;font-size:13px;margin-top:16px">The submitter confirmed the privacy &amp; non-medical consent checkbox.</p>
+  <h3 style="color:#007F66;margin:18px 0 6px">Inquiry</h3>
+  <p style="white-space:pre-wrap;background:#F6FAF8;border-left:4px solid #007F66;padding:12px 14px;margin:0">${escapeHtml(inquiry)}</p>
+  <p style="color:#6B7377;font-size:13px;margin-top:16px">The submitter confirmed the privacy &amp; non-medical consent checkbox.</p>
 </div>`;
 
   const to = env.TO_EMAIL;

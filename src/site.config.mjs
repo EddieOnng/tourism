@@ -13,11 +13,17 @@ export const SITE = {
   // Digits only, used to build wa.me links
   whatsappNumber: '860000000000',
   // Default WhatsApp pre-filled message (per-language versions live in content files)
-  themeColor: '#0F2C4C',
+  themeColor: '#007F66',
+  // "Emerald + Charcoal + Mint Mist" palette, calibrated to the Raffles Medical
+  // Group look — zero blue, zero yellow / amber, zero pure black. The full
+  // token set lives in public/assets/css/styles.css (:root). These values are
+  // only used for the inline SVG brand mark, favicon, OG cover and the email
+  // template.
   brand: {
-    primary: '#0F2C4C',
-    accent: '#1CA89B',
-    surface: '#F7F9FC'
+    primary: '#007F66',
+    secondary: '#289B82',
+    accent: '#007F66', // main CTAs only — never used in the logo mark
+    surface: '#F6FAF8'
   },
   // Analytics / webmaster placeholders — replace after creating the accounts
   ga4Id: 'G-XXXXXXXXXX',

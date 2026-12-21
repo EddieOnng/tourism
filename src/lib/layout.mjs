@@ -169,7 +169,7 @@ ${LANGS.filter((l) => l !== lang)
       <a class="brand" href="${routePath('home', lang)}" aria-label="${SITE.name}">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <rect width="32" height="32" rx="8" fill="${SITE.brand.primary}"/>
-          <path d="M16 7v18M7 16h18" stroke="${SITE.brand.accent}" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M16 7v18M7 16h18" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
         </svg>
         <span class="brand-text">${SITE.name}</span>
       </a>
@@ -207,7 +207,7 @@ ${body}
           <div class="brand">
             <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
               <rect width="32" height="32" rx="8" fill="#ffffff"/>
-              <path d="M16 7v18M7 16h18" stroke="${SITE.brand.accent}" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M16 7v18M7 16h18" stroke="${SITE.brand.primary}" stroke-width="3.2" stroke-linecap="round"/>
             </svg>
             <span class="brand-text">${SITE.name}</span>
           </div>
