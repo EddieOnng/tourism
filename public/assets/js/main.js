@@ -1,5 +1,5 @@
 /**
- * ChinaMedNav — front-end behaviour
+ * SinoMedDesk — front-end behaviour
  *  - mobile navigation
  *  - accessible tabs
  *  - inquiry form: validation, loading state, success / failure fallback
@@ -9,8 +9,8 @@
 (function () {
   'use strict';
 
-  var STORAGE_CONSENT = 'cmn_cookie_consent';
-  var STORAGE_LANG = 'cmn_lang';
+  var STORAGE_CONSENT = 'smd_cookie_consent';
+  var STORAGE_LANG = 'smd_lang';
 
   /* ---------------- storage helpers ---------------- */
 

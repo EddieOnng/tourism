@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ChinaMedNav — stylesheet
+   SinoMedDesk — stylesheet
    Design system: "Emerald + Charcoal + Mint Mist" — calibrated to the Raffles
    Medical Group look: large clean light surfaces, one authoritative emerald,
    charcoal typography, and a very small amount of accent. Zero blue, zero
@@ -330,14 +330,11 @@ li {
   font-weight: 700;
   flex-shrink: 0;
 }
-.brand-mark {
-  width: 32px;
-  height: 32px;
+.brand-logo {
+  display: block;
+  height: 34px;
+  width: auto;
   flex-shrink: 0;
-}
-.brand-text {
-  font-size: 1.12rem;
-  letter-spacing: -0.01em;
 }
 
 .primary-nav {
@@ -1471,8 +1468,8 @@ textarea:focus-visible {
   grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr;
   gap: 2.25rem;
 }
-.footer-brand .brand-text {
-  color: var(--on-dark);
+.footer-brand .brand-logo {
+  height: 36px;
 }
 .footer-tagline {
   margin-top: 1rem;

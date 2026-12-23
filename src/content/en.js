@@ -40,35 +40,35 @@ export default {
     independence: {
       title: 'Independence & Pricing: No Hospital Kickbacks, Clear Fees',
       description:
-        'How ChinaMedNav is paid, why we refuse hospital referral commissions, and what our coordination fee covers. We are not a medical provider or a hospital agent.'
+        'How SinoMedDesk is paid, why we refuse hospital referral commissions, and what our coordination fee covers. We are not a medical provider or a hospital agent.'
     },
     about: {
-      title: 'About ChinaMedNav: Independent Medical Travel Coordination',
+      title: 'About SinoMedDesk: Independent Medical Travel Coordination',
       description:
-        'Who ChinaMedNav is, how our coordination desk works, and why we refuse hospital referral commissions. Independent medical travel coordination, not a provider.'
+        'Who SinoMedDesk is, how our coordination desk works, and why we refuse hospital referral commissions. Independent medical travel coordination, not a provider.'
     },
     contact: {
-      title: 'Contact ChinaMedNav: Talk to a Medical Travel Coordinator',
+      title: 'Contact SinoMedDesk: Talk to a Medical Travel Coordinator',
       description:
         'Reach a coordinator by email, WhatsApp or the free case evaluation form. Written reply within 2-12 hours, with coordination desks in five Chinese medical hubs.'
     },
     privacy: {
       title: 'Privacy Policy: How We Handle Your Health Inquiry Data',
       description:
-        'How ChinaMedNav collects, uses, transfers and deletes personal and health information, including GDPR, UK GDPR, Swiss FADP, CCPA/CPRA, PIPEDA and PDPA rights.'
+        'How SinoMedDesk collects, uses, transfers and deletes personal and health information, including GDPR, UK GDPR, Swiss FADP, CCPA/CPRA, PIPEDA and PDPA rights.'
     },
     terms: {
       title: 'Terms of Service: Medical Travel Coordination Agreement',
       description:
-        'The contract between you and ChinaMedNav: our role as a non-medical coordinator, fee separation, the pre-review fee and refund boundaries, and liability limits.'
+        'The contract between you and SinoMedDesk: our role as a non-medical coordinator, fee separation, the pre-review fee and refund boundaries, and liability limits.'
     },
     disclaimer: {
-      title: 'Medical Disclaimer & Non-Affiliation Notice | ChinaMedNav',
+      title: 'Medical Disclaimer & Non-Affiliation Notice | SinoMedDesk',
       description:
-        'ChinaMedNav is not a healthcare provider, does not practice medicine, and has no exclusive affiliation with the hospitals listed. No outcome is ever guaranteed.'
+        'SinoMedDesk is not a healthcare provider, does not practice medicine, and has no exclusive affiliation with the hospitals listed. No outcome is ever guaranteed.'
     },
     cookies: {
-      title: 'Cookie Policy & Analytics Consent Settings | ChinaMedNav',
+      title: 'Cookie Policy & Analytics Consent Settings | SinoMedDesk',
       description:
         'Which cookies this site uses, why we ask for consent before loading Google Analytics, and how to change or withdraw your choice at any time.'
     }
@@ -96,7 +96,7 @@ export default {
     howItWorks: 'How It Works',
     whatsapp: 'Chat on WhatsApp',
     whatsappMsg:
-      'Hello ChinaMedNav, I would like a free case evaluation. My condition/treatment interest is: ',
+      'Hello SinoMedDesk, I would like a free case evaluation. My condition/treatment interest is: ',
     lastUpdated: 'Last updated',
     readMore: 'Read the full guide',
     backHome: 'Back to homepage',
@@ -107,7 +107,7 @@ export default {
     onThisPage: 'On this page',
     notMedicalAdvice: 'Not medical advice. Not a medical provider.',
     emergencyNote:
-      'Medical emergency? Call your local emergency number immediately. ChinaMedNav does not provide emergency care.'
+      'Medical emergency? Call your local emergency number immediately. SinoMedDesk does not provide emergency care.'
   },
 
   trust: {
@@ -289,12 +289,12 @@ export default {
       heading: 'Transparent costs: what you pay, and to whom',
       sub: 'Two separate payments, never blended. The hospital bills you for medical care. We bill you only for coordination.',
       table: {
-        caption: 'Cost separation at ChinaMedNav',
+        caption: 'Cost separation at SinoMedDesk',
         head: ['Item', 'Paid to', 'Typical range', 'Notes'],
         rows: [
           ['Medical treatment, surgery, drugs, implants, hospital stay', 'The hospital, directly', 'Per hospital estimate', 'Official hospital invoice. We never mark up or rebate medical fees.'],
-          ['Medical record translation & hospital pre-review fee', 'ChinaMedNav', '$99 – $299', 'Fixed, quoted before you pay. Covers translation, submission and written responses.'],
-          ['Coordination service fee', 'ChinaMedNav', 'Quoted per case', 'Covers accompaniment, interpretation, logistics and records. Settled on arrival day 1.'],
+          ['Medical record translation & hospital pre-review fee', 'SinoMedDesk', '$99 – $299', 'Fixed, quoted before you pay. Covers translation, submission and written responses.'],
+          ['Coordination service fee', 'SinoMedDesk', 'Quoted per case', 'Covers accompaniment, interpretation, logistics and records. Settled on arrival day 1.'],
           ['Travel, hotel, local transport', 'Third-party vendors', 'At cost', 'Optional. Booked at your request, never marked up.']
         ]
       },
@@ -384,7 +384,7 @@ export default {
       city: ['No preference — advise me', 'Shanghai', 'Beijing', 'Guangzhou', 'Shenzhen', 'Chengdu']
     },
     consent:
-      'I understand that ChinaMedNav is a medical travel coordination service, not a healthcare provider, and does not provide diagnosis or medical advice. I consent to the processing of the information I submit, including health information, for the purpose of responding to my inquiry, as described in the Privacy Policy.',
+      'I understand that SinoMedDesk is a medical travel coordination service, not a healthcare provider, and does not provide diagnosis or medical advice. I consent to the processing of the information I submit, including health information, for the purpose of responding to my inquiry, as described in the Privacy Policy.',
     honeypot: 'Leave this field empty',
     submit: 'Request free evaluation',
     submitting: 'Submitting…',
@@ -407,7 +407,7 @@ export default {
     failure: {
       title: 'We could not submit the form just now.',
       body: 'Nothing is lost — please email us directly or message us on WhatsApp and we will pick it up immediately.',
-      emailCta: 'Email contact@yourdomain.com',
+      emailCta: 'Email contact@sinomeddesk.com',
       whatsappCta: 'Chat on WhatsApp'
     },
     privacyNote:
@@ -425,7 +425,7 @@ export default {
           h2: 'The one rule that makes Chinese medical costs legible',
           p: [
             'Every legitimate medical travel arrangement has two separate invoices: one from the hospital for medical care, and one from the coordinator for coordination services. If a provider blends them — "all-inclusive package, $19,800" — you have no way to know whether the medical fee was marked up.',
-            'At ChinaMedNav the hospital bills you directly, at the hospital\'s own price, and you receive the official Chinese invoice (fapiao). Our coordination fee is quoted separately, in writing, before you commit to anything.'
+            'At SinoMedDesk the hospital bills you directly, at the hospital\'s own price, and you receive the official Chinese invoice (fapiao). Our coordination fee is quoted separately, in writing, before you commit to anything.'
           ]
         },
         {
@@ -441,10 +441,10 @@ export default {
           ]
         },
         {
-          h2: 'What ChinaMedNav charges',
+          h2: 'What SinoMedDesk charges',
           p: ['Our fees are fixed or quoted per case — never a percentage of your medical bill, which would create an incentive to steer you toward more expensive care.'],
           table: {
-            caption: 'ChinaMedNav fee schedule',
+            caption: 'SinoMedDesk fee schedule',
             head: ['Fee', 'Amount', 'When paid', 'What it covers'],
             rows: [
               ['Initial case evaluation', 'Free', '—', 'Triage, feasibility opinion, city and department shortlist'],
@@ -875,7 +875,7 @@ export default {
       {
         h2: 'We are an independent coordinator',
         p: [
-          'ChinaMedNav is a medical travel coordination service. We arrange medical record translation, hospital submission, appointment scheduling, visa documentation, interpretation, accompaniment and records archiving.',
+          'SinoMedDesk is a medical travel coordination service. We arrange medical record translation, hospital submission, appointment scheduling, visa documentation, interpretation, accompaniment and records archiving.',
           'We are not a hospital, not a clinic, not a medical group and not a physician employer. We do not diagnose, prescribe, treat, or make clinical decisions. Every clinical decision is made by a licensed physician at the hospital you choose.'
         ]
       },
@@ -894,14 +894,14 @@ export default {
       {
         h2: 'We are not affiliated with the hospitals we list',
         p: [
-          'We have no exclusive, official or agency relationship with any hospital or international department named on this site, and no physician who treats you is employed by, contracted to, or paid by ChinaMedNav.',
+          'We have no exclusive, official or agency relationship with any hospital or international department named on this site, and no physician who treats you is employed by, contracted to, or paid by SinoMedDesk.',
           'Hospital names and descriptions are provided for informational purposes. Accreditation status, department capabilities and pricing are re-verified for every individual case before any referral, and can change without notice.'
         ]
       },
       {
         h2: 'How we are paid',
         table: {
-          caption: 'ChinaMedNav fee schedule',
+          caption: 'SinoMedDesk fee schedule',
           head: ['Fee', 'Amount', 'When paid', 'Refund boundary'],
           rows: [
             ['Initial case evaluation', 'Free', '—', 'No payment, so nothing to refund'],
@@ -955,12 +955,12 @@ export default {
     eyebrow: 'About us',
     h1: 'An independent coordination desk — not a hospital, not an agent',
     lead:
-      'ChinaMedNav arranges treatment for international patients at China\'s top-tier hospitals. We translate and submit your records, schedule the right department, prepare visa documentation, interpret on the ground and archive an English discharge summary for your physician at home. Every clinical decision stays with the doctors who treat you.',
+      'SinoMedDesk arranges treatment for international patients at China\'s top-tier hospitals. We translate and submit your records, schedule the right department, prepare visa documentation, interpret on the ground and archive an English discharge summary for your physician at home. Every clinical decision stays with the doctors who treat you.',
     story: {
       h2: 'Why we exist',
       p: [
         'Most patients who contact us have already done the obvious work. They have a diagnosis, a folder of imaging and a hospital name from a forum, a friend or a search engine. What they do not have is a way to tell whether that hospital is the right department for their case — or simply the one that pays intermediaries best.',
-        'ChinaMedNav was built to remove that uncertainty. We work as a coordination desk: one named coordinator takes your case from the first message to the discharge summary, and our only income is the fee you pay us.',
+        'SinoMedDesk was built to remove that uncertainty. We work as a coordination desk: one named coordinator takes your case from the first message to the discharge summary, and our only income is the fee you pay us.',
         'We do not practise medicine, we do not employ physicians, and we hold no contract with any hospital. The hospital bills you directly, at its own prices. Our coordination fee is quoted separately, in writing, before you commit to anything.'
       ]
     },
@@ -1148,7 +1148,7 @@ export default {
       }
     },
     scopeNote:
-      'ChinaMedNav is a coordination service, not a hospital. We cannot give medical advice, confirm an appointment without a written plan, or arrange a treatment that a physician has not agreed to provide.'
+      'SinoMedDesk is a coordination service, not a hospital. We cannot give medical advice, confirm an appointment without a written plan, or arrange a treatment that a physician has not agreed to provide.'
   },
 
   legal: {
@@ -1159,14 +1159,14 @@ export default {
         {
           h2: '1. Who we are and what this policy covers',
           p: [
-            'ChinaMedNav ("we", "us", "our") operates this website and provides medical travel coordination services. This policy explains how we handle personal information when you visit our site, submit an inquiry, or use our coordination services.',
-            'For data protection law purposes, ChinaMedNav is the controller of the personal information described in this policy. Contact details are in section 14.'
+            'SinoMedDesk ("we", "us", "our") operates this website and provides medical travel coordination services. This policy explains how we handle personal information when you visit our site, submit an inquiry, or use our coordination services.',
+            'For data protection law purposes, SinoMedDesk is the controller of the personal information described in this policy. Contact details are in section 14.'
           ]
         },
         {
           h2: '2. Important: we are not a healthcare provider and not a HIPAA covered entity',
           p: [
-            'ChinaMedNav is not a hospital, clinic, physician practice or other healthcare provider. We do not create or maintain medical records, and we do not provide treatment.',
+            'SinoMedDesk is not a hospital, clinic, physician practice or other healthcare provider. We do not create or maintain medical records, and we do not provide treatment.',
             'Because we are not a covered entity or business associate under the U.S. Health Insurance Portability and Accountability Act (HIPAA), HIPAA does not govern the information you send us. Your information is instead protected by the laws listed in section 11, by our contractual commitments to you, and by the security measures in section 12. If you need HIPAA-protected care, you should obtain it from a covered healthcare provider in the United States.',
             'Please note that once your records are received by a hospital in China, that hospital becomes the controller of its own patient records and handles them under Chinese law and its own privacy policy.'
           ]
@@ -1342,7 +1342,7 @@ export default {
         {
           h2: '14. Contact us and complaints',
           p: [
-            'Privacy questions, requests and complaints: contact@yourdomain.com — please put "Privacy request" in the subject line.',
+            'Privacy questions, requests and complaints: contact@sinomeddesk.com — please put "Privacy request" in the subject line.',
             'We will acknowledge a complaint within 5 business days and respond substantively within 30 days. If you are not satisfied, you have the right to complain to the data protection authority in your country or region.'
           ]
         },
@@ -1357,25 +1357,25 @@ export default {
 
     terms: {
       h1: 'Terms of Service',
-      lead: 'The agreement between you and ChinaMedNav. Please read it before submitting an inquiry or engaging our services.',
+      lead: 'The agreement between you and SinoMedDesk. Please read it before submitting an inquiry or engaging our services.',
       sections: [
         {
           h2: '1. Agreement to these terms',
           p: [
-            'By using this website, submitting an inquiry or engaging ChinaMedNav, you agree to these Terms of Service. If you do not agree, do not use the website or our services. If you are acting on behalf of another person, you confirm that you are authorised to do so.'
+            'By using this website, submitting an inquiry or engaging SinoMedDesk, you agree to these Terms of Service. If you do not agree, do not use the website or our services. If you are acting on behalf of another person, you confirm that you are authorised to do so.'
           ]
         },
         {
           h2: '2. What we are — and what we are not',
           p: [
-            'ChinaMedNav is an independent medical travel coordination, translation and logistics service. We arrange: medical record translation, submission of records for hospital pre-review, appointment scheduling, visa documentation support, interpretation, accompaniment, medication labeling in English, and archiving of English discharge records.',
+            'SinoMedDesk is an independent medical travel coordination, translation and logistics service. We arrange: medical record translation, submission of records for hospital pre-review, appointment scheduling, visa documentation support, interpretation, accompaniment, medication labeling in English, and archiving of English discharge records.',
             'We do not provide medical diagnosis, medical advice, prescriptions, treatment, clinical decision-making or second opinions. We are not a healthcare provider, we are not a hospital agent, and we do not employ or contract the physicians who treat you. Nothing on this website constitutes medical advice.'
           ]
         },
         {
           h2: '3. No doctor-patient relationship',
           p: [
-            'Using this website or communicating with our coordinators does not create a doctor-patient relationship between you and ChinaMedNav or any of our personnel. A clinical relationship is formed only between you and the hospital and physicians you choose to engage, under their own terms and consent forms.'
+            'Using this website or communicating with our coordinators does not create a doctor-patient relationship between you and SinoMedDesk or any of our personnel. A clinical relationship is formed only between you and the hospital and physicians you choose to engage, under their own terms and consent forms.'
           ]
         },
         {
@@ -1427,7 +1427,7 @@ export default {
         {
           h2: '10. Intellectual property',
           p: [
-            'The content, design, text, graphics and code of this website are owned by ChinaMedNav or our licensors and are protected by copyright and other intellectual property laws. You may view and print content for personal, non-commercial use. You may not copy, reproduce, republish or create derivative works without our written permission.',
+            'The content, design, text, graphics and code of this website are owned by SinoMedDesk or our licensors and are protected by copyright and other intellectual property laws. You may view and print content for personal, non-commercial use. You may not copy, reproduce, republish or create derivative works without our written permission.',
             'Hospital names and trademarks belong to their respective owners and are used for identification only.'
           ]
         },
@@ -1447,7 +1447,7 @@ export default {
         {
           h2: '12. Indemnity',
           p: [
-            'You agree to indemnify and hold harmless ChinaMedNav and our personnel from any claim, loss, liability or expense arising out of your breach of these terms, your provision of inaccurate information, or your failure to follow medical or travel instructions.'
+            'You agree to indemnify and hold harmless SinoMedDesk and our personnel from any claim, loss, liability or expense arising out of your breach of these terms, your provision of inaccurate information, or your failure to follow medical or travel instructions.'
           ]
         },
         {
@@ -1459,14 +1459,14 @@ export default {
         {
           h2: '14. Governing law and dispute resolution',
           p: [
-            'These terms are governed by the laws of the jurisdiction in which ChinaMedNav is established, without regard to conflict-of-law rules. Mandatory consumer protection and data protection laws in your country of residence continue to apply where they cannot be excluded.',
+            'These terms are governed by the laws of the jurisdiction in which SinoMedDesk is established, without regard to conflict-of-law rules. Mandatory consumer protection and data protection laws in your country of residence continue to apply where they cannot be excluded.',
             'Before bringing a formal claim, you agree to contact us in writing and give us 30 days to resolve the matter. Where permitted by law, disputes are subject to the exclusive jurisdiction of the courts of our place of establishment. Nothing here prevents you from using mandatory consumer dispute mechanisms available in your country.'
           ]
         },
         {
           h2: '15. Changes and contact',
           p: [
-            'We may update these terms. The version in effect when you engage us governs that engagement. Questions about these terms: contact@yourdomain.com.'
+            'We may update these terms. The version in effect when you engage us governs that engagement. Questions about these terms: contact@sinomeddesk.com.'
           ]
         }
       ]
@@ -1479,13 +1479,13 @@ export default {
         {
           h2: '1. We are not a healthcare provider',
           p: [
-            'ChinaMedNav is a medical travel coordination service. We do not practice medicine, we are not licensed to diagnose or treat any condition, and we do not provide medical advice, prescriptions or clinical opinions. Information on this website is general information about medical travel logistics and is not a substitute for evaluation by a qualified physician.'
+            'SinoMedDesk is a medical travel coordination service. We do not practice medicine, we are not licensed to diagnose or treat any condition, and we do not provide medical advice, prescriptions or clinical opinions. Information on this website is general information about medical travel logistics and is not a substitute for evaluation by a qualified physician.'
           ]
         },
         {
           h2: '2. No affiliation with the hospitals we list',
           p: [
-            'We have no exclusive, official, agency or partnership relationship with any hospital, international department, medical group or physician named or described on this website. No physician who treats you is employed by, contracted to, or paid by ChinaMedNav.',
+            'We have no exclusive, official, agency or partnership relationship with any hospital, international department, medical group or physician named or described on this website. No physician who treats you is employed by, contracted to, or paid by SinoMedDesk.',
             'Hospital names, descriptions and specialty information are provided for identification and general reference only. They do not constitute an endorsement, and they may be incomplete or out of date. Accreditation status, department capabilities, pricing and availability are re-verified for each individual case before any referral, and can change without notice.',
             'All hospital names and trademarks belong to their respective owners.'
           ]
@@ -1530,7 +1530,7 @@ export default {
         },
         {
           h2: '9. Questions',
-          p: ['If anything on this page is unclear, ask us before you commit to anything: contact@yourdomain.com.']
+          p: ['If anything on this page is unclear, ask us before you commit to anything: contact@sinomeddesk.com.']
         }
       ]
     },
@@ -1551,8 +1551,8 @@ export default {
             caption: 'Cookie and storage inventory',
             head: ['Name / provider', 'Category', 'Purpose', 'Duration'],
             rows: [
-              ['cmn_cookie_consent (local storage)', 'Strictly necessary', 'Remembers your cookie choice so we do not ask again', '12 months'],
-              ['cmn_lang (local storage)', 'Strictly necessary', 'Remembers your preferred language', '12 months'],
+              ['smd_cookie_consent (local storage)', 'Strictly necessary', 'Remembers your cookie choice so we do not ask again', '12 months'],
+              ['smd_lang (local storage)', 'Strictly necessary', 'Remembers your preferred language', '12 months'],
               ['_ga, _ga_* (Google Analytics 4)', 'Analytics — loaded only with consent', 'Measures page views, traffic sources and engagement, in aggregate', 'Up to 14 months'],
               ['Cloudflare security cookies', 'Strictly necessary', 'Protects the site against malicious traffic and abuse', 'Session to 24 hours']
             ]
@@ -1586,7 +1586,7 @@ export default {
         },
         {
           h2: '7. Contact',
-          p: ['Questions about cookies: contact@yourdomain.com.']
+          p: ['Questions about cookies: contact@sinomeddesk.com.']
         }
       ]
     }
@@ -1612,7 +1612,7 @@ export default {
       title: 'Something went wrong',
       h1: 'We hit a temporary problem',
       body: 'This is our fault, not yours. If you were submitting an inquiry, nothing has been lost — please send it to us directly and we will pick it up immediately.',
-      email: 'Email contact@yourdomain.com',
+      email: 'Email contact@sinomeddesk.com',
       whatsapp: 'Chat on WhatsApp',
       home: 'Back to homepage'
     },
@@ -1628,7 +1628,7 @@ export default {
       title: 'Temporarily unavailable',
       h1: 'We are updating the site',
       body: 'We are making improvements and will be back shortly. Your case is safe — if you need us now, reach us directly below.',
-      email: 'Email contact@yourdomain.com',
+      email: 'Email contact@sinomeddesk.com',
       whatsapp: 'Chat on WhatsApp'
     }
   },
@@ -1649,7 +1649,7 @@ export default {
     colCompany: 'Company & legal',
     colContact: 'Contact',
     rights: 'All rights reserved.',
-    notProvider: 'ChinaMedNav is a medical travel coordination service, not a healthcare provider. We do not provide medical advice, diagnosis or treatment.',
+    notProvider: 'SinoMedDesk is a medical travel coordination service, not a healthcare provider. We do not provide medical advice, diagnosis or treatment.',
     noGuarantee: 'No clinical outcome is guaranteed. Hospital information is illustrative and re-verified per case.'
   }
 };

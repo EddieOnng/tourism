@@ -4,11 +4,11 @@
  */
 
 export const SITE = {
-  name: 'ChinaMedNav',
-  legalName: 'ChinaMedNav Medical Travel Coordination',
+  name: 'SinoMedDesk',
+  legalName: 'SinoMedDesk Medical Travel Coordination',
   // Canonical origin, NO trailing slash
-  origin: 'https://www.chinamednav.com',
-  email: 'contact@yourdomain.com',
+  origin: 'https://www.sinomeddesk.com',
+  email: 'contact@sinomeddesk.com',
   whatsappDisplay: '+86-000-0000-0000',
   // Digits only, used to build wa.me links
   whatsappNumber: '860000000000',

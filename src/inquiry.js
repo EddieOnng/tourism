@@ -10,21 +10,21 @@
  *
  * 1) Email binding (recommended, free, no third party)
  *    Enable Email Routing for your domain, create a destination address
- *    (e.g. contact@yourdomain.com), then uncomment the [[send_email]] block in
+ *    (e.g. contact@sinomeddesk.com), then uncomment the [[send_email]] block in
  *    wrangler.toml:
  *
  *      [[send_email]]
  *      name = "SEND_EMAIL"
- *      destination_address = "contact@yourdomain.com"
+ *      destination_address = "contact@sinomeddesk.com"
  *
  *    The sender address (FROM_EMAIL) must be an address in a domain you control
  *    with Email Routing enabled.
  *
  * 2) Environment variables (wrangler.toml [vars], or dashboard → Settings → Variables)
  *
- *      TO_EMAIL              contact@yourdomain.com   inbox that receives inquiries
- *      FROM_EMAIL            inquiry@yourdomain.com   sender, must be on your routed domain
- *      ALLOWED_ORIGIN        https://www.chinamednav.com   optional; leave unset until the
+ *      TO_EMAIL              contact@sinomeddesk.com   inbox that receives inquiries
+ *      FROM_EMAIL            inquiry@sinomeddesk.com   sender, must be on your routed domain
+ *      ALLOWED_ORIGIN        https://www.sinomeddesk.com   optional; leave unset until the
  *                                                            custom domain is live
  *      TURNSTILE_SECRET_KEY  <secret>  optional; enables Turnstile verification
  *
@@ -112,7 +112,7 @@ function b64(str) {
 }
 
 function buildMime({ from, to, replyTo, subject, text, html }) {
-  const boundary = '----cmn' + Math.random().toString(36).slice(2);
+  const boundary = '----smd' + Math.random().toString(36).slice(2);
   return [
     `From: ${from}`,
     `To: ${to}`,

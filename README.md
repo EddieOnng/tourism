@@ -1,4 +1,4 @@
-# ChinaMedNav
+# SinoMedDesk
 
 International medical travel coordination site — a static, conversion-focused trust site for overseas patients seeking treatment at China's top-tier tertiary hospitals and JCI-accredited international hospitals.
 
@@ -9,7 +9,7 @@ International medical travel coordination site — a static, conversion-focused 
 ## 1. What is in this repository
 
 ```
-chinamednav/
+sinomeddesk/
 ├── build.mjs                     # static site generator + SEO/structure checks
 ├── package.json
 ├── wrangler.toml                 # Worker config: entry point, assets, vars, bindings
@@ -20,7 +20,7 @@ chinamednav/
 │   └── assets/
 │       ├── css/styles.css
 │       ├── js/main.js            # nav, tabs, form, cookie consent
-│       └── img/{favicon.svg, og-cover.svg}
+│       └── img/{logo.svg, logo-light.svg, favicon.svg, favicon.ico, apple-touch-icon.png, og-cover.svg}
 │
 ├── src/
 │   ├── worker.js                 # Worker entry point (routing: /api/inquiry + assets)
@@ -64,19 +64,19 @@ This project is a **Worker with static assets**: `src/worker.js` handles `POST /
 ### 2.1 Push to GitHub
 
 ```bash
-cd chinamednav
+cd sinomeddesk
 git init
 git add .
 git commit -m "Initial commit"
 git branch -M main
-git remote add origin https://github.com/<your-user>/chinamednav.git
+git remote add origin https://github.com/<your-user>/sinomeddesk.git
 git push -u origin main
 ```
 
 ### 2.2 Connect the repository
 
 1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Import a repository** (Workers Builds).
-2. Authorize GitHub and pick the `chinamednav` repository.
+2. Authorize GitHub and pick the `sinomeddesk` repository.
 3. Build settings:
 
    | Setting | Value |
@@ -121,8 +121,8 @@ The form posts JSON to `/api/inquiry`. The Worker validates it, rejects bots, an
 ### 3.1 Enable Cloudflare Email Routing
 
 1. Dashboard → **Email** → **Email Routing** → enable it for your domain (Cloudflare adds the MX and TXT records for you).
-2. **Destination addresses** → add `contact@yourdomain.com` (or your real inbox) → click the verification link in the email you receive.
-3. **Routing rules** → create a rule so that `contact@yourdomain.com` delivers to your verified destination.
+2. **Destination addresses** → add `contact@sinomeddesk.com` (or your real inbox) → click the verification link in the email you receive.
+3. **Routing rules** → create a rule so that `contact@sinomeddesk.com` delivers to your verified destination.
 
 ### 3.2 Bind email sending to the Worker
 
@@ -131,7 +131,7 @@ Uncomment the block at the bottom of `wrangler.toml` and set your real destinati
 ```toml
 [[send_email]]
 name = "SEND_EMAIL"
-destination_address = "contact@yourdomain.com"
+destination_address = "contact@sinomeddesk.com"
 ```
 
 Then redeploy. `src/inquiry.js` picks the binding up automatically as `env.SEND_EMAIL`.
@@ -142,9 +142,9 @@ Already set as placeholders in `wrangler.toml` under `[vars]` — replace them w
 
 | Variable | Value | Required |
 | --- | --- | --- |
-| `TO_EMAIL` | `contact@yourdomain.com` | Yes |
-| `FROM_EMAIL` | `inquiry@yourdomain.com` | Yes |
-| `ALLOWED_ORIGIN` | `https://www.chinamednav.com` | Optional — leave commented until the custom domain is live, otherwise submissions from the `*.workers.dev` URL are rejected with 403 |
+| `TO_EMAIL` | `contact@sinomeddesk.com` | Yes |
+| `FROM_EMAIL` | `inquiry@sinomeddesk.com` | Yes |
+| `ALLOWED_ORIGIN` | `https://www.sinomeddesk.com` | Optional — leave commented until the custom domain is live, otherwise submissions from the `*.workers.dev` URL are rejected with 403 |
 | `TURNSTILE_SECRET_KEY` | *(secret)* | Optional |
 | `RESEND_API_KEY` | *(secret)* | Optional fallback |
 
@@ -174,9 +174,9 @@ Edit `src/site.config.mjs`:
 
 ```js
 export const SITE = {
-  name: 'ChinaMedNav',
-  origin: 'https://www.chinamednav.com',   // ← your domain, no trailing slash
-  email: 'contact@yourdomain.com',          // ← your inbox
+  name: 'SinoMedDesk',
+  origin: 'https://www.sinomeddesk.com',   // ← your domain, no trailing slash
+  email: 'contact@sinomeddesk.com',          // ← your inbox
   whatsappDisplay: '+86-000-0000-0000',     // ← display format
   whatsappNumber: '860000000000',           // ← digits only, for wa.me links
   ga4Id: 'G-XXXXXXXXXX',                    // ← GA4 measurement ID
@@ -202,7 +202,7 @@ Then `npm run build` (or just push — Cloudflare rebuilds).
 - [ ] Verify the tag fires: GA4 → **Reports → Realtime**, then accept cookies in the banner and load a page. Confirm no request to `googletagmanager.com` when choosing "Essential only".
 - [ ] Google Search Console → add a **Domain** property → copy the `google-site-verification` token into `SITE.gscVerification` → rebuild → verify.
 - [ ] Bing Webmaster Tools → add your site → copy the `msvalidate.01` token into `SITE.bingVerification` → rebuild → verify.
-- [ ] GSC → **Sitemaps** → submit `https://www.chinamednav.com/sitemap.xml`.
+- [ ] GSC → **Sitemaps** → submit `https://www.sinomeddesk.com/sitemap.xml`.
 - [ ] Bing → **Sitemaps** → submit the same URL.
 - [ ] GSC → **URL inspection** → request indexing for `/`, `/zh/`, `/es/`, both guides and the three city pages.
 - [ ] GSC → **International Targeting / Links** → confirm the hreflang cluster reports no errors.

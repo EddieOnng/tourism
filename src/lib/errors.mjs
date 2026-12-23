@@ -20,13 +20,15 @@ function head(title, description) {
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="${SITE.themeColor}">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/styles.css">
   <script>
   (function () {
     var supported = ${JSON.stringify(LANGS)};
     var lang = 'en';
     try {
-      var saved = localStorage.getItem('cmn_lang');
+      var saved = localStorage.getItem('smd_lang');
       if (saved && supported.indexOf(saved) !== -1) lang = saved;
       else {
         var nav = (navigator.language || 'en').toLowerCase();
@@ -56,11 +58,7 @@ function head(title, description) {
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="${SITE.name}">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <rect width="32" height="32" rx="8" fill="${SITE.brand.primary}"/>
-          <path d="M16 7v18M7 16h18" stroke="${SITE.brand.accent}" stroke-width="3.2" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-text">${SITE.name}</span>
+        <img class="brand-logo" src="/assets/img/logo.svg" alt="" width="139" height="34">
       </a>
       <div class="lang-switch" role="group" aria-label="Language">
 ${LANGS.map(

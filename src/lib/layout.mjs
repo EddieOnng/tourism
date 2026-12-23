@@ -129,6 +129,8 @@ ${LANGS.filter((l) => l !== lang)
   <meta name="msvalidate.01" content="${SITE.bingVerification}">
 
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/styles.css">
 
   <!--
@@ -152,7 +154,7 @@ ${LANGS.filter((l) => l !== lang)
       window.gtag('config', GA_ID, { anonymize_ip: true });
     };
     try {
-      if (localStorage.getItem('cmn_cookie_consent') === 'all') window.__loadGA4();
+      if (localStorage.getItem('smd_cookie_consent') === 'all') window.__loadGA4();
     } catch (e) {}
   })();
   </script>
@@ -165,11 +167,7 @@ ${LANGS.filter((l) => l !== lang)
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="${routePath('home', lang)}" aria-label="${SITE.name}">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <rect width="32" height="32" rx="8" fill="${SITE.brand.primary}"/>
-          <path d="M16 7v18M7 16h18" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-text">${SITE.name}</span>
+        <img class="brand-logo" src="/assets/img/logo.svg" alt="" width="139" height="34">
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
@@ -205,11 +203,7 @@ ${body}
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="brand">
-            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-              <rect width="32" height="32" rx="8" fill="#ffffff"/>
-              <path d="M16 7v18M7 16h18" stroke="${SITE.brand.primary}" stroke-width="3.2" stroke-linecap="round"/>
-            </svg>
-            <span class="brand-text">${SITE.name}</span>
+            <img class="brand-logo" src="/assets/img/logo-light.svg" alt="" width="147" height="36">
           </div>
           <p class="footer-tagline">${esc(content.footer.tagline)}</p>
           <p class="footer-disclaimer">${esc(content.footer.notProvider)}</p>

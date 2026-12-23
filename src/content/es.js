@@ -39,12 +39,12 @@ export default {
     independence: {
       title: 'Independencia y Precios: Sin Comisiones del Hospital, Tarifas Claras',
       description:
-        'Cómo se financia ChinaMedNav, por qué rechazamos comisiones de derivación hospitalaria y qué cubre exactamente nuestra tarifa de coordinación. No somos un proveedor médico.'
+        'Cómo se financia SinoMedDesk, por qué rechazamos comisiones de derivación hospitalaria y qué cubre exactamente nuestra tarifa de coordinación. No somos un proveedor médico.'
     },
     about: {
-      title: 'Sobre ChinaMedNav: Coordinación Independiente de Viaje Médico',
+      title: 'Sobre SinoMedDesk: Coordinación Independiente de Viaje Médico',
       description:
-        'Quién es ChinaMedNav, cómo trabaja nuestra mesa de coordinación y por qué rechazamos comisiones de derivación hospitalaria. Coordinación independiente, no un proveedor médico.'
+        'Quién es SinoMedDesk, cómo trabaja nuestra mesa de coordinación y por qué rechazamos comisiones de derivación hospitalaria. Coordinación independiente, no un proveedor médico.'
     },
     contact: {
       title: 'Contacto: Hable con un Coordinador de Viaje Médico',
@@ -54,20 +54,20 @@ export default {
     privacy: {
       title: 'Política de Privacidad: Cómo Tratamos sus Datos de Salud',
       description:
-        'Cómo ChinaMedNav recopila, usa, transfiere y elimina datos personales y de salud, incluidos los derechos del RGPD, RGPD del Reino Unido, FADP suizo, CCPA/CPRA, PIPEDA y PDPA.'
+        'Cómo SinoMedDesk recopila, usa, transfiere y elimina datos personales y de salud, incluidos los derechos del RGPD, RGPD del Reino Unido, FADP suizo, CCPA/CPRA, PIPEDA y PDPA.'
     },
     terms: {
       title: 'Términos del Servicio: Acuerdo de Coordinación de Viaje Médico',
       description:
-        'El contrato entre usted y ChinaMedNav: nuestro rol como coordinador no médico, la separación de tarifas, la tarifa de revisión previa y sus límites de reembolso, y la limitación de responsabilidad.'
+        'El contrato entre usted y SinoMedDesk: nuestro rol como coordinador no médico, la separación de tarifas, la tarifa de revisión previa y sus límites de reembolso, y la limitación de responsabilidad.'
     },
     disclaimer: {
-      title: 'Aviso Médico y Declaración de No Afiliación | ChinaMedNav',
+      title: 'Aviso Médico y Declaración de No Afiliación | SinoMedDesk',
       description:
-        'ChinaMedNav no es un proveedor de salud, no ejerce la medicina y no tiene afiliación exclusiva con los hospitales citados. Nunca se garantiza ningún resultado clínico.'
+        'SinoMedDesk no es un proveedor de salud, no ejerce la medicina y no tiene afiliación exclusiva con los hospitales citados. Nunca se garantiza ningún resultado clínico.'
     },
     cookies: {
-      title: 'Política de Cookies y Consentimiento de Analítica | ChinaMedNav',
+      title: 'Política de Cookies y Consentimiento de Analítica | SinoMedDesk',
       description:
         'Qué cookies utiliza este sitio, por qué pedimos consentimiento antes de cargar Google Analytics y cómo cambiar o retirar su elección en cualquier momento.'
     }
@@ -94,7 +94,7 @@ export default {
     freeEval: 'Evaluación gratuita del caso',
     howItWorks: 'Cómo funciona',
     whatsapp: 'Hablar por WhatsApp',
-    whatsappMsg: 'Hola ChinaMedNav, me gustaría una evaluación gratuita. Mi condición o tratamiento de interés es: ',
+    whatsappMsg: 'Hola SinoMedDesk, me gustaría una evaluación gratuita. Mi condición o tratamiento de interés es: ',
     lastUpdated: 'Última actualización',
     readMore: 'Leer la guía completa',
     backHome: 'Volver al inicio',
@@ -104,7 +104,7 @@ export default {
     breadcrumbHome: 'Inicio',
     onThisPage: 'En esta página',
     notMedicalAdvice: 'No es consejo médico. No somos un proveedor médico.',
-    emergencyNote: '¿Emergencia médica? Llame de inmediato a su número local de emergencias. ChinaMedNav no presta atención de urgencia.'
+    emergencyNote: '¿Emergencia médica? Llame de inmediato a su número local de emergencias. SinoMedDesk no presta atención de urgencia.'
   },
 
   trust: {
@@ -286,12 +286,12 @@ export default {
       heading: 'Costos transparentes: a quién paga y cuánto',
       sub: 'Dos pagos separados, nunca mezclados. El hospital le factura la atención médica. Nosotros solo facturamos la coordinación.',
       table: {
-        caption: 'Separación de costos en ChinaMedNav',
+        caption: 'Separación de costos en SinoMedDesk',
         head: ['Concepto', 'Se paga a', 'Rango típico', 'Notas'],
         rows: [
           ['Tratamiento, cirugía, fármacos, implantes, hospitalización', 'Al hospital, directamente', 'Según presupuesto hospitalario', 'Factura oficial del hospital. Nunca recargamos ni rebajamos honorarios médicos.'],
-          ['Traducción de historial y revisión previa', 'ChinaMedNav', '$99 – $299', 'Fijo, cotizado antes de pagar. Cubre traducción, envío y respuestas escritas.'],
-          ['Tarifa de coordinación', 'ChinaMedNav', 'Cotizada por caso', 'Cubre acompañamiento, interpretación, logística e historial. Se liquida el día 1 de llegada.'],
+          ['Traducción de historial y revisión previa', 'SinoMedDesk', '$99 – $299', 'Fijo, cotizado antes de pagar. Cubre traducción, envío y respuestas escritas.'],
+          ['Tarifa de coordinación', 'SinoMedDesk', 'Cotizada por caso', 'Cubre acompañamiento, interpretación, logística e historial. Se liquida el día 1 de llegada.'],
           ['Viajes, hotel, transporte local', 'Proveedores externos', 'A costo', 'Opcional. Reservado a petición suya, sin recargo.']
         ]
       },
@@ -381,7 +381,7 @@ export default {
       city: ['Sin preferencia — recomiéndenme', 'Shanghái', 'Pekín', 'Cantón', 'Shenzhen', 'Chengdú']
     },
     consent:
-      'Entiendo que ChinaMedNav es un servicio de coordinación de viajes médicos, no un proveedor de salud, y que no ofrece diagnóstico ni consejo médico. Consiento el tratamiento de la información que envío, incluida información de salud, con la finalidad de responder a mi consulta, según la Política de Privacidad.',
+      'Entiendo que SinoMedDesk es un servicio de coordinación de viajes médicos, no un proveedor de salud, y que no ofrece diagnóstico ni consejo médico. Consiento el tratamiento de la información que envío, incluida información de salud, con la finalidad de responder a mi consulta, según la Política de Privacidad.',
     honeypot: 'Deje este campo vacío',
     submit: 'Solicitar evaluación gratuita',
     submitting: 'Enviando…',
@@ -404,7 +404,7 @@ export default {
     failure: {
       title: 'No hemos podido enviar el formulario en este momento.',
       body: 'No se ha perdido nada: escríbanos por correo o por WhatsApp y lo atenderemos de inmediato.',
-      emailCta: 'Escribir a contact@yourdomain.com',
+      emailCta: 'Escribir a contact@sinomeddesk.com',
       whatsappCta: 'Hablar por WhatsApp'
     },
     privacyNote:
@@ -422,7 +422,7 @@ export default {
           h2: 'La regla que hace legibles los costos médicos en China',
           p: [
             'Todo acuerdo legítimo de viaje médico tiene dos facturas separadas: una del hospital por la atención médica y otra del coordinador por los servicios de coordinación. Si un proveedor las mezcla —"paquete todo incluido, $19,800"— usted no puede saber si los honorarios médicos fueron recargados.',
-            'En ChinaMedNav el hospital le factura directamente, a su propio precio, y usted recibe la factura oficial china (fapiao). Nuestra tarifa de coordinación se cotiza por separado y por escrito antes de que se comprometa a nada.'
+            'En SinoMedDesk el hospital le factura directamente, a su propio precio, y usted recibe la factura oficial china (fapiao). Nuestra tarifa de coordinación se cotiza por separado y por escrito antes de que se comprometa a nada.'
           ]
         },
         {
@@ -438,10 +438,10 @@ export default {
           ]
         },
         {
-          h2: 'Qué cobra ChinaMedNav',
+          h2: 'Qué cobra SinoMedDesk',
           p: ['Nuestras tarifas son fijas o se cotizan por caso, nunca como porcentaje de su factura médica, lo que crearía un incentivo para orientarle hacia una atención más cara.'],
           table: {
-            caption: 'Tarifario de ChinaMedNav',
+            caption: 'Tarifario de SinoMedDesk',
             head: ['Tarifa', 'Importe', 'Cuándo se paga', 'Qué cubre'],
             rows: [
               ['Evaluación inicial del caso', 'Gratuita', '—', 'Triaje, opinión de viabilidad, lista corta de ciudad y departamento'],
@@ -871,7 +871,7 @@ export default {
       {
         h2: 'Somos un coordinador independiente',
         p: [
-          'ChinaMedNav es un servicio de coordinación de viajes médicos. Organizamos traducción de historiales, envío a hospitales, reserva de citas, documentación de visa, interpretación, acompañamiento y archivo de historiales.',
+          'SinoMedDesk es un servicio de coordinación de viajes médicos. Organizamos traducción de historiales, envío a hospitales, reserva de citas, documentación de visa, interpretación, acompañamiento y archivo de historiales.',
           'No somos un hospital, una clínica, un grupo médico ni un empleador de médicos. No diagnosticamos, no recetamos, no tratamos ni tomamos decisiones clínicas. Toda decisión clínica la toma un médico colegiado del hospital que usted elija.'
         ]
       },
@@ -890,14 +890,14 @@ export default {
       {
         h2: 'No estamos afiliados a los hospitales que mencionamos',
         p: [
-          'No tenemos ninguna relación exclusiva, oficial o de agencia con ningún hospital o departamento internacional mencionado en este sitio, y ningún médico que le trate es empleado, contratista ni remunerado por ChinaMedNav.',
+          'No tenemos ninguna relación exclusiva, oficial o de agencia con ningún hospital o departamento internacional mencionado en este sitio, y ningún médico que le trate es empleado, contratista ni remunerado por SinoMedDesk.',
           'Los nombres y descripciones de hospitales se ofrecen solo con fines informativos. La acreditación, las capacidades departamentales y los precios se vuelven a verificar en cada caso individual antes de cualquier derivación, y pueden cambiar sin previo aviso.'
         ]
       },
       {
         h2: 'Cómo nos financiamos',
         table: {
-          caption: 'Tarifario de ChinaMedNav',
+          caption: 'Tarifario de SinoMedDesk',
           head: ['Tarifa', 'Importe', 'Cuándo se paga', 'Límite de reembolso'],
           rows: [
             ['Evaluación inicial del caso', 'Gratuita', '—', 'No hay pago, nada que reembolsar'],
@@ -951,12 +951,12 @@ export default {
     eyebrow: 'Quiénes somos',
     h1: 'Una mesa de coordinación independiente: ni hospital ni agencia',
     lead:
-      'ChinaMedNav organiza el tratamiento de pacientes internacionales en los mejores hospitales de China. Traducimos y enviamos su historial, coordinamos el servicio correcto, preparamos la documentación de visa, interpretamos sobre el terreno y archivamos un informe de alta en inglés para su médico de cabecera. Toda decisión clínica sigue en manos de los médicos que le tratan.',
+      'SinoMedDesk organiza el tratamiento de pacientes internacionales en los mejores hospitales de China. Traducimos y enviamos su historial, coordinamos el servicio correcto, preparamos la documentación de visa, interpretamos sobre el terreno y archivamos un informe de alta en inglés para su médico de cabecera. Toda decisión clínica sigue en manos de los médicos que le tratan.',
     story: {
       h2: 'Por qué existimos',
       p: [
         'La mayoría de los pacientes que nos escriben ya han hecho lo evidente: tienen un diagnóstico, una carpeta de imágenes y el nombre de un hospital que encontraron en un foro, por un amigo o en un buscador. Lo que no tienen es una forma de saber si ese hospital es el servicio adecuado para su caso, o simplemente el que mejor paga a los intermediarios.',
-        'ChinaMedNav existe para eliminar esa incertidumbre. Trabajamos como una mesa de coordinación: un coordinador con nombre y apellido lleva su caso desde el primer mensaje hasta el informe de alta, y nuestro único ingreso es la tarifa que usted nos paga.',
+        'SinoMedDesk existe para eliminar esa incertidumbre. Trabajamos como una mesa de coordinación: un coordinador con nombre y apellido lleva su caso desde el primer mensaje hasta el informe de alta, y nuestro único ingreso es la tarifa que usted nos paga.',
         'No ejercemos la medicina, no empleamos médicos y no tenemos contrato con ningún hospital. El hospital le factura directamente, a sus propios precios. Nuestra tarifa de coordinación se cotiza aparte y por escrito, antes de que usted se comprometa a nada.'
       ]
     },
@@ -1144,7 +1144,7 @@ export default {
       }
     },
     scopeNote:
-      'ChinaMedNav es un servicio de coordinación, no un hospital. No podemos dar consejo médico, confirmar una cita sin un plan escrito ni gestionar un tratamiento que un médico no haya aceptado realizar.'
+      'SinoMedDesk es un servicio de coordinación, no un hospital. No podemos dar consejo médico, confirmar una cita sin un plan escrito ni gestionar un tratamiento que un médico no haya aceptado realizar.'
   },
 
   legal: {
@@ -1155,14 +1155,14 @@ export default {
         {
           h2: '1. Quiénes somos y qué cubre esta política',
           p: [
-            'ChinaMedNav ("nosotros") opera este sitio web y presta servicios de coordinación de viajes médicos. Esta política explica cómo tratamos la información personal cuando visita nuestro sitio, envía una consulta o utiliza nuestros servicios de coordinación.',
-            'A efectos de la legislación de protección de datos, ChinaMedNav es el responsable del tratamiento de la información personal descrita en esta política. Los datos de contacto figuran en la sección 14.'
+            'SinoMedDesk ("nosotros") opera este sitio web y presta servicios de coordinación de viajes médicos. Esta política explica cómo tratamos la información personal cuando visita nuestro sitio, envía una consulta o utiliza nuestros servicios de coordinación.',
+            'A efectos de la legislación de protección de datos, SinoMedDesk es el responsable del tratamiento de la información personal descrita en esta política. Los datos de contacto figuran en la sección 14.'
           ]
         },
         {
           h2: '2. Importante: no somos un proveedor de salud ni una entidad cubierta por HIPAA',
           p: [
-            'ChinaMedNav no es un hospital, una clínica, una consulta médica ni ningún otro proveedor de atención sanitaria. No creamos ni mantenemos historiales médicos y no prestamos tratamiento.',
+            'SinoMedDesk no es un hospital, una clínica, una consulta médica ni ningún otro proveedor de atención sanitaria. No creamos ni mantenemos historiales médicos y no prestamos tratamiento.',
             'Dado que no somos una entidad cubierta ni un asociado comercial según la Ley de Portabilidad y Responsabilidad del Seguro Médico de EE. UU. (HIPAA), HIPAA no rige la información que nos envía. Su información está protegida por las leyes enumeradas en la sección 11, por nuestros compromisos contractuales y por las medidas de seguridad de la sección 12. Si necesita atención protegida por HIPAA, debe obtenerla de un proveedor sanitario cubierto en Estados Unidos.',
             'Tenga en cuenta que, una vez que un hospital en China recibe su historial, ese hospital se convierte en responsable de sus propios registros de pacientes y los trata conforme a la legislación china y a su propia política de privacidad.'
           ]
@@ -1338,7 +1338,7 @@ export default {
         {
           h2: '14. Contacto y reclamaciones',
           p: [
-            'Consultas, solicitudes y reclamaciones de privacidad: contact@yourdomain.com — indique "Privacy request" en el asunto.',
+            'Consultas, solicitudes y reclamaciones de privacidad: contact@sinomeddesk.com — indique "Privacy request" en el asunto.',
             'Acusaremos recibo de una reclamación en 5 días hábiles y responderemos de forma sustantiva en 30 días. Si no queda satisfecho, tiene derecho a reclamar ante la autoridad de protección de datos de su país o región.'
           ]
         },
@@ -1353,25 +1353,25 @@ export default {
 
     terms: {
       h1: 'Términos del Servicio',
-      lead: 'El acuerdo entre usted y ChinaMedNav. Léalo antes de enviar una consulta o contratar nuestros servicios.',
+      lead: 'El acuerdo entre usted y SinoMedDesk. Léalo antes de enviar una consulta o contratar nuestros servicios.',
       sections: [
         {
           h2: '1. Aceptación de estos términos',
           p: [
-            'Al usar este sitio web, enviar una consulta o contratar a ChinaMedNav, usted acepta estos Términos del Servicio. Si no está de acuerdo, no utilice el sitio web ni nuestros servicios. Si actúa en nombre de otra persona, confirma que está autorizado para ello.'
+            'Al usar este sitio web, enviar una consulta o contratar a SinoMedDesk, usted acepta estos Términos del Servicio. Si no está de acuerdo, no utilice el sitio web ni nuestros servicios. Si actúa en nombre de otra persona, confirma que está autorizado para ello.'
           ]
         },
         {
           h2: '2. Qué somos, y qué no somos',
           p: [
-            'ChinaMedNav es un servicio independiente de coordinación, traducción y logística de viajes médicos. Organizamos: traducción de historiales médicos, envío de historiales para revisión previa hospitalaria, reserva de citas, apoyo en documentación de visa, interpretación, acompañamiento, etiquetado de medicación en inglés y archivo de historiales de alta en inglés.',
+            'SinoMedDesk es un servicio independiente de coordinación, traducción y logística de viajes médicos. Organizamos: traducción de historiales médicos, envío de historiales para revisión previa hospitalaria, reserva de citas, apoyo en documentación de visa, interpretación, acompañamiento, etiquetado de medicación en inglés y archivo de historiales de alta en inglés.',
             'No proporcionamos diagnóstico médico, consejo médico, recetas, tratamiento, decisiones clínicas ni segundas opiniones. No somos un proveedor de salud, no somos agentes de ningún hospital y no empleamos ni contratamos a los médicos que le tratan. Nada en este sitio web constituye consejo médico.'
           ]
         },
         {
           h2: '3. No existe relación médico-paciente',
           p: [
-            'Usar este sitio web o comunicarse con nuestros coordinadores no crea una relación médico-paciente entre usted y ChinaMedNav ni su personal. La relación clínica se forma únicamente entre usted y el hospital y los médicos que decida contratar, bajo sus propios términos y consentimientos.'
+            'Usar este sitio web o comunicarse con nuestros coordinadores no crea una relación médico-paciente entre usted y SinoMedDesk ni su personal. La relación clínica se forma únicamente entre usted y el hospital y los médicos que decida contratar, bajo sus propios términos y consentimientos.'
           ]
         },
         {
@@ -1423,7 +1423,7 @@ export default {
         {
           h2: '10. Propiedad intelectual',
           p: [
-            'El contenido, diseño, texto, gráficos y código de este sitio web pertenecen a ChinaMedNav o a nuestros licenciantes y están protegidos por derechos de autor y otras leyes de propiedad intelectual. Puede ver e imprimir el contenido para uso personal y no comercial. No puede copiar, reproducir, republicar ni crear obras derivadas sin nuestro permiso por escrito.',
+            'El contenido, diseño, texto, gráficos y código de este sitio web pertenecen a SinoMedDesk o a nuestros licenciantes y están protegidos por derechos de autor y otras leyes de propiedad intelectual. Puede ver e imprimir el contenido para uso personal y no comercial. No puede copiar, reproducir, republicar ni crear obras derivadas sin nuestro permiso por escrito.',
             'Los nombres y marcas de hospitales pertenecen a sus respectivos titulares y se usan solo para identificación.'
           ]
         },
@@ -1441,7 +1441,7 @@ export default {
         {
           h2: '12. Indemnización',
           p: [
-            'Usted acepta indemnizar y mantener indemne a ChinaMedNav y a nuestro personal frente a cualquier reclamación, pérdida, responsabilidad o gasto derivado del incumplimiento de estos términos, de la entrega de información inexacta o del incumplimiento de instrucciones médicas o de viaje.'
+            'Usted acepta indemnizar y mantener indemne a SinoMedDesk y a nuestro personal frente a cualquier reclamación, pérdida, responsabilidad o gasto derivado del incumplimiento de estos términos, de la entrega de información inexacta o del incumplimiento de instrucciones médicas o de viaje.'
           ]
         },
         {
@@ -1453,14 +1453,14 @@ export default {
         {
           h2: '14. Ley aplicable y resolución de controversias',
           p: [
-            'Estos términos se rigen por las leyes de la jurisdicción donde está establecida ChinaMedNav, sin atender a las normas de conflicto de leyes. Las normas imperativas de protección al consumidor y de protección de datos de su país de residencia siguen aplicándose cuando no pueden excluirse.',
+            'Estos términos se rigen por las leyes de la jurisdicción donde está establecida SinoMedDesk, sin atender a las normas de conflicto de leyes. Las normas imperativas de protección al consumidor y de protección de datos de su país de residencia siguen aplicándose cuando no pueden excluirse.',
             'Antes de presentar una reclamación formal, acepta contactarnos por escrito y concedernos 30 días para resolver el asunto. Donde la ley lo permita, las controversias se someten a la jurisdicción exclusiva de los tribunales de nuestro lugar de establecimiento. Nada de lo anterior le impide usar los mecanismos obligatorios de resolución de controversias de consumo disponibles en su país.'
           ]
         },
         {
           h2: '15. Cambios y contacto',
           p: [
-            'Podemos actualizar estos términos. La versión vigente en el momento en que nos contrata rige esa contratación. Consultas sobre estos términos: contact@yourdomain.com.'
+            'Podemos actualizar estos términos. La versión vigente en el momento en que nos contrata rige esa contratación. Consultas sobre estos términos: contact@sinomeddesk.com.'
           ]
         }
       ]
@@ -1473,13 +1473,13 @@ export default {
         {
           h2: '1. No somos un proveedor de salud',
           p: [
-            'ChinaMedNav es un servicio de coordinación de viajes médicos. No ejercemos la medicina, no estamos habilitados para diagnosticar ni tratar ninguna condición, y no ofrecemos consejo médico, recetas ni opiniones clínicas. La información de este sitio web es información general sobre logística de viajes médicos y no sustituye la valoración de un médico cualificado.'
+            'SinoMedDesk es un servicio de coordinación de viajes médicos. No ejercemos la medicina, no estamos habilitados para diagnosticar ni tratar ninguna condición, y no ofrecemos consejo médico, recetas ni opiniones clínicas. La información de este sitio web es información general sobre logística de viajes médicos y no sustituye la valoración de un médico cualificado.'
           ]
         },
         {
           h2: '2. Sin afiliación con los hospitales que mencionamos',
           p: [
-            'No tenemos ninguna relación exclusiva, oficial, de agencia o de asociación con ningún hospital, departamento internacional, grupo médico o médico mencionado o descrito en este sitio web. Ningún médico que le trate es empleado, contratista ni remunerado por ChinaMedNav.',
+            'No tenemos ninguna relación exclusiva, oficial, de agencia o de asociación con ningún hospital, departamento internacional, grupo médico o médico mencionado o descrito en este sitio web. Ningún médico que le trate es empleado, contratista ni remunerado por SinoMedDesk.',
             'Los nombres, descripciones e información de especialidades de hospitales se ofrecen solo para identificación y referencia general. No constituyen una recomendación y pueden estar incompletos o desactualizados. La acreditación, las capacidades departamentales, los precios y la disponibilidad se vuelven a verificar en cada caso individual antes de cualquier derivación, y pueden cambiar sin previo aviso.',
             'Todos los nombres y marcas de hospitales pertenecen a sus respectivos titulares.'
           ]
@@ -1524,7 +1524,7 @@ export default {
         },
         {
           h2: '9. Consultas',
-          p: ['Si algo de esta página no queda claro, pregúntenos antes de comprometerse a nada: contact@yourdomain.com.']
+          p: ['Si algo de esta página no queda claro, pregúntenos antes de comprometerse a nada: contact@sinomeddesk.com.']
         }
       ]
     },
@@ -1545,8 +1545,8 @@ export default {
             caption: 'Inventario de cookies y almacenamiento',
             head: ['Nombre / proveedor', 'Categoría', 'Finalidad', 'Duración'],
             rows: [
-              ['cmn_cookie_consent (almacenamiento local)', 'Estrictamente necesaria', 'Remember su elección de cookies para no volver a preguntar', '12 meses'],
-              ['cmn_lang (almacenamiento local)', 'Estrictamente necesaria', 'Recordar su idioma preferido', '12 meses'],
+              ['smd_cookie_consent (almacenamiento local)', 'Estrictamente necesaria', 'Remember su elección de cookies para no volver a preguntar', '12 meses'],
+              ['smd_lang (almacenamiento local)', 'Estrictamente necesaria', 'Recordar su idioma preferido', '12 meses'],
               ['_ga, _ga_* (Google Analytics 4)', 'Analítica: se carga solo con consentimiento', 'Mide páginas vistas, fuentes de tráfico e interacción, de forma agregada', 'Hasta 14 meses'],
               ['Cookies de seguridad de Cloudflare', 'Estrictamente necesarias', 'Protege el sitio frente a tráfico malicioso y abuso', 'Sesión a 24 horas']
             ]
@@ -1580,7 +1580,7 @@ export default {
         },
         {
           h2: '7. Contacto',
-          p: ['Consultas sobre cookies: contact@yourdomain.com.']
+          p: ['Consultas sobre cookies: contact@sinomeddesk.com.']
         }
       ]
     }
@@ -1606,7 +1606,7 @@ export default {
       title: 'Algo ha salido mal',
       h1: 'Hemos tenido un problema temporal',
       body: 'Es un problema nuestro, no suyo. Si estaba enviando una consulta, no se ha perdido nada: envíenosla directamente y la atenderemos de inmediato.',
-      email: 'Escribir a contact@yourdomain.com',
+      email: 'Escribir a contact@sinomeddesk.com',
       whatsapp: 'Hablar por WhatsApp',
       home: 'Volver al inicio'
     },
@@ -1622,7 +1622,7 @@ export default {
       title: 'No disponible temporalmente',
       h1: 'Estamos actualizando el sitio',
       body: 'Estamos haciendo mejoras y volveremos enseguida. Su caso está a salvo: si nos necesita ahora, contáctenos directamente abajo.',
-      email: 'Escribir a contact@yourdomain.com',
+      email: 'Escribir a contact@sinomeddesk.com',
       whatsapp: 'Hablar por WhatsApp'
     }
   },
@@ -1643,7 +1643,7 @@ export default {
     colCompany: 'Empresa y legal',
     colContact: 'Contacto',
     rights: 'Todos los derechos reservados.',
-    notProvider: 'ChinaMedNav es un servicio de coordinación de viajes médicos, no un proveedor de salud. No ofrecemos consejo médico, diagnóstico ni tratamiento.',
+    notProvider: 'SinoMedDesk es un servicio de coordinación de viajes médicos, no un proveedor de salud. No ofrecemos consejo médico, diagnóstico ni tratamiento.',
     noGuarantee: 'No se garantiza ningún resultado clínico. La información hospitalaria es ilustrativa y se verifica de nuevo en cada caso.'
   }
 };

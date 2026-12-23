@@ -1,9 +1,9 @@
 {
-  "name": "chinamednav",
+  "name": "sinomeddesk",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "ChinaMedNav — international medical travel coordination site (static site + Cloudflare Worker).",
+  "description": "SinoMedDesk — international medical travel coordination site (static site + Cloudflare Worker).",
   "scripts": {
     "build": "node build.mjs",
     "dev": "node build.mjs && wrangler dev",

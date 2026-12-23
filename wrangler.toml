@@ -1,4 +1,4 @@
-name = "chinamednav"
+name = "sinomeddesk"
 main = "src/worker.js"
 compatibility_date = "2025-01-01"
 
@@ -17,14 +17,14 @@ not_found_handling = "404-page"
 # ---------------------------------------------------------------------------
 [vars]
 # Inbox that receives case evaluation requests (must be a verified Email Routing destination)
-TO_EMAIL = "contact@yourdomain.com"
+TO_EMAIL = "contact@sinomeddesk.com"
 # Sender address — must be on a domain with Email Routing enabled
-FROM_EMAIL = "inquiry@yourdomain.com"
+FROM_EMAIL = "inquiry@sinomeddesk.com"
 
 # Optional: restrict the form endpoint to your production origin.
 # Leave commented out until the custom domain is live, otherwise submissions
 # from the *.workers.dev preview URL are rejected with 403.
-# ALLOWED_ORIGIN = "https://www.chinamednav.com"
+# ALLOWED_ORIGIN = "https://www.sinomeddesk.com"
 
 # ---------------------------------------------------------------------------
 # Email binding
@@ -35,7 +35,7 @@ FROM_EMAIL = "inquiry@yourdomain.com"
 #
 # [[send_email]]
 # name = "SEND_EMAIL"
-# destination_address = "contact@yourdomain.com"
+# destination_address = "contact@sinomeddesk.com"
 
 # ---------------------------------------------------------------------------
 # Optional: durable rate limiting
