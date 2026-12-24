@@ -62,6 +62,41 @@ export default {
       description:
         'Guangzhou hospitals for international patients: tertiary international departments, JCI-accredited facilities, key specialties, costs and logistics.'
     },
+    'city-shenzhen': {
+      title: 'Shenzhen Medical Tourism: Hospitals, Screening & Dental Care',
+      description:
+        'Shenzhen hospitals for international patients: health screening, dental and eye care, cardiology, airport access and practical logistics near Hong Kong.'
+    },
+    'city-chengdu': {
+      title: 'Chengdu Medical Tourism: West China Hospital & TCM Care',
+      description:
+        'Chengdu hospitals for international patients: West China Hospital, stomatology, TCM and rehabilitation, costs and practical logistics for western China.'
+    },
+    'city-hangzhou': {
+      title: 'Hangzhou Medical Tourism: Zhejiang University Hospitals & IVF',
+      description:
+        'Hangzhou hospitals for international patients: Zhejiang University centres, oncology, cardiology and IVF, with Shanghai 45–60 minutes away by rail.'
+    },
+    'city-chongqing': {
+      title: 'Chongqing Medical Tourism: Cardiology, Paediatrics & Orthopedics',
+      description:
+        'Chongqing hospitals for international patients: cardiology, orthopaedics, paediatric referral care and oncology, with costs below the coast.'
+    },
+    'city-wuhan': {
+      title: 'Wuhan Medical Tourism: Tongji, Union & Stomatology Hospitals',
+      description:
+        'Wuhan hospitals for international patients: Tongji and Union cardiology, neurosurgery, dental care at the university stomatology hospital, and rail links.'
+    },
+    'city-nanjing': {
+      title: 'Nanjing Medical Tourism: Oncology, Cardiology & Orthopedics',
+      description:
+        'Nanjing hospitals for international patients: oncology, cardiology and orthopaedic centres in Jiangsu, 1–1.5 hours from Shanghai by high-speed rail.'
+    },
+    'city-xian': {
+      title: 'Xi\'an Medical Tourism: Orthopedics, Dental & Cancer Care',
+      description:
+        'Xi\'an hospitals for international patients: orthopaedics and joint replacement, stomatology, oncology and cardiology at Air Force Medical University centres.'
+    },
     network: {
       title: 'China Hospital Network: {hospitals} Top Hospitals in {cities} Cities',
       description:
@@ -148,30 +183,29 @@ export default {
   },
 
   trust: {
-    hospitals: '20+ partner tertiary & JCI hospitals',
-    response: '2–12h written human triage',
-    billing: '100% hospital fees paid directly',
-    commission: '0 hospital referral commissions'
+    hospitals: '20+ tertiary & JCI',
+    response: '2–12h written triage',
+    billing: '100% direct payment',
+    commission: '0 referral fees'
   },
 
   home: {
     hero: {
       eyebrow: 'Independent medical travel coordination',
-      h1: 'China\'s top tertiary hospital specialists. Hospital fees paid directly. Coordinated transparently end to end.',
+      h1: "Access China's top tertiary specialty teams. Pay hospital fees directly.",
       lead:
-        'For oncology, orthopedic joint replacement, neurological and rare-disease assessment, cardiovascular care, fertility and executive screening. Pick one condition and we map the department, a short hospital list and the next steps. A named coordinator then sends a written feasibility read within 2–12 hours — free, no card, before you commit to travel.',
+        'Oncology, orthopedics, neurology, cardiovascular care, fertility and more. Free human triage, written feasibility read in 2–12 hours.',
       primary: 'Free Case Evaluation',
       secondary: 'How It Works',
       matcher: {
-        label: 'Not sure which city or hospital? Match by your condition or need:',
+        title: 'Not sure which city or hospital?',
+        label: 'Match by your condition or need',
         placeholder: 'Choose a condition or need…',
-        button: 'See matched hospitals & process'
+        button: 'See matched hospitals & process',
+        note: 'Free: written feasibility read, the right department and the records we need.'
       },
-      reassure: 'You do not need to pick a city in advance — tell us the diagnosis first, and our free initial review will match the right department and hospital for you.',
-      pillsLabel: 'Jump to a specialty',
-      note: 'No payment required to start. Hospital fees are paid by you directly to the hospital; you only pay a coordination fee once you accept a written plan, quoted per case in writing.'
+      pillsLabel: 'Jump to a specialty'
     },
-
     tabs: {
       heading: 'Choose your care track',
       sub: 'Two distinct pathways, each with its own timeline, hospital shortlist and cost structure.',
@@ -242,7 +276,6 @@ export default {
         'Our directory covers {cities} cities and {hospitals} tertiary hospitals. These five hubs are where we coordinate most cases — each has tertiary (Grade A, Class 3) hospitals with dedicated international departments, and several hold JCI accreditation.',
       note:
         'Hospital listings are illustrative of the networks we work with. Accreditation status and department capabilities are re-verified for every case before any referral.',
-      consultLabel: 'Ask about hospitals in this city',
       items: [
         {
           name: 'Shanghai',
@@ -794,7 +827,7 @@ export default {
     directions: {
       heading: 'Eight directions: from condition to hospitals to next step',
       lead:
-        'Start with the direction closest to your diagnosis. Every card ends with a free evaluation for that condition, which pre-selects the matching category on the contact form.'
+        'Start with the direction closest to your diagnosis. Every card ends with two exits: compare the cities and hospitals that concentrate this specialty, or ask us about your case — the consult link pre-selects the matching category on the contact form.'
     },
     labels: {
       conditions: 'Typical conditions covered',
@@ -804,7 +837,9 @@ export default {
         'Illustrative shortlist, not a ranking. No exclusive affiliation; accreditation and case acceptance are verified per case.',
       focus: 'Key considerations and next step',
       note: 'Boundaries and caveats',
-      cta: 'Free evaluation for this condition',
+      cta: 'Ask about this condition',
+      ctaExplore: 'Compare cities and hospitals for this specialty',
+      ctaNote: 'Two ways forward: compare the cities and hospitals for this specialty without filling in a form, or send a short summary for a free written pre-review.',
       disclaimerTitle: 'About the hospital lists:',
       disclaimer:
         'The hospitals below are publicly known tertiary (Grade 3A) or JCI-accredited institutions, shown only to illustrate the type of hospital a direction can connect to. This is not a ranking and implies no exclusive affiliation. Before any referral we re-verify accreditation status, department case volume and the treating team\'s subspecialty for that individual case.',
@@ -1207,8 +1242,8 @@ export default {
         ],
         note: 'Implants may need several visits or a second-stage procedure, and refractive surgery has clear indications and contraindications. Suitability and technique are decided by the specialist after examination.',
         categories: [
-          { category: 'dental', label: 'Free evaluation for dental' },
-          { category: 'eye', label: 'Free evaluation for eye care' }
+          { category: 'dental', label: 'Ask about dental care' },
+          { category: 'eye', label: 'Ask about eye surgery' }
         ]
       }
     ],
@@ -2417,18 +2452,16 @@ export default {
     directory: {
       h2: 'Compare the gateway cities',
       lead:
-        'Filter by region or by the specialty you need. Each card shows the international airport codes, how many tertiary hospitals are listed in our directory, three flagship specialties and the typical wait for a first specialist appointment.',
-      regionLabel: 'Region',
+        'Search by city name or airport code, or narrow the list by the specialty you need and by how you want to arrive — a major international gateway or a specialist regional hub. Each card shows the airport codes, how many tertiary hospitals are listed in our directory, three flagship specialties and the typical wait for a first specialist appointment.',
+      searchLabel: 'Find a city',
+      searchPlaceholder: 'City name or airport code (e.g. Chengdu, CTU)',
       specialtyLabel: 'Specialty',
-      allRegions: 'All regions',
       allSpecialties: 'All specialties',
-      regions: {
-        north: 'North China',
-        east: 'East China',
-        south: 'South China',
-        southwest: 'Southwest',
-        central: 'Central China',
-        northwest: 'Northwest'
+      kindLabel: 'Hub type',
+      allKinds: 'All hubs',
+      kinds: {
+        gateway: 'Major international gateways',
+        regional: 'Specialist regional hubs'
       },
       specialties: {
         oncology: 'Oncology & CAR-T',
@@ -2460,10 +2493,10 @@ export default {
         hospitalsUnit: 'hospitals',
         hospitalsUnitOne: 'hospital',
         firstVisit: 'First consultation',
-        cityGuide: 'Read the city guide',
-        cityConsult: 'Ask about this city\'s hospitals'
+        cityGuide: 'Read the city guide'
       },
-      noResults: 'No city matches both filters. Clear one of them to see the full list.'
+      noResults: 'No city matches the current search and filters.',
+      resetLabel: 'Clear filters'
     },
     compare: {
       h2: 'Which city fits your condition? A 10-second comparison',

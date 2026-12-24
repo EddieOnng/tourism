@@ -16,10 +16,11 @@ import zh from './src/content/zh.js';
 import es from './src/content/es.js';
 import { HOSPITAL_NETWORK, NETWORK_STATS, fillCounts } from './src/content/hospitals.js';
 import { CITY_HUB, hubCity } from './src/content/cities-data.js';
+import { buildCityGuides } from './src/content/city-guides.js';
 import { GUIDE_GROUPS, GUIDE_TOTAL } from './src/content/guides-data.js';
 import { GUIDE_UPDATES, updateByRoute } from './src/content/updates-data.js';
 import { GUIDE_CASES, caseByRoute, CASE_CITIES, CASE_SPECIALTIES } from './src/content/cases-data.js';
-import { HUB_NAMES } from './src/content/facts.js';
+import { HUB_NAMES, hubName } from './src/content/facts.js';
 import { LEGAL_DOCS, LEGAL_DOC_KEYS, LEGAL_ROUTES, legalRouteKey, LEGAL_NAV, LEGAL_META_EN, CONSENT_VERSION } from './src/content/legal-docs.js';
 import { treatmentHospital } from './src/content/treatments-data.js';
 import { FACTS, FACT_TEXT, normalizeContent, assertCityAlignment } from './src/content/facts.js';
@@ -35,10 +36,16 @@ const PUBLIC = path.join(__dirname, 'public');
 // Every string passes through the facts normaliser: fees, triage windows and
 // pre-review turnarounds always render in the canonical wording derived from
 // src/content/facts.js. The build stops if a city list drifts from CITY_HUB.
+// Tier-2 city guides live in src/content/city-guides.js; merge them into the
+// `cities` block so renderCity() and the schema builders see one shape.
+const withCityGuides = (base, lang) => ({
+  ...base,
+  cities: { ...base.cities, ...buildCityGuides(lang) }
+});
 const CONTENT = {
-  en: normalizeContent(en, 'en'),
-  zh: normalizeContent(zh, 'zh'),
-  es: normalizeContent(es, 'es')
+  en: normalizeContent(withCityGuides(en, 'en'), 'en'),
+  zh: normalizeContent(withCityGuides(zh, 'zh'), 'zh'),
+  es: normalizeContent(withCityGuides(es, 'es'), 'es')
 };
 for (const lang of LANGS) assertCityAlignment(CONTENT[lang], lang);
 
@@ -57,9 +64,7 @@ const BODIES = {
   'guide-visa': (l, c) => renderGuide(l, c, 'visa'),
   'guide-visa-entry': (l, c) => renderVisaEntry(l, c),
   cities: (l, c) => renderCities(l, c),
-  'city-shanghai': (l, c) => renderCity(l, c, 'shanghai'),
-  'city-beijing': (l, c) => renderCity(l, c, 'beijing'),
-  'city-guangzhou': (l, c) => renderCity(l, c, 'guangzhou'),
+  ...Object.fromEntries(CITY_HUB.map((h) => [h.guide, (l, c) => renderCity(l, c, h.id)])),
   network: (l, c) => renderNetwork(l, c),
   independence: (l, c) => renderIndependence(l, c),
   about: (l, c) => renderAbout(l, c),
@@ -105,21 +110,16 @@ const CRUMBS = {
     { key: 'home', name: c.common.breadcrumbHome },
     { key: 'cities', name: c.nav.cities }
   ],
-  'city-shanghai': (c) => [
-    { key: 'home', name: c.common.breadcrumbHome },
-    { key: 'cities', name: c.nav.cities },
-    { key: 'city-shanghai', name: c.home.cities.items[0].name }
-  ],
-  'city-beijing': (c) => [
-    { key: 'home', name: c.common.breadcrumbHome },
-    { key: 'cities', name: c.nav.cities },
-    { key: 'city-beijing', name: c.home.cities.items[1].name }
-  ],
-  'city-guangzhou': (c) => [
-    { key: 'home', name: c.common.breadcrumbHome },
-    { key: 'cities', name: c.nav.cities },
-    { key: 'city-guangzhou', name: c.home.cities.items[2].name }
-  ],
+  ...Object.fromEntries(
+    CITY_HUB.map((h) => [
+      h.guide,
+      (c, lang) => [
+        { key: 'home', name: c.common.breadcrumbHome },
+        { key: 'cities', name: c.nav.cities },
+        { key: h.guide, name: hubName(h.id, lang) }
+      ]
+    ])
+  ),
   network: (c) => [
     { key: 'home', name: c.common.breadcrumbHome },
     { key: 'network', name: c.network.navLabel }
@@ -155,8 +155,8 @@ for (const r of LEGAL_ROUTES) {
  * Notes (`update-*` / `case-*` routes are generated from the registries at
  * build time).
  */
-function crumbsFor(key, c) {
-  if (CRUMBS[key]) return CRUMBS[key](c);
+function crumbsFor(key, c, lang = DEFAULT_LANG) {
+  if (CRUMBS[key]) return CRUMBS[key](c, lang);
   const upd = updateByRoute(key);
   if (upd) {
     return [
@@ -181,7 +181,7 @@ function crumbsFor(key, c) {
 /** Extra JSON-LD per route. */
 function extraSchema(key, lang, c) {
   const out = [];
-  const crumbs = crumbsFor(key, c);
+  const crumbs = crumbsFor(key, c, lang);
   if (crumbs) out.push(breadcrumbSchema(lang, crumbs));
 
   if (key === 'home') {
@@ -539,18 +539,17 @@ function extraSchema(key, lang, c) {
             '@type': 'ListItem',
             position: i + 1,
             name: city[lang] || city.en,
-            url: entry.guide
-              ? routeUrl(entry.guide, lang)
-              : `${hubUrl}?city=${entry.id}#city-consult`
+            url: entry.guide ? routeUrl(entry.guide, lang) : `${hubUrl}#gateway-cities`
           };
         })
       }
     });
     out.push(faqSchema(c.citiesHub.faq));
   }
-  if (key === 'city-shanghai') out.push(faqSchema(c.cities.shanghai.faq));
-  if (key === 'city-beijing') out.push(faqSchema(c.cities.beijing.faq));
-  if (key === 'city-guangzhou') out.push(faqSchema(c.cities.guangzhou.faq));
+  if (key.startsWith('city-')) {
+    const cg = c.cities[key.replace(/^city-/, '')];
+    if (cg && cg.faq) out.push(faqSchema(cg.faq));
+  }
   if (key === 'network') {
     let position = 0;
     out.push({
@@ -708,7 +707,7 @@ function buildPages() {
         : cse
           ? renderCase(lang, c, cse)
           : BODIES[route.key](lang, c);
-      const crumbs = crumbsFor(route.key, c);
+      const crumbs = crumbsFor(route.key, c, lang);
       const bodyWithCrumbs =
         crumbs && route.key !== 'home'
           ? body.replace(
@@ -862,10 +861,8 @@ function buildLlms() {
   }).join(' · ');
   const city = (k, name) => `- [${name}](${routeUrl(k, DEFAULT_LANG)})`;
   const cities = [
-    `- [Cities overview: ${CITY_HUB.length} gateway cities compared](${routeUrl('cities', DEFAULT_LANG)}): gateway cities selected for international flight access and concentration of tertiary hospitals, with region and specialty filters, a comparison table and an accreditation guide.`,
-    ...['city-shanghai', 'city-beijing', 'city-guangzhou'].map((k) =>
-      city(k, k.replace('city-', '').replace(/^./, (c) => c.toUpperCase()))
-    )
+    `- [Cities overview: ${CITY_HUB.length} gateway cities compared](${routeUrl('cities', DEFAULT_LANG)}): gateway cities selected for international flight access and concentration of tertiary hospitals, with a keyword search plus specialty and hub-type (major international gateway / specialist regional hub) filters, a comparison table and an accreditation guide.`,
+    ...CITY_HUB.map((h) => city(h.guide, hubCity(h.id).en))
   ].join('\n');
 
   return fillCounts(`# ${SITE.name}
@@ -904,7 +901,7 @@ function buildLlms() {
 - Indicative ranges only: "Indicative range" notes state that figures are planning ranges, not real-time pharmacy quotes; dosage, course, indication, batch and settlement rules change the final amount and the hospital invoice prevails. Currency hints are USD-primary with EUR / GBP as an approximate secondary reference for US, UK and German visitors, with an explicit exchange-rate and settlement-rule disclaimer.
 
 ## Core cities and hospital network
-- [Cities overview](${routeUrl('cities', DEFAULT_LANG)}): lightweight region / specialty filters and a short medical-resource summary per gateway city (tertiary & JCI ecosystem, accreditation type, indicative length of stay). No heavy hospital database and no standalone hospital detail pages: hospital names appear only as illustrative shortlists on city and specialty pages, marked "not a ranking, no exclusive affiliation, re-verified per case". City pages keep airport/arrival rhythm, specialty strengths and a short hospital list; flight timetables and fare-comparison blocks were retired in favour of one direct-flight coverage sentence plus a boundary note that the detailed itinerary is coordinated during the free first triage. Named-physician portraits, titles and biographies are not published; department subspecialty direction and team verification replace them.
+- [Cities overview](${routeUrl('cities', DEFAULT_LANG)}): keyword search plus specialty and hub-type filters, and a short medical-resource summary per gateway city (tertiary & JCI ecosystem, accreditation type, indicative length of stay). No heavy hospital database and no standalone hospital detail pages: hospital names appear only as illustrative shortlists on city and specialty pages, marked "not a ranking, no exclusive affiliation, re-verified per case". City pages keep airport/arrival rhythm, specialty strengths and a short hospital list; flight timetables and fare-comparison blocks were retired in favour of one direct-flight coverage sentence plus a boundary note that the detailed itinerary is coordinated during the free first triage. Named-physician portraits, titles and biographies are not published; department subspecialty direction and team verification replace them.
 ${cities}
 - Other gateway cities on the overview page: Shenzhen (SZX), Chengdu (TFU / CTU), Hangzhou (HGH), Chongqing (CKG), Wuhan (WUH), Nanjing (NKG), Xi'an (XIY).
 - City tiers: Tier 1 = Shanghai (PVG / SHA), Beijing (PEK / PKX), Guangzhou (CAN); Tier 2 = the seven regional hubs above.

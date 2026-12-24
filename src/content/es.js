@@ -61,6 +61,41 @@ export default {
       description:
         'Red hospitalaria de Cantón para pacientes internacionales: departamentos internacionales de hospitales terciarios, centros con acreditación JCI, especialidades, costos y logística.'
     },
+    'city-shenzhen': {
+      title: 'Turismo médico en Shenzhen: hospitales, chequeos y dental',
+      description:
+        'Hospitales de Shenzhen para pacientes internacionales: chequeos, odontología, oftalmología y cardiología, con acceso desde Hong Kong y logística práctica.'
+    },
+    'city-chengdu': {
+      title: 'Turismo médico en Chengdú: West China, odontología y MTC',
+      description:
+        'Hospitales de Chengdú para pacientes internacionales: Hospital West China, estomatología, medicina tradicional china y rehabilitación, con costes y logística.'
+    },
+    'city-hangzhou': {
+      title: 'Turismo médico en Hangzhou: hospitales de Zhejiang y FIV',
+      description:
+        'Hospitales de Hangzhou para pacientes internacionales: centros de la Universidad de Zhejiang, oncología, cardiología y FIV, a 45–60 minutos de Shanghái.'
+    },
+    'city-chongqing': {
+      title: 'Turismo médico en Chongqing: cardiología, pediatría y trauma',
+      description:
+        'Hospitales de Chongqing para pacientes internacionales: cardiología, traumatología, pediatría y oncología, con costes inferiores a la costa.'
+    },
+    'city-wuhan': {
+      title: 'Turismo médico en Wuhan: Tongji, Union y estomatología',
+      description:
+        'Hospitales de Wuhan para pacientes internacionales: cardiología y neurocirugía en Tongji y Union, odontología universitaria y buenas conexiones ferroviarias.'
+    },
+    'city-nanjing': {
+      title: 'Turismo médico en Nankín: oncología, cardiología y trauma',
+      description:
+        'Hospitales de Nankín para pacientes internacionales: oncología, cardiología y traumatología en Jiangsu, a 1–1,5 horas de Shanghái en tren.'
+    },
+    'city-xian': {
+      title: 'Turismo médico en Xi\'an: traumatología, dental y cáncer',
+      description:
+        'Hospitales de Xi\'an para pacientes internacionales: traumatología y prótesis, estomatología, oncología y cardiología en centros de la Universidad Médica.'
+    },
     network: {
       title: 'Red hospitalaria de China: {hospitals} hospitales en {cities} ciudades',
       description:
@@ -145,30 +180,29 @@ export default {
   },
 
   trust: {
-    hospitals: '20+ hospitales terciarios y JCI socios',
-    response: 'Triaje escrito humano en 2–12 h',
-    billing: '100 % de gastos médicos pagados al hospital',
-    commission: '0 comisiones por derivación hospitalaria'
+    hospitals: '20+ hospitales y JCI',
+    response: '2–12h triaje escrito',
+    billing: '100% pago directo',
+    commission: '0 comisiones'
   },
 
   home: {
     hero: {
       eyebrow: 'Coordinación independiente de viajes médicos',
-      h1: 'Especialistas de los mejores hospitales terciarios de China. Pago directo al hospital. Coordinación transparente.',
+      h1: 'Los mejores especialistas de China. Pago directo al hospital.',
       lead:
-        'Para oncología, reemplazo articular ortopédico, evaluación neurológica y de enfermedades raras, atención cardiovascular, fertilidad y chequeo ejecutivo. Cuéntenos el diagnóstico — por WhatsApp, correo o el formulario, también si escribe en nombre de un familiar — y le indicamos el servicio, los hospitales y los pasos. Un coordinador con nombre y apellido le envía por escrito si el caso es viable en 2–12 horas; la primera revisión es gratuita y no hay que pagar nada para empezar.',
+        'Oncología, ortopedia, neurología, cardiología, fertilidad y más. Triaje humano gratuito con una lectura escrita de viabilidad en 2–12 h.',
       primary: 'Evaluación gratuita del caso',
       secondary: 'Cómo funciona',
       matcher: {
-        label: '¿No sabe qué ciudad u hospital elegir? Empareje según su enfermedad o necesidad:',
+        title: '¿No sabe qué ciudad u hospital elegir?',
+        label: 'Empareje según su enfermedad o necesidad',
         placeholder: 'Elija una enfermedad o necesidad…',
-        button: 'Ver hospitales y pasos que coinciden'
+        button: 'Ver hospitales y pasos que coinciden',
+        note: 'Gratis: lectura de viabilidad, servicio adecuado y documentos pendientes.'
       },
-      reassure: 'No necesita decidir la ciudad por adelantado: díganos primero el diagnóstico y, en la evaluación inicial gratuita, le emparejamos con el departamento y el hospital más adecuados. Si es familiar o cuidador, puede escribir en su nombre: le responde una persona del equipo, no un bot.',
-      pillsLabel: 'Ir directo a una especialidad',
-      note: 'No se requiere ningún pago para empezar. Solo abona la tarifa de coordinación cuando acepta un plan por escrito.'
+      pillsLabel: 'Ir directo a una especialidad'
     },
-
     tabs: {
       heading: 'Elija su modalidad de atención',
       sub: 'Dos vías distintas, cada una con su propio calendario, lista corta de hospitales y estructura de costos.',
@@ -239,7 +273,6 @@ export default {
         'Nuestro directorio cubre {cities} ciudades y {hospitals} hospitales terciarios. Estos cinco polos son donde coordinamos la mayoría de los casos: cada uno cuenta con hospitales terciarios (Grado A, Clase 3) con departamentos internacionales, y varios tienen acreditación JCI.',
       note:
         'Los listados de hospitales ilustran el tipo de red con la que trabajamos. El estado de acreditación y las capacidades de cada departamento se vuelven a verificar en cada caso antes de cualquier derivación.',
-      consultLabel: 'Consultar hospitales de esta ciudad',
       items: [
         {
           name: 'Shanghái',
@@ -782,7 +815,7 @@ export default {
     eyebrow: 'Emparejar hospitales según enfermedad o especialidad',
     h1: 'Hospitales y tratamientos en China según su enfermedad o especialidad',
     lead:
-      'Ocho direcciones para pacientes con una enfermedad grave o que afecta claramente su calidad de vida, pero lo bastante estables como para planificar un viaje. Cada tarjeta sigue el mismo recorrido: su enfermedad → por qué conviene considerar tratarse en China → hospitales representativos (lista corta ilustrativa, no un ranking) → siguiente paso, y termina con una evaluación gratuita para esa enfermedad concreta.',
+      'Ocho direcciones para pacientes con una enfermedad grave o que afecta claramente su calidad de vida, pero lo bastante estables como para planificar un viaje. Cada tarjeta sigue el mismo recorrido: su enfermedad → por qué conviene considerar tratarse en China → hospitales representativos (lista corta ilustrativa, no un ranking) → siguiente paso, y termina con dos salidas: comparar ciudades y hospitales para esa especialidad, o consultarnos por su caso concreto.',
     flow: {
       label: 'Cada tarjeta sigue el mismo recorrido',
       items: ['Su enfermedad', 'Por qué China encaja', 'Hospitales representativos (no es un ranking)', 'Siguiente paso']
@@ -791,7 +824,7 @@ export default {
     directions: {
       heading: 'Ocho direcciones: de la enfermedad al hospital y al siguiente paso',
       lead:
-        'Empiece por la dirección más cercana a su diagnóstico. Cada tarjeta termina con una evaluación gratuita para esa enfermedad, que preselecciona la categoría correspondiente en el formulario de contacto.'
+        'Empiece por la dirección más cercana a su diagnóstico. Cada tarjeta termina con dos salidas: comparar las ciudades y hospitales que concentran esa especialidad, o consultarnos por su caso; el enlace de consulta preselecciona la categoría correspondiente en el formulario de contacto.'
     },
     labels: {
       conditions: 'Enfermedades típicas cubiertas',
@@ -801,7 +834,9 @@ export default {
         'Lista corta ilustrativa, no un ranking. Sin afiliación exclusiva; la acreditación y la aceptación de casos se verifican en cada caso.',
       focus: 'Puntos clave y siguiente paso',
       note: 'Límites y advertencias',
-      cta: 'Evaluación gratuita de esta enfermedad',
+      cta: 'Consultar por esta enfermedad',
+      ctaExplore: 'Comparar ciudades y hospitales para esta especialidad',
+      ctaNote: 'Dos caminos: comparar las ciudades y hospitales que concentran esta especialidad sin rellenar formulario, o enviar un resumen breve para una revisión previa escrita gratuita.',
       disclaimerTitle: 'Sobre las listas de hospitales:',
       disclaimer:
         'Los hospitales citados son instituciones terciarias (Grado 3A) o con acreditación JCI de conocimiento público, mostradas solo para ilustrar el tipo de hospital al que una dirección puede conectarle. No es un ranking ni implica afiliación exclusiva. Antes de cualquier derivación reverificamos la acreditación, el volumen de casos del departamento y la subespecialidad del equipo tratante para ese caso concreto.',
@@ -1204,8 +1239,8 @@ export default {
         ],
         note: 'Los implantes pueden requerir varias visitas o una segunda cirugía, y la cirugía refractiva tiene indicaciones y contraindicaciones claras. La idoneidad y la técnica las decide el especialista tras el examen.',
         categories: [
-          { category: 'dental', label: 'Evaluación gratuita dental' },
-          { category: 'eye', label: 'Evaluación gratuita oftalmología' }
+          { category: 'dental', label: 'Consultar por odontología' },
+          { category: 'eye', label: 'Consultar por cirugía ocular' }
         ]
       }
     ],
@@ -2413,18 +2448,16 @@ export default {
     directory: {
       h2: 'Compare las ciudades de entrada',
       lead:
-        'Filtre por región o por la especialidad que necesita. Cada tarjeta muestra los códigos de aeropuerto internacional, cuántos hospitales terciarios hay en nuestro directorio, tres especialidades destacadas y la espera típica para una primera consulta especializada.',
-      regionLabel: 'Región',
+        'Busque por nombre de ciudad o código de aeropuerto, o filtre por la especialidad que necesita y por el tipo de nodo: una gran puerta de entrada internacional o un nodo regional especializado. Cada tarjeta muestra los códigos de aeropuerto, cuántos hospitales terciarios hay en nuestro directorio, tres especialidades destacadas y la espera típica para una primera consulta especializada.',
+      searchLabel: 'Buscar una ciudad',
+      searchPlaceholder: 'Nombre de la ciudad o código de aeropuerto (p. ej. Chengdú, CTU)',
       specialtyLabel: 'Especialidad',
-      allRegions: 'Todas las regiones',
       allSpecialties: 'Todas las especialidades',
-      regions: {
-        north: 'Norte de China',
-        east: 'Este de China',
-        south: 'Sur de China',
-        southwest: 'Suroeste',
-        central: 'Centro de China',
-        northwest: 'Noroeste'
+      kindLabel: 'Tipo de nodo',
+      allKinds: 'Todos los nodos',
+      kinds: {
+        gateway: 'Grandes puertas internacionales',
+        regional: 'Nodos regionales especializados'
       },
       specialties: {
         oncology: 'Oncología y CAR-T',
@@ -2456,10 +2489,10 @@ export default {
         hospitalsUnit: 'hospitales',
         hospitalsUnitOne: 'hospital',
         firstVisit: 'Primera consulta',
-        cityGuide: 'Ver la guía de la ciudad',
-        cityConsult: 'Consultar hospitales de esta ciudad'
+        cityGuide: 'Ver la guía de la ciudad'
       },
-      noResults: 'Ninguna ciudad cumple ambos filtros. Borre uno de ellos para ver la lista completa.'
+      noResults: 'Ninguna ciudad coincide con la búsqueda y los filtros actuales.',
+      resetLabel: 'Borrar filtros'
     },
     compare: {
       h2: '¿Qué ciudad encaja con su condición? Comparación en 10 segundos',

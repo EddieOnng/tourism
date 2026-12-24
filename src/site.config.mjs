@@ -1,6 +1,7 @@
 import { GUIDE_UPDATES, updatePath } from './content/updates-data.js';
 import { GUIDE_CASES, casePath } from './content/cases-data.js';
 import { LEGAL_ROUTES } from './content/legal-docs.js';
+import { CITY_HUB } from './content/cities-data.js';
 
 /**
  * Legal / compliance placeholders. Counsel must review these before launch and
@@ -149,9 +150,8 @@ export const ROUTES = [
   { key: 'cases', path: '/guides/cases/' },
   ...GUIDE_CASES.map((u) => ({ key: u.route, path: casePath(u.slug) })),
   { key: 'cities', path: '/cities/' },
-  { key: 'city-shanghai', path: '/cities/shanghai/' },
-  { key: 'city-beijing', path: '/cities/beijing/' },
-  { key: 'city-guangzhou', path: '/cities/guangzhou/' },
+  // City guides — one per gateway city in CITY_HUB (all ten hubs).
+  ...CITY_HUB.map((c) => ({ key: c.guide, path: `/cities/${c.id}/` })),
   { key: 'guide-visa-entry', path: '/guides/visa-entry/' },
   { key: 'independence', path: '/independence/' },
   { key: 'about', path: '/about/' },

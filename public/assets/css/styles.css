@@ -45,10 +45,15 @@
 
   /* ---- 10% · action accent -------------------------------------------- */
   --accent: #007f66; /* main CTA fill */
-  --accent-hover: #00614e;
+  --accent-hover: #006350; /* CTA hover: deeper, never lighter (settles + shadow) */
+  --accent-press: #005a48; /* CTA active: one more step down */
   --accent-ink: #ffffff; /* white on #007F66 = 4.97:1 */
   --accent-soft: #dcece5; /* soft secondary button / highlight fill */
   --accent-soft-ink: #006853; /* 5.53:1 on --accent-soft */
+  --btn-radius: 10px; /* light rounding shared by every CTA */
+  --cta-ghost-border: #c5d1ce; /* secondary CTA hairline on light surfaces */
+  --cta-ghost-hover: #ebf3f0; /* secondary CTA hover: faint mint-mist wash */
+  --cta-ghost-active: #e3eee9; /* secondary CTA active */
 
   /* ---- typography & neutrals (charcoal route) -------------------------- */
   --text-heading: #4a5053; /* brand / heading charcoal — 7.78:1 on page */
@@ -466,8 +471,8 @@ li {
   font-size: 1rem;
   line-height: 1.2;
   padding: 0.85rem 1.5rem;
-  border-radius: 999px;
-  border: 1.5px solid transparent;
+  border-radius: var(--btn-radius);
+  border: 1px solid transparent;
   text-decoration: none;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s,
@@ -488,30 +493,36 @@ li {
   width: 100%;
 }
 
-/* Primary CTA — emerald fill, white label (4.97:1, passes at any size).
-   On the dark emerald bands the fill sits only 1.54:1 above the background,
-   so a light hairline ring is added there (see .hero / .cta-band rules). */
+/* CTA hover hierarchy (shared by every page and all three locales):
+   primary = solid #007F66 + white 600 label; hover SETTLES to a deeper
+   #006350 with a same-hue shadow and a 1px lift — never lighter, never grey.
+   Secondary (.btn-outline / .btn-ghost) stays a hairline ghost: hover is a
+   faint #EBF3F0 wash with no shadow and no lift, so its visual weight can
+   never overtake the primary. */
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
+  background: #007f66;
+  color: #ffffff;
+  border-color: #007f66;
   font-size: 1.18rem;
-  font-weight: 700;
-  box-shadow: 0 6px 18px rgba(0, 127, 102, 0.22);
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(0, 127, 102, 0.16);
 }
 .btn-primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--accent-ink);
-  box-shadow: 0 8px 22px rgba(0, 97, 78, 0.28);
+  background: #006350;
+  border-color: #006350;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 127, 102, 0.24);
+  transform: translateY(-1px);
 }
 .btn-primary:active {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  box-shadow: 0 3px 10px rgba(0, 97, 78, 0.24);
+  background: #005a48;
+  border-color: #005a48;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 127, 102, 0.2);
+  transform: translateY(0);
 }
 .btn-primary:focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid #007f66;
   outline-offset: 3px;
 }
 .btn-primary.btn-lg {
@@ -535,52 +546,70 @@ li {
   color: #005445;
 }
 
-/* Emerald on deep emerald is only 1.54:1 — add a light ring so the button
-   boundary stays visible on the hero, CTA band and footer (WCAG 1.4.11). */
+/* Emerald on deep emerald is only 1.54:1 — a STATIC light hairline ring keeps
+   the boundary visible on the hero, CTA band, closing band and footer
+   (WCAG 1.4.11). The ring must never brighten on hover: that is what used to
+   wash the primary out while the secondary turned into a pure-white block.
+   Dark bands now use the exact same settle, same-hue shadow and 1px lift as
+   light pages. */
 .hero .btn-primary,
 .cta-band .btn-primary,
 .home-cta .btn-primary,
 .site-footer .btn-primary {
   border-color: rgba(255, 255, 255, 0.62);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.62), 0 6px 18px rgba(0, 40, 32, 0.35);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.62), 0 3px 10px rgba(0, 40, 32, 0.3);
 }
 .hero .btn-primary:hover,
 .cta-band .btn-primary:hover,
 .home-cta .btn-primary:hover,
 .site-footer .btn-primary:hover {
-  border-color: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85), 0 8px 22px rgba(0, 40, 32, 0.42);
+  background: #006350;
+  border-color: rgba(255, 255, 255, 0.62);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.62), 0 6px 16px rgba(0, 127, 102, 0.24);
+  transform: translateY(-1px);
+}
+.hero .btn-primary:active,
+.cta-band .btn-primary:active,
+.home-cta .btn-primary:active,
+.site-footer .btn-primary:active {
+  background: #005a48;
+  border-color: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.62), 0 2px 8px rgba(0, 127, 102, 0.2);
 }
 
-.btn-outline {
-  background: transparent;
-  color: var(--primary);
-  border-color: var(--primary);
-}
-.btn-outline:hover {
-  background: var(--primary);
-  color: var(--on-dark);
-}
-.btn-outline:active {
-  background: var(--primary-hover);
-  border-color: var(--primary-hover);
-  color: var(--on-dark);
-}
-
+/* Secondary CTA — hairline ghost, deliberately lighter than the primary.
+   #2B3235 on #F6FAF8 / #FFFFFF = 12.39:1. The #C5D1CE hairline is decorative
+   (the control also carries a text label), so WCAG 1.4.11 does not require a
+   3:1 boundary here. Hover is ONLY a faint #EBF3F0 wash: no solid fill, no
+   white highlight, no shadow, no lift. The border moves toward #007F66
+   (4.97:1 on white) to sharpen the edge without adding visual weight. */
+.btn-outline,
 .btn-ghost {
   background: transparent;
-  color: var(--text-body);
-  border-color: var(--border-control);
+  color: #2b3235;
+  border-color: #c5d1ce;
+  box-shadow: none;
 }
+.btn-outline:hover,
 .btn-ghost:hover {
-  color: var(--accent-soft-ink);
-  border-color: var(--accent-soft-ink);
-  background: var(--accent-soft);
+  background: #ebf3f0;
+  color: #2b3235;
+  border-color: #007f66;
+  box-shadow: none;
+  transform: none;
 }
+.btn-outline:active,
 .btn-ghost:active {
-  color: #005445;
-  border-color: #005445;
-  background: #c2dbd0;
+  background: #e3eee9;
+  color: #005a48;
+  border-color: #005a48;
+  box-shadow: none;
+}
+.btn-outline:focus-visible,
+.btn-ghost:focus-visible {
+  outline: 3px solid #007f66;
+  outline-offset: 3px;
 }
 
 .btn-row {
@@ -610,7 +639,7 @@ li {
 .hero {
   background: linear-gradient(160deg, var(--primary-deep) 0%, #005446 52%, var(--primary-deeper) 100%);
   color: var(--on-dark);
-  padding: clamp(3.5rem, 9vw, 6.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(2rem, 4.4vh, 3rem) 0 clamp(2rem, 4vh, 2.75rem);
   position: relative;
   overflow: hidden;
 }
@@ -627,7 +656,7 @@ li {
 .hero-inner {
   position: relative;
   z-index: 1;
-  max-width: 860px;
+  max-width: 1200px;
 }
 .hero h1 {
   color: var(--on-dark);
@@ -642,19 +671,38 @@ li {
   color: var(--on-dark-soft);
   max-width: 68ch;
 }
-.hero-note {
-  margin-top: 1.1rem;
-  font-size: 0.9rem;
-  color: var(--on-dark-faint);
-}
-.hero .btn-outline {
-  color: var(--on-dark);
+/* Dark-band ghost button: the light-surface contract (#C5D1CE hairline /
+   #2B3235 text / #EBF3F0 hover) is inverted for a deep emerald surface.
+   White text stays 7.66:1; hover is #EBF3F0 at 12% — a faint mist, never a
+   solid white highlight. No shadow and no lift, so the secondary CTA can
+   never out-weigh the primary's deeper fill + shadow + lift. */
+.hero .btn-outline,
+.cta-band .btn-outline,
+.home-cta .btn-outline,
+.site-footer .btn-outline {
+  background: transparent;
+  color: #ffffff;
   border-color: rgba(255, 255, 255, 0.62);
+  box-shadow: none;
 }
-.hero .btn-outline:hover {
-  background: var(--on-dark);
-  color: var(--primary);
-  border-color: var(--on-dark);
+.hero .btn-outline:hover,
+.cta-band .btn-outline:hover,
+.home-cta .btn-outline:hover,
+.site-footer .btn-outline:hover {
+  background: rgba(235, 243, 240, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow: none;
+  transform: none;
+}
+.hero .btn-outline:active,
+.cta-band .btn-outline:active,
+.home-cta .btn-outline:active,
+.site-footer .btn-outline:active {
+  background: rgba(235, 243, 240, 0.18);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: none;
 }
 .hero a:focus-visible,
 .hero .btn:focus-visible,
@@ -770,6 +818,20 @@ li {
 .page-layout {
   max-width: var(--narrow);
   margin: 0 auto;
+}
+/* City guide pages: 980px instead of the 780px prose column. The hospital
+   shortlist is a two-column card grid, so the extra 200px trims overall page
+   height without stretching paragraphs — running text keeps a ~76ch cap. */
+.city-page .page-hero .container.narrow,
+.city-page .section .container.narrow {
+  max-width: 980px;
+}
+.city-page .page-layout {
+  max-width: 980px;
+}
+.city-page .prose-section > p:not(.callout):not(.hospital-shortlist-note),
+.city-page .prose-section > ul {
+  max-width: 76ch;
 }
 .prose-section {
   margin-bottom: 2.8rem;
@@ -1458,15 +1520,7 @@ textarea:focus-visible {
 .cta-band .btn-row {
   justify-content: center;
 }
-.cta-band .btn-outline {
-  color: var(--on-dark);
-  border-color: rgba(255, 255, 255, 0.62);
-}
-.cta-band .btn-outline:hover {
-  background: var(--on-dark);
-  color: var(--primary);
-  border-color: var(--on-dark);
-}
+/* CTA-band ghost inherits the shared dark-band ghost contract above. */
 
 /* ---------- footer ---------- */
 
@@ -2104,6 +2158,36 @@ button.chip {
   justify-content: space-between;
   gap: 0.6rem 0.9rem;
   margin-bottom: 0.4rem;
+}
+.hub-card-title {
+  min-width: 0;
+}
+/* Geographic cue only — an auxiliary subtitle inside the card, never a filter. */
+.hub-position {
+  margin: 0.28rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.hub-reset {
+  margin-left: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.hub-reset:hover {
+  color: #005a48;
+}
+.hub-reset:focus-visible {
+  outline: 3px solid #007f66;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 .card .hub-city-name {
   margin: 0;
@@ -4010,15 +4094,7 @@ button.chip {
   font-size: 1.1em;
   line-height: 1;
 }
-.home-cta .btn-outline {
-  color: var(--on-dark);
-  border-color: rgba(255, 255, 255, 0.62);
-}
-.home-cta .btn-outline:hover {
-  background: var(--on-dark);
-  color: var(--primary);
-  border-color: var(--on-dark);
-}
+/* Closing-band ghost inherits the shared dark-band ghost contract above. */
 .home-cta-trust {
   list-style: none;
   margin: 2.1rem 0 0;
@@ -4086,14 +4162,6 @@ button.chip {
   border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.12);
 }
-.hero-matcher-label {
-  display: block;
-  margin: 0 0 0.6rem;
-  font-size: 0.93rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--on-dark);
-}
 .hero-matcher-row {
   display: flex;
   align-items: stretch;
@@ -4154,32 +4222,6 @@ button.chip {
 .hero-matcher-btn:hover .arrow {
   transform: translateX(3px);
 }
-.hero-reassure {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-  margin: 0.9rem 0 0;
-  max-width: 68ch;
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.6;
-  color: var(--on-dark-soft);
-}
-.hero-reassure-mark {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.35rem;
-  height: 1.35rem;
-  margin-top: 0.12rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  color: var(--on-dark-accent);
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1;
-}
 
 @media (max-width: 640px) {
   .hero-matcher {
@@ -4197,22 +4239,22 @@ button.chip {
   }
 }
 
-/* ---------- home: hero specialty pills ---------- */
+/* ---------- home: second-screen specialty chips ---------- */
 
-/* Quick specialty links under the hero CTAs. Each pill points at the matching
-   card on /treatments/ so the first click lands on a decision page. */
-.hero-pills {
-  margin-top: 1.55rem;
+/* The eight condition links now sit under #services (below the fold) instead of
+   inside the hero, where the selector card already covers the same ground. */
+.specialty-chips {
+  margin: 0 0 1.9rem;
 }
-.hero-pills-label {
+.specialty-chips-label {
   margin: 0 0 0.6rem;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--on-dark-faint);
+  color: var(--text-heading);
 }
-.hero-pills-list {
+.specialty-chips-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -4220,41 +4262,40 @@ button.chip {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-.hero-pills-list li {
+.specialty-chips-list li {
   margin: 0;
 }
-.hero-pill {
+.specialty-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   padding: 0.4rem 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  border: 1px solid var(--border-control);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09);
-  color: var(--on-dark);
+  background: var(--bg-card);
+  color: var(--text-body);
   font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.5;
   text-decoration: none;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-.hero-pill:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.85);
-  color: var(--on-dark);
+.specialty-chip:hover {
+  background: var(--accent-soft);
+  border-color: var(--primary);
+  color: var(--accent-soft-ink);
 }
-.hero-pill .arrow {
-  font-size: 0.95em;
-  color: var(--on-dark-accent);
+.specialty-chip .arrow {
+  color: var(--primary);
   transition: transform 0.18s;
 }
-.hero-pill:hover .arrow {
+.specialty-chip:hover .arrow {
   transform: translateX(3px);
 }
 
-/* One scrollable row on phones: each pill stays a single thumb target. */
+/* One scrollable row on phones: each chip stays a single thumb target. */
 @media (max-width: 640px) {
-  .hero-pills-list {
+  .specialty-chips-list {
     flex-wrap: nowrap;
     overflow-x: auto;
     margin: 0 -1.25rem;
@@ -4263,14 +4304,14 @@ button.chip {
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
-  .hero-pills-list::-webkit-scrollbar {
+  .specialty-chips-list::-webkit-scrollbar {
     display: none;
   }
-  .hero-pills-list li {
+  .specialty-chips-list li {
     flex: 0 0 auto;
     scroll-snap-align: start;
   }
-  .hero-pill {
+  .specialty-chip {
     white-space: nowrap;
     min-height: 2.75rem;
     font-size: 0.9rem;
@@ -4591,6 +4632,29 @@ button.chip {
   justify-content: center;
   margin-top: 0;
   align-self: stretch;
+}
+/* Second exit on each direction card: compare the cities and hospitals for
+   this specialty. It reuses the global ghost button (transparent, hairline
+   #C5D1CE, hover = faint #EBF3F0 with no shadow or lift) so it stays strictly
+   lighter than the solid consult CTA beside it. */
+.treatment-cta-row .treatment-cta-secondary {
+  flex: 1 1 15rem;
+  justify-content: center;
+  align-self: stretch;
+  font-size: 0.95rem;
+  padding: 0.72rem 1.3rem;
+  text-align: center;
+}
+.treatment-cta-secondary .arrow {
+  font-size: 1.05em;
+  line-height: 1;
+  margin-left: 0.3rem;
+}
+.treatment-cta-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
 }
 .treatment-fit-card {
   display: flex;
@@ -5782,13 +5846,6 @@ button.chip {
   line-height: 1.6;
   color: var(--on-dark-faint);
 }
-.hero-safety {
-  max-width: 68ch;
-  margin: 0.55rem 0 0;
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: var(--on-dark-faint);
-}
 
 /* Fee & boundary strip (home #pricing) — values governed by facts.js */
 .fact-strip-wrap {
@@ -6830,6 +6887,173 @@ button.chip {
   }
   .home-cta-email {
     font-size: 0.82rem;
+  }
+}
+
+/* ---------- hero: two-column first screen ---------- */
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  gap: clamp(1.75rem, 3vw, 3rem);
+  align-items: center;
+}
+.hero-copy {
+  min-width: 0;
+}
+.hero .eyebrow {
+  margin-bottom: 0.55rem;
+}
+.hero h1 {
+  font-size: clamp(1.85rem, 3vw, 2.7rem);
+  line-height: 1.22;
+  margin-bottom: 0.6rem;
+}
+.hero-lead {
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  line-height: 1.6;
+  max-width: 100%;
+  text-wrap: pretty;
+}
+.hero .btn-row {
+  margin-top: 1.3rem;
+}
+.hero .trust-bar {
+  margin-top: 1.35rem;
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.hero .trust-bar li {
+  padding: 0.7rem 0.65rem;
+}
+.hero .trust-bar strong {
+  font-size: 0.79rem;
+  line-height: 1.4;
+}
+
+.hero-card {
+  min-width: 0;
+  padding: clamp(1.3rem, 2vw, 1.75rem);
+  background: var(--bg-card);
+  color: var(--text-body);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.hero-card-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+  line-height: 1.4;
+  color: var(--text-heading);
+  text-wrap: balance;
+}
+.hero-card .hero-matcher {
+  margin-top: 0;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.hero-card .hero-matcher-row {
+  flex-direction: column;
+  gap: 0.6rem;
+  transform: none;
+}
+.hero-card .hero-matcher-select {
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid var(--border-control);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+.hero-card .hero-matcher-select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.hero-card .hero-matcher-btn {
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid #007f66;
+  border-radius: var(--btn-radius);
+  background: #007f66;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: normal;
+  box-shadow: 0 3px 10px rgba(0, 127, 102, 0.16);
+  transition: background 0.15s, border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+/* Same settle rule as the Hero's primary CTA, so the right-hand card never
+   out-weights the left-hand primary on hover. */
+.hero-card .hero-matcher-btn:hover {
+  background: #006350;
+  border-color: #006350;
+  box-shadow: 0 6px 16px rgba(0, 127, 102, 0.24);
+  transform: translateY(-1px);
+}
+.hero-card .hero-matcher-btn:active {
+  background: #005a48;
+  border-color: #005a48;
+  transform: translateY(0);
+}
+.hero-card .hero-matcher-btn:focus-visible {
+  outline: 3px solid #007f66;
+  outline-offset: 3px;
+}
+.hero-card .hero-card-deliverable {
+  display: block;
+  max-width: none;
+  margin: 1rem 0 0;
+  padding: 0.85rem 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  font-size: 0.79rem;
+  line-height: 1.6;
+  color: var(--text-heading);
+}
+
+/* Privacy warning moved from the hero to the /contact/ form field. */
+.form-data-safety {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-heading);
+}
+
+@media (max-width: 1000px) {
+  .hero-inner {
+    gap: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.65rem, 2.6vw, 2.1rem);
+  }
+}
+
+/* Mobile: compact single column. */
+@media (max-width: 767px) {
+  .hero {
+    padding: 2.2rem 0 2.4rem;
+  }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .hero-card {
+    padding: 1.25rem;
+  }
+  .hero .trust-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .hero .trust-bar {
+    grid-template-columns: 1fr;
   }
 }
 

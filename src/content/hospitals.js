@@ -104,8 +104,12 @@ export const HOSPITAL_NETWORK = {
       zh: '深圳',
       en: 'Shenzhen',
       es: 'Shenzhen',
+      guide: 'city-shenzhen',
       hospitals: [
-        { zh: '深圳市人民医院', en: 'Shenzhen People\'s Hospital' }
+        { zh: '深圳市人民医院', en: 'Shenzhen People\'s Hospital' },
+        { zh: '北京大学深圳医院', en: 'Peking University Shenzhen Hospital' },
+        { zh: '深圳市第二人民医院', en: 'Shenzhen Second People\'s Hospital' },
+        { zh: '中国医学科学院肿瘤医院深圳医院', en: 'Cancer Hospital, Chinese Academy of Medical Sciences — Shenzhen' }
       ]
     },
     {
@@ -113,11 +117,13 @@ export const HOSPITAL_NETWORK = {
       zh: '成都',
       en: 'Chengdu',
       es: 'Chengdu',
+      guide: 'city-chengdu',
       hospitals: [
         { zh: '四川大学华西医院', en: 'West China Hospital, Sichuan University' },
         { zh: '四川省人民医院', en: 'Sichuan Provincial People\'s Hospital' },
         { zh: '四川大学华西口腔医院', en: 'West China Hospital of Stomatology, Sichuan University' },
-        { zh: '四川大学华西第二医院', en: 'West China Second University Hospital, Sichuan University' }
+        { zh: '四川大学华西第二医院', en: 'West China Second University Hospital, Sichuan University' },
+        { zh: '成都中医药大学附属医院', en: 'Hospital of Chengdu University of Traditional Chinese Medicine' }
       ]
     },
     {
@@ -125,6 +131,7 @@ export const HOSPITAL_NETWORK = {
       zh: '杭州',
       en: 'Hangzhou',
       es: 'Hangzhou',
+      guide: 'city-hangzhou',
       hospitals: [
         { zh: '浙江大学医学院附属第一医院', en: 'First Affiliated Hospital, Zhejiang University School of Medicine' },
         { zh: '浙江大学医学院附属第二医院', en: 'Second Affiliated Hospital, Zhejiang University School of Medicine' },
@@ -161,6 +168,7 @@ export const HOSPITAL_NETWORK = {
       zh: '南京',
       en: 'Nanjing',
       es: 'Nankín',
+      guide: 'city-nanjing',
       hospitals: [
         { zh: '江苏省人民医院', en: 'Jiangsu Province Hospital' },
         { zh: '南京大学医学院附属鼓楼医院', en: 'Nanjing Drum Tower Hospital, Affiliated Hospital of Nanjing University Medical School' },
@@ -173,6 +181,7 @@ export const HOSPITAL_NETWORK = {
       zh: '重庆',
       en: 'Chongqing',
       es: 'Chongqing',
+      guide: 'city-chongqing',
       hospitals: [
         { zh: '陆军军医大学第一附属医院（西南医院）', en: 'First Affiliated Hospital of Army Medical University (Southwest Hospital)' },
         { zh: '重庆医科大学附属第一医院', en: 'First Affiliated Hospital of Chongqing Medical University' },
@@ -185,6 +194,7 @@ export const HOSPITAL_NETWORK = {
       zh: '西安',
       en: 'Xi\'an',
       es: 'Xi\'an',
+      guide: 'city-xian',
       hospitals: [
         { zh: '空军军医大学西京医院', en: 'Xijing Hospital, Air Force Medical University' },
         { zh: '西安交通大学第一附属医院', en: 'First Affiliated Hospital of Xi\'an Jiaotong University' },
@@ -197,6 +207,7 @@ export const HOSPITAL_NETWORK = {
       zh: '武汉',
       en: 'Wuhan',
       es: 'Wuhan',
+      guide: 'city-wuhan',
       hospitals: [
         { zh: '华中科技大学同济医学院附属同济医院', en: 'Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology' },
         { zh: '华中科技大学同济医学院附属协和医院', en: 'Union Hospital, Tongji Medical College, Huazhong University of Science and Technology' },

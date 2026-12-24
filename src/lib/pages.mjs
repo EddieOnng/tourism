@@ -3,7 +3,7 @@
  */
 import { SITE, LEGAL, UI_LABELS, routePath } from '../site.config.mjs';
 import { HOSPITAL_NETWORK, NETWORK_STATS, fillCounts } from '../content/hospitals.js';
-import { CITY_HUB, HUB_SPECIALTY_KEYS, HUB_REGION_KEYS, CITY_HOSPITALS, CITY_TRAVEL, hubCity } from '../content/cities-data.js';
+import { CITY_HUB, HUB_SPECIALTY_KEYS, HUB_KIND_KEYS, HUB_KIND_BY_TIER, CITY_HOSPITALS, CITY_TRAVEL, hubCity } from '../content/cities-data.js';
 import { GUIDE_FEATURED, GUIDE_GROUPS, GUIDE_CATEGORY_KEYS, GUIDE_UPDATES_TOPIC, GUIDE_CASES_TOPIC } from '../content/guides-data.js';
 import { GUIDE_UPDATES, UPDATE_VERTICALS } from '../content/updates-data.js';
 import { GUIDE_CASES, CASE_SPECIALTIES, CASE_CITIES } from '../content/cases-data.js';
@@ -420,9 +420,10 @@ function inquiryFormHtml(lang, content) {
             <div class="field">
               <label for="f-inquiry">${esc(f.fields.inquiry)} <span class="req" aria-hidden="true">*</span></label>
               <textarea id="f-inquiry" name="inquiry" rows="5" required
-                        placeholder="${esc(f.placeholders.inquiry)}" aria-describedby="e-inquiry w-inquiry"></textarea>
+                        placeholder="${esc(f.placeholders.inquiry)}" aria-describedby="e-inquiry w-inquiry d-inquiry"></textarea>
               <p class="field-error" id="e-inquiry" hidden></p>
               <p class="field-warning" id="w-inquiry" role="status" aria-live="polite" hidden></p>
+              <p class="form-data-safety" id="d-inquiry">${esc(content.shared.dataSafety)}</p>
             </div>
 
             <details class="form-optional">
@@ -555,10 +556,10 @@ ${it.tags.map((t) => `                <li>${esc(t)}</li>`).join('\n')}
       // Order, display names and routes come from the hub list in facts.js
       // (first five entries of CITY_HUB); the content bundle only supplies the
       // editorial blurb, strengths and accreditation lines.
-      const href = hub.guide
-        ? routePath(hub.guide, lang)
-        : `${routePath('contact', lang)}?city=${hub.id}#contact-form`;
-      const label = hub.guide ? c.readMore : h.cities.consultLabel;
+      // Every hub in CITY_HUB has its own city guide, so all five cards use the
+      // same link and the same label ("Read the full guide").
+      const href = routePath(hub.guide, lang);
+      const label = c.readMore;
       return `          <article class="card city-card">
             <h3>${esc(hubName(hub.id, lang))}</h3>
             <p class="city-blurb">${esc(it.blurb)}</p>
@@ -585,11 +586,13 @@ ${it.tags.map((t) => `                <li>${esc(t)}</li>`).join('\n')}
     )
     .join('\n');
 
-  // Quick specialty pills: each one jumps straight to its card on /treatments/.
-  const heroPills = content.treatments.cards
+  // Compact specialty chips live in the second screen (under #services), not
+  // in the hero: the condition selector in the hero card already covers all of
+  // them, so repeating the same eight items above the fold was pure density.
+  const specialtyChips = content.treatments.cards
     .map(
       (card) =>
-        `            <li><a class="hero-pill" href="${routePath('treatments', lang)}#${card.id}">${esc(card.short)}<span class="arrow" aria-hidden="true">→</span></a></li>`
+        `            <li><a class="specialty-chip" href="${routePath('treatments', lang)}#${card.id}">${esc(card.short)}<span class="arrow" aria-hidden="true">→</span></a></li>`
     )
     .join('\n');
 
@@ -603,43 +606,36 @@ ${it.tags.map((t) => `                <li>${esc(t)}</li>`).join('\n')}
 
   return `    <section class="hero">
       <div class="container hero-inner">
-        <p class="eyebrow">${esc(h.hero.eyebrow)}</p>
-        <h1>${esc(h.hero.h1)}</h1>
-        <p class="hero-lead">${esc(h.hero.lead)}</p>
-        <div class="btn-row">
-          <a class="btn btn-primary btn-lg" href="${routePath('contact', lang)}#contact-form">${esc(h.hero.primary)}</a>
-          <a class="btn btn-outline btn-lg" href="#process">${esc(h.hero.secondary)}</a>
-        </div>
-        ${deliverableLine(lang, content, 'hero-deliverable is-dark')}
-
-        <form class="hero-matcher" action="${routePath('treatments', lang)}" method="get" data-hero-matcher>
-          <label class="hero-matcher-label" for="hero-need">${esc(h.hero.matcher.label)}</label>
-          <div class="hero-matcher-row">
-            <select class="hero-matcher-select" id="hero-need" name="need" required>
-              <option value="" disabled selected>${esc(h.hero.matcher.placeholder)}</option>
-${needOptions}
-            </select>
-            <button class="hero-matcher-btn" type="submit">${esc(h.hero.matcher.button)}<span class="arrow" aria-hidden="true">→</span></button>
+        <div class="hero-copy">
+          <p class="eyebrow">${esc(h.hero.eyebrow)}</p>
+          <h1>${esc(h.hero.h1)}</h1>
+          <p class="hero-lead">${esc(h.hero.lead)}</p>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-lg" href="${routePath('contact', lang)}#contact-form">${esc(h.hero.primary)}</a>
+            <a class="btn btn-outline btn-lg" href="#process">${esc(h.hero.secondary)}</a>
           </div>
-        </form>
-        <p class="hero-reassure"><span class="hero-reassure-mark" aria-hidden="true">✓</span><span>${esc(h.hero.reassure)}</span></p>
-        <p class="hero-safety">${esc(content.shared.dataSafety)}</p>
-
-        <nav class="hero-pills" aria-label="${esc(h.hero.pillsLabel)}">
-          <p class="hero-pills-label">${esc(h.hero.pillsLabel)}</p>
-          <ul class="hero-pills-list" role="list">
-${heroPills}
+          <ul class="trust-bar" aria-label="Key facts">
+            <li><strong>${esc(fillCounts(content.trust.hospitals))}</strong></li>
+            <li><strong>${esc(content.trust.response)}</strong></li>
+            <li><strong>${esc(content.trust.billing)}</strong></li>
+            <li><strong>${esc(content.trust.commission)}</strong></li>
           </ul>
-        </nav>
+        </div>
 
-        <p class="hero-note">${esc(h.hero.note)}</p>
-
-        <ul class="trust-bar" aria-label="Key facts">
-          <li><strong>${esc(fillCounts(content.trust.hospitals))}</strong></li>
-          <li><strong>${esc(content.trust.response)}</strong></li>
-          <li><strong>${esc(content.trust.billing)}</strong></li>
-          <li><strong>${esc(content.trust.commission)}</strong></li>
-        </ul>
+        <aside class="hero-card" aria-labelledby="hero-match-title">
+          <h2 class="hero-card-title" id="hero-match-title">${esc(h.hero.matcher.title)}</h2>
+          <form class="hero-matcher" action="${routePath('treatments', lang)}" method="get" data-hero-matcher>
+            <label class="sr-only" for="hero-need">${esc(h.hero.matcher.label)}</label>
+            <div class="hero-matcher-row">
+              <select class="hero-matcher-select" id="hero-need" name="need" required>
+                <option value="" disabled selected>${esc(h.hero.matcher.placeholder)}</option>
+${needOptions}
+              </select>
+              <button class="hero-matcher-btn" type="submit">${esc(h.hero.matcher.button)}<span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <p class="deliverable hero-deliverable hero-card-deliverable">${esc(h.hero.matcher.note)}</p>
+        </aside>
       </div>
     </section>
 
@@ -649,6 +645,13 @@ ${heroPills}
           <h2>${esc(h.tabs.heading)}</h2>
           <p class="lead">${esc(h.tabs.sub)}</p>
         </header>
+
+        <nav class="specialty-chips" aria-label="${esc(h.hero.pillsLabel)}">
+          <p class="specialty-chips-label">${esc(h.hero.pillsLabel)}</p>
+          <ul class="specialty-chips-list" role="list">
+${specialtyChips}
+          </ul>
+        </nav>
 
         <div class="tabs" data-tabs>
           <div class="tab-list" role="tablist" aria-label="${esc(h.tabs.heading)}">
@@ -742,6 +745,22 @@ ${homeFinalCta(lang, content)}
  * considerations and next step — and ends with a free-evaluation link that
  * pre-selects the matching category on the contact form.
  */
+/**
+ * Treatment card id -> /cities/ specialty filter key. Lets each card's
+ * "compare cities and hospitals" link open the city hub already filtered to
+ * the cities that list this specialty as a flagship.
+ */
+const CITY_SPECIALTY_FOR_CARD = {
+  oncology: 'oncology',
+  orthopedics: 'orthopedics',
+  neurology: 'neurosurgery',
+  cardiology: 'cardiology',
+  fertility: 'fertility',
+  screening: 'screening',
+  tcm: 'tcm',
+  'dental-eye': 'dental'
+};
+
 export function renderTreatments(lang, content) {
   const p = content.treatments;
   const c = content.common;
@@ -797,9 +816,17 @@ export function renderTreatments(lang, content) {
         .map((f) => `                  <div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`)
         .join('\n');
 
+      // Two exits, in this order: (1) consult us about this condition — the
+      // primary, form-prefilled action; (2) keep researching — compare the
+      // cities and hospitals that concentrate this specialty, which deep-links
+      // to the city hub with the specialty filter pre-applied. Viewing the
+      // specialist list should never force a form submission.
+      const exploreKey = CITY_SPECIALTY_FOR_CARD[card.id] || '';
+      const exploreHref = `${routePath('cities', lang)}${exploreKey ? `?specialty=${exploreKey}` : ''}#gateway-cities`;
+      const exploreBtn = `                <a class="btn btn-outline treatment-cta-secondary" href="${exploreHref}">${esc(p.labels.ctaExplore)}<span class="arrow" aria-hidden="true">→</span></a>`;
       let ctaHtml;
       if (card.categories && card.categories.length) {
-        // Combined dental + eye card: one direct CTA per sub-direction.
+        // Combined dental + eye card: one consult CTA per sub-direction.
         const links = card.categories
           .map(
             (ct) =>
@@ -808,9 +835,15 @@ export function renderTreatments(lang, content) {
           .join('\n');
         ctaHtml = `              <div class="treatment-cta-row">
 ${links}
-              </div>`;
+${exploreBtn}
+              </div>
+              <p class="treatment-cta-note">${esc(p.labels.ctaNote)}</p>`;
       } else {
-        ctaHtml = `              <a class="btn btn-primary treatment-cta" href="${routePath('contact', lang)}?category=${esc(card.category)}#contact-form">${esc(p.labels.cta)}<span class="arrow" aria-hidden="true">→</span></a>`;
+        ctaHtml = `              <div class="treatment-cta-row">
+                <a class="btn btn-primary treatment-cta" href="${routePath('contact', lang)}?category=${esc(card.category)}#contact-form">${esc(p.labels.cta)}<span class="arrow" aria-hidden="true">→</span></a>
+${exploreBtn}
+              </div>
+              <p class="treatment-cta-note">${esc(p.labels.ctaNote)}</p>`;
       }
 
       return `            <article class="card treatment-card" id="${esc(card.id)}">
@@ -1948,7 +1981,7 @@ export function renderCity(lang, content, key) {
   const travel = CITY_TRAVEL[key];
   const arrival = travel ? renderCityTravel(lang, content, key, travel) : '';
 
-  return `    <article class="page">
+  return `    <article class="page city-page">
       <header class="page-hero">
         <div class="container narrow">
           <p class="eyebrow">${esc(city.eyebrow)}</p>
@@ -2015,11 +2048,14 @@ export function renderCities(lang, content) {
     .map((s) => `            <li><strong>${esc(fillCounts(s.v))}</strong><span>${esc(s.k)}</span></li>`)
     .join('\n');
 
-  const regionChips = [
-    `              <button type="button" class="chip is-active" data-hub-region="all" aria-pressed="true">${esc(d.allRegions)}</button>`,
-    ...HUB_REGION_KEYS.map(
-      (r) =>
-        `              <button type="button" class="chip" data-hub-region="${r}" aria-pressed="false">${esc(d.regions[r])}</button>`
+  // Hub-kind chips replace the old administrative-region filter: visitors pick
+  // by international access (Major gateway vs specialist regional hub) instead
+  // of guessing which Chinese province a city belongs to.
+  const kindChips = [
+    `              <button type="button" class="chip is-active" data-hub-kind="all" aria-pressed="true">${esc(d.allKinds)}</button>`,
+    ...HUB_KIND_KEYS.map(
+      (k) =>
+        `              <button type="button" class="chip" data-hub-kind="${k}" aria-pressed="false">${esc(d.kinds[k])}</button>`
     )
   ].join('\n');
 
@@ -2034,17 +2070,25 @@ export function renderCities(lang, content) {
   const card = (entry) => {
     const city = hubCity(entry.id);
     const count = city.hospitals.length;
-    const href = entry.guide
-      ? routePath(entry.guide, lang)
-      : `${routePath('cities', lang)}?city=${entry.id}#city-consult`;
-    const linkText = entry.guide ? d.card.cityGuide : d.card.cityConsult;
+    // All ten hubs have a guide page: one link label, one destination pattern.
+    const href = routePath(entry.guide, lang);
+    const linkText = d.card.cityGuide;
+    const kind = HUB_KIND_BY_TIER[entry.tier];
+    // Keyword haystack: names in all three languages + id + airport codes, so
+    // typing "Chengdu", "成都", "Chengdú" or "TFU" all find the card.
+    const searchKey = [city.en, city.zh, city.es, entry.id, entry.airports]
+      .join(' ')
+      .toLowerCase();
     const tags = entry.specialties
       .slice(0, 3)
       .map((s) => `<li>${esc(d.specialties[s])}</li>`)
       .join('\n                  ');
-    return `              <article class="card hub-city-card" data-hub-card data-city="${entry.id}" data-region="${entry.region}" data-specialties="${entry.specialties.join(' ')}">
+    return `              <article class="card hub-city-card" data-hub-card data-city="${entry.id}" data-kind="${kind}" data-specialties="${entry.specialties.join(' ')}" data-search="${esc(searchKey)}">
                 <header class="hub-card-head">
-                  <h4 class="hub-city-name">${esc(cityName(city))} <span class="city-alt" lang="${altLang}">${esc(cityAlt(city))}</span></h4>
+                  <div class="hub-card-title">
+                    <h4 class="hub-city-name">${esc(cityName(city))} <span class="city-alt" lang="${altLang}">${esc(cityAlt(city))}</span></h4>
+                    <p class="hub-position">${esc(entry.position[lang] || entry.position.en)}</p>
+                  </div>
                   <span class="hub-airport">
                     <span class="hub-airport-label">${esc(d.card.airports)}</span>
                     <span class="hub-airport-code">${esc(entry.airports)}</span>
@@ -2107,9 +2151,9 @@ ${stats}
 
           <div class="network-tools hub-tools" data-hub-tools>
             <div class="filter-row">
-              <span class="filter-label" id="hub-region-label">${esc(d.regionLabel)}</span>
-              <div class="city-chips" role="group" aria-labelledby="hub-region-label">
-${regionChips}
+              <label class="filter-label" for="hub-search">${esc(d.searchLabel)}</label>
+              <div class="network-search guide-search">
+                <input id="hub-search" type="search" data-hub-search placeholder="${esc(d.searchPlaceholder)}" autocomplete="off">
               </div>
             </div>
             <div class="filter-row">
@@ -2118,9 +2162,15 @@ ${regionChips}
 ${specialtyChips}
               </div>
             </div>
+            <div class="filter-row">
+              <span class="filter-label" id="hub-kind-label">${esc(d.kindLabel)}</span>
+              <div class="city-chips" role="group" aria-labelledby="hub-kind-label">
+${kindChips}
+              </div>
+            </div>
           </div>
 
-          <p class="network-noresults" data-hub-noresults hidden>${esc(d.noResults)}</p>
+          <p class="network-noresults" data-hub-noresults hidden><span>${esc(d.noResults)}</span> <button type="button" class="hub-reset" data-hub-reset>${esc(d.resetLabel)}</button></p>
 
           <div class="hub-tiers">
 ${tier(1)}
