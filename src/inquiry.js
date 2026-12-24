@@ -42,6 +42,7 @@
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
+const INTENT_VALUES = ['free-triage', 'remote-preassessment', 'full-coordination'];
 const MAX_BODY_BYTES = 20 * 1024;
 const RATE_LIMIT_MAX = 5; // requests
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
@@ -207,6 +208,7 @@ export async function handleInquiry(request, env) {
   const passportCountry = clean(body.passport_country, 80);
   const stayWindow = clean(body.stay_window, 80);
   const familyCompanion = clean(body.family_companion, 80);
+  const intent = INTENT_VALUES.indexOf(clean(body.intent, 40)) !== -1 ? clean(body.intent, 40) : 'free-triage';
 
   const errors = [];
   if (name.length < 2) errors.push('name');
@@ -232,6 +234,7 @@ export async function handleInquiry(request, env) {
     `Country:     ${country}`,
     `Category:    ${category}`,
     `City:        ${city || '(no preference)'}`,
+    `Intent:      ${intent}`,
     `Language:    ${lang}`,
     `Source:      ${sourceUrl}`,
     `Submitted:   ${new Date().toISOString()}`,
@@ -255,6 +258,7 @@ export async function handleInquiry(request, env) {
     <tr><td style="color:#6B7377">Country</td><td>${escapeHtml(country)}</td></tr>
     <tr><td style="color:#6B7377">Category</td><td>${escapeHtml(category)}</td></tr>
     <tr><td style="color:#6B7377">City</td><td>${escapeHtml(city || '—')}</td></tr>
+    <tr><td style="color:#6B7377">Intent</td><td>${escapeHtml(intent)}</td></tr>
     <tr><td style="color:#6B7377">Language</td><td>${escapeHtml(lang)}</td></tr>
     <tr><td style="color:#6B7377">Source</td><td>${escapeHtml(sourceUrl)}</td></tr>
     <tr><td style="color:#6B7377">Submitted</td><td>${new Date().toISOString()}</td></tr>

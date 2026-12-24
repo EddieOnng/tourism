@@ -651,6 +651,16 @@
   var form = document.getElementById('inquiry-form');
   if (!form) return;
 
+  /* ---------------- preselect intent from ?intent= ---------------- */
+
+  if (window.URLSearchParams) {
+    var wantedIntent = new URLSearchParams(window.location.search).get('intent');
+    if (wantedIntent && /^[a-z-]+$/.test(wantedIntent)) {
+      var intentRadio = form && form.querySelector('input[name="intent"][value="' + wantedIntent + '"]');
+      if (intentRadio) intentRadio.checked = true;
+    }
+  }
+
   var submitBtn = form.querySelector('#f-submit');
   var btnLabel = submitBtn.querySelector('.btn-label');
   var statusEl = document.getElementById('form-status');
@@ -889,6 +899,11 @@
       passport_country: (fieldEl('passport_country') && fieldEl('passport_country').value.trim()) || '',
       stay_window: (fieldEl('stay_window') && fieldEl('stay_window').value.trim()) || '',
       family_companion: (fieldEl('family_companion') && fieldEl('family_companion').value.trim()) || '',
+      // Optional stage-of-intent radio group (additive; defaults to free-triage).
+      intent: (function () {
+        var r = form.querySelector('input[name="intent"]:checked');
+        return r ? r.value : 'free-triage';
+      })(),
       // honeypot — must stay empty
       website: fieldEl('website').value,
       lang: form.getAttribute('data-lang') || 'en',

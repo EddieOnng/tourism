@@ -11,7 +11,9 @@ import { treatmentHospital } from '../content/treatments-data.js';
 import { HUB_CITIES, hubName } from '../content/facts.js';
 import { LEGAL_DOC_KEYS, LEGAL_DOCS, LEGAL_DRAFT_NOTICE, LEGAL_PLACEHOLDERS, LEGAL_NAV, LEGAL_ROUTES, legalRouteKey, CONSENT_VERSION } from '../content/legal-docs.js';
 import { VISA_ENTRY } from '../content/visa-entry.js';
+import { PRETRAVEL } from '../content/pretravel.js';
 import { esc, paragraphs, bullets, table, faqBlock, slugify } from './html.mjs';
+import { mediaSlot } from './media.mjs';
 
 /**
  * Localised "last updated" date for the <time> element. English keeps the
@@ -297,6 +299,47 @@ function currencyHint(lang, content, cls = '') {
 }
 
 
+/**
+ * Optional pre-travel consultation coordination module (one trilingual source).
+ * Home #process uses the 'step' variant, /treatments/ uses 'compact'; both show
+ * the same includes list, compliance boundary and handoff sentence.
+ */
+export function pretravelBlock(lang, variant = 'step') {
+  const p = PRETRAVEL[lang];
+  const href = `${routePath('contact', lang)}?intent=remote-preassessment#contact-form`;
+  const includes = p.includes.map((x) => `                <li>${esc(x)}</li>`).join('\n');
+  if (variant === 'compact') {
+    return `          <aside class="pretravel-inline" id="pretravel" aria-labelledby="pretravel-inline-title">
+            <p class="pretravel-tag">${esc(p.optionalTag)}</p>
+            <h2 id="pretravel-inline-title">${esc(p.title)}</h2>
+            <p class="pretravel-lead">${esc(p.lead)}</p>
+            <p class="pretravel-includes-label">${esc(p.includesLabel)}</p>
+            <ul class="pretravel-includes">
+${includes}
+            </ul>
+            <p class="pretravel-handoff"><span aria-hidden="true">→</span> ${esc(p.handoff)}</p>
+            <p class="pretravel-boundary"><strong>${esc(p.boundaryLabel)}:</strong> ${esc(p.boundary)}</p>
+            <p class="pretravel-cta"><a class="btn btn-outline btn-sm" href="${href}">${esc(p.cta)}<span class="arrow" aria-hidden="true">→</span></a></p>
+          </aside>`;
+  }
+  return `        <aside class="pretravel-step" id="pretravel" aria-labelledby="pretravel-title">
+          <div class="pretravel-step-head">
+            <p class="pretravel-tag">${esc(p.optionalTag)}</p>
+            <h3 id="pretravel-title">${esc(p.title)}</h3>
+            <p class="pretravel-lead">${esc(p.lead)}</p>
+          </div>
+          <div class="pretravel-step-body">
+            <p class="pretravel-includes-label">${esc(p.includesLabel)}</p>
+            <ul class="pretravel-includes">
+${includes}
+            </ul>
+            <p class="pretravel-handoff"><span class="pretravel-handoff-arrow" aria-hidden="true">→</span> ${esc(p.handoff)}</p>
+            <p class="pretravel-boundary"><strong>${esc(p.boundaryLabel)}:</strong> ${esc(p.boundary)}</p>
+            <p class="pretravel-cta"><a class="btn btn-outline" href="${href}">${esc(p.cta)}<span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+        </aside>`;
+}
+
 /** Short visa FAQ items that link to the /guides/visa-entry/ topic page. */
 function visaFaqItems(lang, content, limit) {
   const href = routePath('guide-visa-entry', lang);
@@ -428,6 +471,13 @@ function inquiryFormHtml(lang, content) {
 
             <details class="form-optional">
               <summary>${esc(f.optionalLabel)}</summary>
+              <fieldset class="field intent-field">
+                <legend>${esc(f.intentLabel)}</legend>
+                <div class="intent-options">
+${PRETRAVEL[lang].form.options.map((o, i) => `                  <label class="intent-option"><input type="radio" name="intent" value="${esc(o.value)}"${i === 0 ? ' checked' : ''}> <span>${esc(o.label)}</span></label>`).join('\n')}
+                </div>
+                <p class="intent-hint">${esc(f.intentHint)}</p>
+              </fieldset>
               <div class="field-row">
                 <div class="field">
                   <label for="f-passport-country">${esc(f.optionalPassport)}</label>
@@ -696,6 +746,10 @@ ${cityCards}
           <h2>${esc(h.process.heading)}</h2>
           <p class="lead">${esc(h.process.sub)}</p>
         </header>
+${pretravelBlock(lang, 'step')}
+        <div class="media-band">
+${mediaSlot('home-workbench', lang, 'media-slot--wide')}
+        </div>
         <ol class="timeline">
 ${steps}
         </ol>
@@ -905,20 +959,26 @@ ${ctaHtml}
 
   return `    <article class="page treatments-page">
       <header class="page-hero">
-        <div class="container narrow">
-          <p class="eyebrow">${esc(p.eyebrow)}</p>
-          <h1>${esc(p.h1)}</h1>
-          <p class="hero-lead">${esc(p.lead)}</p>
-          <p class="treatment-flow-label">${esc(p.flow.label)}</p>
-          <ol class="treatment-flow">
+        <div class="container hero-with-media">
+          <div class="hero-with-media__copy">
+            <p class="eyebrow">${esc(p.eyebrow)}</p>
+            <h1>${esc(p.h1)}</h1>
+            <p class="hero-lead">${esc(p.lead)}</p>
+            <p class="treatment-flow-label">${esc(p.flow.label)}</p>
+            <ol class="treatment-flow">
 ${flowItems}
-          </ol>
-          <nav class="treatment-jump" aria-label="${esc(p.jumpLabel)}">
-            <p class="treatment-jump-label">${esc(p.jumpLabel)}</p>
-            <div class="city-chips">
+            </ol>
+${pretravelBlock(lang, 'compact')}
+            <nav class="treatment-jump" aria-label="${esc(p.jumpLabel)}">
+              <p class="treatment-jump-label">${esc(p.jumpLabel)}</p>
+              <div class="city-chips">
 ${jumpChips}
-            </div>
-          </nav>
+              </div>
+            </nav>
+          </div>
+          <div class="hero-with-media__visual">
+${mediaSlot('treatments-flow', lang, 'media-slot--hero')}
+          </div>
         </div>
       </header>
 
@@ -1087,23 +1147,28 @@ ${group.cards.map(card).join('\n')}
 
   return `    <article class="page guides-hub">
       <header class="page-hero">
-        <div class="container narrow">
-          <p class="eyebrow">${esc(hub.eyebrow)}</p>
-          <h1>${esc(hub.h1)}</h1>
-          <p class="hero-lead">${esc(hub.lead)}</p>
-          <div class="guide-tools" data-guide-tools>
-            <div class="filter-row">
-              <label class="filter-label" for="guide-search">${esc(hub.searchLabel)}</label>
-              <div class="network-search guide-search">
-                <input id="guide-search" type="search" data-guide-search placeholder="${esc(hub.searchPlaceholder)}" autocomplete="off">
+        <div class="container hero-with-media">
+          <div class="hero-with-media__copy">
+            <p class="eyebrow">${esc(hub.eyebrow)}</p>
+            <h1>${esc(hub.h1)}</h1>
+            <p class="hero-lead">${esc(hub.lead)}</p>
+            <div class="guide-tools" data-guide-tools>
+              <div class="filter-row">
+                <label class="filter-label" for="guide-search">${esc(hub.searchLabel)}</label>
+                <div class="network-search guide-search">
+                  <input id="guide-search" type="search" data-guide-search placeholder="${esc(hub.searchPlaceholder)}" autocomplete="off">
+                </div>
               </div>
-            </div>
-            <div class="filter-row">
-              <span class="filter-label" id="guide-filter-label">${esc(hub.filterLabel)}</span>
-              <div class="city-chips" role="group" aria-labelledby="guide-filter-label">
+              <div class="filter-row">
+                <span class="filter-label" id="guide-filter-label">${esc(hub.filterLabel)}</span>
+                <div class="city-chips" role="group" aria-labelledby="guide-filter-label">
 ${filterChips}
+                </div>
               </div>
             </div>
+          </div>
+          <div class="hero-with-media__visual">
+${mediaSlot('guides-cover', lang, 'media-slot--hero')}
           </div>
         </div>
       </header>
@@ -1983,13 +2048,18 @@ export function renderCity(lang, content, key) {
 
   return `    <article class="page city-page">
       <header class="page-hero">
-        <div class="container narrow">
-          <p class="eyebrow">${esc(city.eyebrow)}</p>
-          <h1>${esc(city.h1)}</h1>
-          <p class="hero-lead">${esc(city.lead)}</p>
-          <ul class="stat-row">
+        <div class="container city-hero-inner hero-with-media">
+          <div class="hero-with-media__copy">
+            <p class="eyebrow">${esc(city.eyebrow)}</p>
+            <h1>${esc(city.h1)}</h1>
+            <p class="hero-lead">${esc(city.lead)}</p>
+            <ul class="stat-row">
 ${stats}
-          </ul>
+            </ul>
+          </div>
+          <div class="hero-with-media__visual">
+${mediaSlot(`hub-city-${key}`, lang, 'media-slot--hero')}
+          </div>
         </div>
       </header>
 
@@ -2084,6 +2154,7 @@ export function renderCities(lang, content) {
       .map((s) => `<li>${esc(d.specialties[s])}</li>`)
       .join('\n                  ');
     return `              <article class="card hub-city-card" data-hub-card data-city="${entry.id}" data-kind="${kind}" data-specialties="${entry.specialties.join(' ')}" data-search="${esc(searchKey)}">
+${mediaSlot(`hub-city-${entry.id}`, lang, 'media-slot--hub-card')}
                 <header class="hub-card-head">
                   <div class="hub-card-title">
                     <h4 class="hub-city-name">${esc(cityName(city))} <span class="city-alt" lang="${altLang}">${esc(cityAlt(city))}</span></h4>
@@ -2381,7 +2452,7 @@ ${cards}
 }
 
 /** Fee table: real <table> on desktop, compact definition cards on small screens. */
-function indyFees(s) {
+function indyFees(s, lang) {
   const t = s.table;
   const labels = t.head.slice(1);
 
@@ -2420,6 +2491,12 @@ ${table(t)
           <div class="fee-cards">
 ${cards}
           </div>
+${s.pretravelFee ? `          <aside class="indy-pretravel-fee" aria-labelledby="indy-pretravel-title">
+            <p class="indy-pretravel-tag">${esc(PRETRAVEL[lang].optionalTag)}</p>
+            <h3 id="indy-pretravel-title">${esc(PRETRAVEL[lang].fee.title)}</h3>
+            <p>${esc(PRETRAVEL[lang].fee.note)}</p>
+            <p class="indy-pretravel-boundary"><strong>${esc(PRETRAVEL[lang].boundaryLabel)}:</strong> ${esc(PRETRAVEL[lang].boundary)}</p>
+          </aside>` : ''}
           <div class="indy-invoices">
             <h3>${esc(inv.title)}</h3>
             <p class="prose-p">${esc(inv.lead)}</p>
@@ -2431,14 +2508,14 @@ ${invCards}
 }
 
 /** One section of the independence page, switched by `type`. */
-function indySection(s) {
+function indySection(s, lang) {
   const id = s.id || slugify(s.h2);
   let body = '';
 
   if (s.type === 'split') {
     body = indySplit(s);
   } else if (s.type === 'fees') {
-    body = indyFees(s);
+    body = indyFees(s, lang);
   } else {
     if (s.p) body += paragraphs(s.p, 'prose-p');
     if (s.ul) body += (body ? '\n' : '') + bullets(s.ul);
@@ -2499,7 +2576,7 @@ function indyAbout(lang, content) {
 export function renderIndependence(lang, content) {
   const p = content.independence;
   const c = content.common;
-  const sections = p.sections.map(indySection).join('\n');
+  const sections = p.sections.map((s) => indySection(s, lang)).join('\n');
 
   const facts = p.summary
     .map((it) => `            <li><strong>${esc(it.k)}</strong><span>${esc(it.v)}</span></li>`)

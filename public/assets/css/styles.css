@@ -7057,6 +7057,359 @@ button.chip {
   }
 }
 
+/* ---------- optional pre-travel consultation coordination ---------- */
+.pretravel-step {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: clamp(1.15rem, 2.4vw, 1.75rem);
+  margin: 0 0 2.2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(1rem, 3vw, 2.25rem);
+  align-items: start;
+}
+.pretravel-tag {
+  display: inline-block;
+  margin: 0 0 0.55rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.pretravel-step h3,
+.pretravel-inline h2 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.08rem, 1.5vw, 1.25rem);
+  line-height: 1.4;
+  color: var(--text-heading);
+}
+.pretravel-lead {
+  margin: 0;
+  color: var(--text-body);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+.pretravel-includes-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary-strong);
+}
+.pretravel-includes {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.pretravel-includes li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+.pretravel-includes li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+.pretravel-handoff {
+  margin: 0 0 0.65rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--bg-alt);
+  border-radius: 8px;
+  font-size: 0.91rem;
+  font-weight: 600;
+  color: var(--primary-strong);
+}
+.pretravel-handoff-arrow {
+  margin-right: 0.3rem;
+}
+.pretravel-boundary {
+  margin: 0 0 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-secondary-alt);
+}
+.pretravel-cta {
+  margin: 0;
+}
+
+/* Compact variant on /treatments/ */
+.pretravel-inline {
+  margin: 1.5rem 0 0;
+  padding: 1.1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+}
+.pretravel-inline .pretravel-includes li {
+  font-size: 0.86rem;
+}
+.pretravel-inline .pretravel-boundary {
+  font-size: 0.79rem;
+}
+.pretravel-inline .pretravel-cta {
+  margin-top: 0.2rem;
+}
+
+/* /independence/ standalone fee note */
+.indy-pretravel-fee {
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.25rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+}
+.indy-pretravel-tag {
+  display: inline-block;
+  margin: 0 0 0.45rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--accent-soft-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.indy-pretravel-fee h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  color: var(--text-heading);
+}
+.indy-pretravel-fee p {
+  margin: 0 0 0.55rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+.indy-pretravel-fee p:last-child {
+  margin-bottom: 0;
+}
+.indy-pretravel-boundary {
+  font-size: 0.82rem !important;
+  color: var(--text-secondary-alt) !important;
+}
+
+/* Optional stage-of-intent radio group on /contact/ */
+.intent-field {
+  border: 0;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  min-width: 0;
+}
+.intent-field legend {
+  padding: 0 0 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-body);
+}
+.intent-options {
+  display: grid;
+  gap: 0.4rem;
+}
+.intent-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-body);
+  cursor: pointer;
+}
+.intent-option:hover {
+  border-color: var(--primary);
+}
+.intent-option input[type="radio"] {
+  margin: 0.18rem 0 0;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+.intent-hint {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-secondary-alt);
+}
+
+@media (max-width: 860px) {
+  .pretravel-step {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- visual slots: low-density, high-trust --------------------
+   Reserved image positions use a calm #EBF3F0 mint-mist frame with a hairline
+   border and a minimal line motif. Both the placeholder and a published photo
+   live inside `.media-slot__frame` with a fixed aspect-ratio, so swapping in
+   authorised AVIF/WebP/JPEG assets never changes layout or causes CLS.
+   ------------------------------------------------------------------------ */
+.media-slot {
+  margin: 0;
+}
+.media-slot__frame {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #ebf3f0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.media-slot--video .media-slot__frame {
+  aspect-ratio: 16 / 9;
+}
+.media-slot--city .media-slot__frame {
+  aspect-ratio: 16 / 10;
+}
+.media-slot--card .media-slot__frame {
+  aspect-ratio: 4 / 3;
+}
+.media-slot__frame picture,
+.media-slot__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.media-slot__frame img {
+  object-fit: cover;
+}
+.media-slot__art {
+  width: 100%;
+  height: 100%;
+  color: var(--primary);
+  opacity: 0.32;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.media-slot__badge {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.75rem;
+  padding: 0.22rem 0.5rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(0, 127, 102, 0.28);
+  border-radius: 6px;
+  color: var(--text-secondary-alt);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.media-slot__caption {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary-alt);
+}
+
+/* Home: one wide horizontal environment slot inside #process. */
+.media-band {
+  margin: 1.8rem 0 2.4rem;
+}
+.media-slot--wide {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* /cities/: flush top image on every hub card, uniform 16:10. */
+.media-slot--hub-card {
+  margin: -1.5rem -1.6rem 1.25rem;
+}
+.media-slot--hub-card .media-slot__frame {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.media-slot--hub-card .media-slot__caption {
+  margin: 0;
+  padding: 0.55rem 1.6rem 0;
+  font-size: 0.76rem;
+}
+
+/* Hero with a restrained side figure: city guides, treatments, guides hub. */
+.hero-with-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+.hero-with-media__copy,
+.hero-with-media__visual {
+  min-width: 0;
+}
+.city-page .city-hero-inner {
+  max-width: 980px;
+}
+.city-page .city-hero-inner .stat-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.city-page .city-hero-inner .stat-row li {
+  padding: 0.85rem 0.9rem;
+}
+.city-page .city-hero-inner .stat-row strong {
+  font-size: 1.35rem;
+}
+.media-slot--hero .media-slot__frame {
+  border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .hero-with-media {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .hero-with-media__visual {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .media-slot--wide {
+    max-width: 100%;
+  }
+  .media-slot--hub-card {
+    margin: -1.5rem -1.6rem 1rem;
+  }
+  .media-slot--hub-card .media-slot__caption {
+    padding: 0.5rem 1.6rem 0;
+  }
+  .hero-with-media__visual {
+    max-width: 100%;
+  }
+  .city-page .city-hero-inner .stat-row li {
+    padding: 0.7rem 0.6rem;
+  }
+  .city-page .city-hero-inner .stat-row strong {
+    font-size: 1.15rem;
+  }
+  .city-page .city-hero-inner .stat-row span {
+    font-size: 0.75rem;
+  }
+}
+
 @media print {
   .site-header,
   .site-footer,

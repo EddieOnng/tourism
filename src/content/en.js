@@ -323,8 +323,8 @@ export default {
     },
 
     process: {
-      heading: 'How it works: six standardized steps',
-      sub: 'Every case follows the same documented path. You always know what has happened, what is next, and what it costs.',
+      heading: 'How it works: six standardized steps, plus an optional pre-travel step',
+      sub: 'Every case follows the same documented path. Before booking a flight, you can add an optional remote pre-assessment; you always know what has happened, what is next, and what it costs.',
       steps: [
         {
           n: '01',
@@ -515,6 +515,8 @@ export default {
     sensitiveLabel: 'Sensitive information warning',
     legalLinksLabel: 'Legal documents',
     optionalLabel: 'Optional travel details (you can leave these blank)',
+    intentLabel: 'What are you looking for at this stage? (optional)',
+    intentHint: 'Optional — helps us route your first reply. Does not change the free initial triage; you can change it later.',
     optionalPassport: 'Passport country / region',
     optionalPassportPlaceholder: 'e.g. United States',
     optionalStay: 'Expected stay window',
@@ -2932,9 +2934,11 @@ export default {
             ['Initial case evaluation', 'Free', '—', 'No payment, so nothing to refund'],
             ['Medical record translation & pre-review', '$99 – $299', 'Before hospital submission', 'Non-refundable once written hospital responses are delivered; fully refundable if no written response is obtained'],
             ['Coordination service fee', 'Quoted per case, in writing', 'Arrival day 1', 'Fully refundable if you cancel before arrival; pro-rata if we fail to deliver a committed service'],
+            ['Pre-travel consultation coordination (optional)', 'Written quote per request / per actual item', 'Before the remote consultation is arranged', 'Doctor / platform fee follows the provider\'s rule; coordination & translation fee refundable before submission; never tied to later treatment'],
             ['Medical fees', 'Hospital price', 'Paid to the hospital directly', 'Governed by the hospital\'s own policies, not ours']
           ]
         },
+        pretravelFee: true,
         invoices: {
           title: 'Invoices and receipts',
           lead:

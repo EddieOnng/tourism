@@ -27,6 +27,8 @@ import { FACTS, FACT_TEXT, normalizeContent, assertCityAlignment } from './src/c
 import { layout, breadcrumbSchema, breadcrumbNav } from './src/lib/layout.mjs';
 import { renderHome, renderTreatments, renderGuide, renderGuides, renderUpdates, renderUpdate, renderCases, renderCase, renderCity, renderCities, renderNetwork, renderIndependence, renderAbout, renderContact, renderLegal, renderVisaEntry } from './src/lib/pages.mjs';
 import { renderError } from './src/lib/errors.mjs';
+import { assertMediaAssets } from './src/lib/media.mjs';
+import { MEDIA, MEDIA_SLOT_KEYS } from './src/content/media.js';
 import { faqSchema, jsonLd } from './src/lib/html.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -711,7 +713,7 @@ function buildPages() {
       const bodyWithCrumbs =
         crumbs && route.key !== 'home'
           ? body.replace(
-              /(<header class="page-hero[^"]*">\s*<div class="container narrow">)/,
+              /(<header class="page-hero[^"]*">\s*<div class="container[^"]*">(?:\s*<div class="hero-with-media__copy">)?)/,
               `$1\n          ${breadcrumbNav(lang, crumbs)}`
             )
           : body;
@@ -880,13 +882,14 @@ function buildLlms() {
 
 ## What we do
 - Free initial case evaluation within ${FACT_TEXT[DEFAULT_LANG].triage}.
+- Optional pre-travel consultation coordination / remote records pre-assessment (before booking a flight): summarising and translating records, submitting the case to the matching specialist on the patient's behalf through a legitimate Chinese internet healthcare platform or a tertiary hospital's specialist outpatient service, and relaying the physician's written comments on feasibility, further tests and general direction. Neutral wording only — no specific third-party app is endorsed. Supports the decision whether to travel to China only; not a formal medical diagnosis, treatment commitment, emergency triage or prescription. The final diagnosis and treatment plan are established only after an in-person consultation at the hospital.
 - Medical record translation and written hospital pre-review (${FACT_TEXT[DEFAULT_LANG].feeRange}).
 - Appointment scheduling, medical visa documentation support (visa-free entry, 240-hour transit exemption, S2 medical visa).
 - On-the-ground accompaniment, medical interpretation, English-labeled medication instructions.
 - English discharge summary archived for the patient's home physician.
 
 ## What we do NOT do
-- No diagnosis, no prescriptions, no clinical decisions, no second opinions.
+- No diagnosis, no prescriptions, no clinical decisions, no second opinions — including in the optional pre-travel step (we relay a physician's written comments, not a formal diagnosis or second opinion), and no emergency triage or third-party app endorsement.
 - No exclusive affiliation with any hospital; no physician is employed or paid by us.
 - No guarantee of any clinical outcome.
 - No shopping cart, no online payment gateway — all billing is by written service confirmation.
@@ -896,7 +899,8 @@ function buildLlms() {
 - Coordination fees: billed by ${SITE.name} on a separate invoice only, quoted per case in writing before payment.
 - Travel and third-party costs (flights, hotels, insurance, personal expenses): booked by the client or settled at actual cost against receipts.
 - We accept no referral fees, kickbacks or revenue share from any hospital; accreditation and department status are re-verified before every referral.
-- [Independence & pricing](${SITE.origin}/independence/): full policy — three-way split of money and responsibility, 4-row fee schedule with refund boundaries, invoice vs hospital fapiao rules, written-terms clause and the four cases we decline.
+- [Independence & pricing](${SITE.origin}/independence/): full policy — three-way split of money and responsibility, 5-row fee schedule with refund boundaries (including the optional pre-travel consultation coordination), a standalone pre-travel fee explanation, invoice vs hospital fapiao rules, written-terms clause and the four cases we decline.
+- Optional pre-travel consultation coordination fee: quoted per single request or per actual item in writing; the doctor / platform consultation fee is passed through at actual cost, and our coordination and translation service fee is listed separately on its own line. It is never bundled with hospital charges and never conditional on later treatment in China.
 - Four explicit cost boundaries (shown on the home fee summary and /independence/): basic consultation/surgery/hospitalisation (hospital direct payment), medicines & consumables (vary with prescription, dosage, course, batch and hospital settlement rules), coordination service fee (written per-case quote on a separate invoice), accommodation & local transport (actual cost, never inside the hospital medical invoice). No per-drug price list is published.
 - Indicative ranges only: "Indicative range" notes state that figures are planning ranges, not real-time pharmacy quotes; dosage, course, indication, batch and settlement rules change the final amount and the hospital invoice prevails. Currency hints are USD-primary with EUR / GBP as an approximate secondary reference for US, UK and German visitors, with an explicit exchange-rate and settlement-rule disclaimer.
 
@@ -943,9 +947,9 @@ ${GUIDE_CASES.map((u) => {
 }).join('\n')}
 
 ## Key pages
-- [${CONTENT[DEFAULT_LANG].meta.home.title}](${routeUrl('home', DEFAULT_LANG)}): overview of independent medical travel coordination for China's top tertiary (Grade A, Class 3) and JCI-accredited hospitals. After the hero CTAs, a minimal condition matcher lets visitors pick one of eight conditions from a dropdown (oncology & CAR-T, orthopedics & joint replacement, neurology & ALS assessment, cardiovascular, fertility & IVF, executive screening, TCM & rehabilitation, dental & ophthalmology) and jump straight to the matching card on /treatments/; it is backed by a plain GET fallback and no search backend. A reassurance line states that visitors do not need to choose a city in advance — tell us the diagnosis and the free initial review matches the right department and hospital. Eight quick specialty pills sit below for one-tap access on mobile, followed by four trust marks: 20+ partner tertiary and JCI hospitals, 2–12h written human triage, 100% hospital fees paid directly, 0 hospital referral commissions. Covers two care tracks (serious medical: oncology & CAR-T, cardiovascular, orthopedics, fertility/IVF, neurosurgery; wellness & preventive: executive screening, TCM & rehabilitation, dental implants, ophthalmology), the five coordination hubs with their hospital-network profiles, the six-step workflow from private submission to arrival accompaniment, the fee-separation table and US / Europe / China self-pay comparison, and the FAQ. The page closes with a final action band that sends visitors to the free case evaluation on the contact page; it carries no form of its own.
+- [${CONTENT[DEFAULT_LANG].meta.home.title}](${routeUrl('home', DEFAULT_LANG)}): overview of independent medical travel coordination for China's top tertiary (Grade A, Class 3) and JCI-accredited hospitals. After the hero CTAs, a minimal condition matcher lets visitors pick one of eight conditions from a dropdown (oncology & CAR-T, orthopedics & joint replacement, neurology & ALS assessment, cardiovascular, fertility & IVF, executive screening, TCM & rehabilitation, dental & ophthalmology) and jump straight to the matching card on /treatments/; it is backed by a plain GET fallback and no search backend. A reassurance line states that visitors do not need to choose a city in advance — tell us the diagnosis and the free initial review matches the right department and hospital. Eight quick specialty pills sit below for one-tap access on mobile, followed by four trust marks: 20+ partner tertiary and JCI hospitals, 2–12h written human triage, 100% hospital fees paid directly, 0 hospital referral commissions. Covers two care tracks (serious medical: oncology & CAR-T, cardiovascular, orthopedics, fertility/IVF, neurosurgery; wellness & preventive: executive screening, TCM & rehabilitation, dental implants, ophthalmology), the five coordination hubs with their hospital-network profiles, an optional pre-travel remote consultation step before booking a flight (with its includes, compliance boundary and handoff "confirm it is worth travelling, then start in-person consultation and treatment coordination"), followed by the six-step workflow from private submission to arrival accompaniment, the fee-separation table and US / Europe / China self-pay comparison, and the FAQ. The page closes with a final action band that sends visitors to the free case evaluation on the contact page; it carries no form of its own.
   - Anchors: ${['services', 'cities', 'process', 'pricing', 'faq', 'start'].map((id) => `[#${id}](${routeUrl('home', DEFAULT_LANG)}#${id})`).join(' · ')}
-- [Treatments & specialties](${routeUrl('treatments', DEFAULT_LANG)}): eight condition-first direction cards (oncology & CAR-T, orthopedics & joint replacement, neurosurgery & neurological conditions including ALS assessment, cardiovascular, fertility & IVF, executive screening, TCM & rehabilitation, dental implants & ophthalmology). Each card follows the same four-step loop — typical conditions covered → why treatment in China is worth considering → representative hospitals (illustrative shortlist of Grade 3A / JCI institutions, not a ranking) → key considerations and next step — and ends with a free-evaluation link that pre-selects that category on the contact form (the dental & ophthalmology card has one CTA per sub-direction). A page-level hospital disclaimer, a "serious but not an emergency" section, the FAQ and a JSON-LD CollectionPage of MedicalWebPage items (conditions + mentioned hospitals) complete the page.
+- [Treatments & specialties](${routeUrl('treatments', DEFAULT_LANG)}): eight condition-first direction cards (oncology & CAR-T, orthopedics & joint replacement, neurosurgery & neurological conditions including ALS assessment, cardiovascular, fertility & IVF, executive screening, TCM & rehabilitation, dental implants & ophthalmology). Each card follows the same four-step loop — typical conditions covered → why treatment in China is worth considering → representative hospitals (illustrative shortlist of Grade 3A / JCI institutions, not a ranking) → key considerations and next step — and ends with a free-evaluation link that pre-selects that category on the contact form (the dental & ophthalmology card has one CTA per sub-direction). A compact optional pre-travel consultation / remote records pre-assessment band sits directly under the 4-step flow, with the same includes, compliance boundary and handoff as home #process. A page-level hospital disclaimer, a "serious but not an emergency" section, the FAQ and a JSON-LD CollectionPage of MedicalWebPage items (conditions + mentioned hospitals) complete the page.
   - Anchors: ${['oncology', 'orthopedics', 'neurology', 'cardiology', 'fertility', 'screening', 'tcm', 'dental-eye', 'fit', 'faq'].map((id) => `[#${id}](${routeUrl('treatments', DEFAULT_LANG)}#${id})`).join(' · ')}
 ${guide('guides')}
 ${guide('guide-costs')}
@@ -963,13 +967,13 @@ ${GUIDE_CASES.map((u) => {
   return `  - [${a.cardTitle}](${routeUrl(u.route, DEFAULT_LANG)}): ${CASES_EN.specialties[u.specialty]} · status: ${CASES_EN.statusLabels[u.status]} · updated ${u.updated}. ${a.cardDesc}`;
 }).join('\n')}
 ${guide('cities')}
-- [Independence & Pricing](${routeUrl('independence', DEFAULT_LANG)}): no hospital referral commissions, no blended invoices; how coordination fees, hospital charges and travel costs are separated, with refund boundaries and verification rules.
+- [Independence & Pricing](${routeUrl('independence', DEFAULT_LANG)}): no hospital referral commissions, no blended invoices; how coordination fees, hospital charges and travel costs are separated, with refund boundaries and verification rules, plus a standalone fee note for the optional pre-travel consultation coordination (per-request / per-actual-item written quote, doctor / platform fee at actual cost, coordination & translation fee listed separately, no obligation to travel).
 - [About SinoMedDesk](${routeUrl('about', DEFAULT_LANG)}): independent coordination desk (not a hospital, not an agency) for three groups — complex specialty & oncology, fertility & focused assessment, executive screening & wellness. Covers the three-stage workflow (record structuring & pre-review, department verification & scheduling, on-site accompaniment & English discharge archiving), the do / never-do boundary, written languages (English, 简体中文, Español; on site English & Mandarin, Cantonese in Guangzhou) and when we tell patients to seek care directly.
   - Anchors: ${['numbers', 'how-we-work', 'why-we-exist', 'what-we-do', 'languages', 'faq'].map((id) => `[#${id}](${routeUrl('about', DEFAULT_LANG)}#${id})`).join(' · ')}
-- [Contact SinoMedDesk](${routeUrl('contact', DEFAULT_LANG)}): conversion-first contact page — direct email and WhatsApp lines, a named coordinator's written first triage within 2–12 hours (no payment to start), and the free case evaluation form (POST /api/inquiry, honeypot, encrypted submission, email + WhatsApp fallback). Every required field is marked *, with blur and submit validation, aria-invalid / aria-describedby announcements, inline errors and focus scrolling; a friendly non-blocking warning discourages full ID / passport numbers. An explicit, never pre-ticked consent gate declares SinoMedDesk is not a medical provider, links the Privacy Policy and the Health Data & Cross-Border Consent Notice in new tabs, and blocks submission until ticked. Each payload carries consent_accepted, consent_version, consent_timestamp and locale for the audit record, plus optional passport country, stay window and companion fields. Covers four points for a first message, three response expectations (form 24/7 with 2–12h reply; email / WhatsApp Mon–Sat 09:00–19:00 UTC+8; on-site while in China), fast links to the five coordination cities (Shanghai, Beijing, Guangzhou, Shenzhen, Chengdu — desks are coordination points, not clinics) and the non-medical disclaimer with links to Independence & Pricing, Privacy Policy and Terms of Service.
+- [Contact SinoMedDesk](${routeUrl('contact', DEFAULT_LANG)}): conversion-first contact page — direct email and WhatsApp lines, a named coordinator's written first triage within 2–12 hours (no payment to start), and the free case evaluation form (POST /api/inquiry, honeypot, encrypted submission, email + WhatsApp fallback). Every required field is marked *, with blur and submit validation, aria-invalid / aria-describedby announcements, inline errors and focus scrolling; a friendly non-blocking warning discourages full ID / passport numbers. An explicit, never pre-ticked consent gate declares SinoMedDesk is not a medical provider, links the Privacy Policy and the Health Data & Cross-Border Consent Notice in new tabs, and blocks submission until ticked. Each payload carries consent_accepted, consent_version, consent_timestamp and locale for the audit record, plus optional passport country, stay window, companion fields and the stage-of-intent radio (intent: free-triage / remote-preassessment / full-coordination, defaulting to free-triage and forwarded transparently with POST /api/inquiry). Covers four points for a first message, three response expectations (form 24/7 with 2–12h reply; email / WhatsApp Mon–Sat 09:00–19:00 UTC+8; on-site while in China), fast links to the five coordination cities (Shanghai, Beijing, Guangzhou, Shenzhen, Chengdu — desks are coordination points, not clinics) and the non-medical disclaimer with links to Independence & Pricing, Privacy Policy and Terms of Service.
   - Anchors: [#contact-form](${routeUrl('contact', DEFAULT_LANG)}#contact-form) · [#contact-help](${routeUrl('contact', DEFAULT_LANG)}#contact-help)
 - [Visa & entry planning](${routeUrl('guide-visa-entry', DEFAULT_LANG)}): the four scenario-based entry channels, anti-visa-free-misconception warning, family view and fee boundaries, plus short FAQ links from the home, guides hub and contact pages.
-- Free case evaluation: optional passport country / region, expected stay window and family/companion fields sit in a collapsed optional area and are transparently forwarded with the /api/inquiry payload when filled.
+- Free case evaluation: optional passport country / region, expected stay window, family/companion fields and a stage-of-intent radio group sit in a collapsed optional area and are transparently forwarded with the /api/inquiry payload when filled.
 
 ## Legal & compliance documents (EN / 简体中文 / Español)
 Documents are drafting skeletons, not formal legal advice; each page shows a lawyer-review notice, a Last verified date and a visible placeholder-variable list (operating entity, registered address, governing law, data controller, retention period, transfer mechanism). Five documents at /legal/{terms,privacy,health-consent,disclaimer,cookies}/, each with all three language variants, a BreadcrumbList and a WebPage JSON-LD. Footer company column, footer bottom, the inquiry form and each legal page link to the same set.
@@ -1140,6 +1144,41 @@ function runChecks() {
             warn.push(`${rel}: description length ${desc.length} (target 140–160)`);
         }
       }
+
+      // Visual slots: known registry key, accurate alt in placeholder or
+      // lazy-loaded fixed-size <img> in published state, plus a figcaption.
+      const slotMatches = [...html.matchAll(/data-media-slot="([^"]+)"/g)].map((m) => m[1]);
+      for (const s of slotMatches) {
+        if (!MEDIA[s]) problems.push(`${rel}: unknown visual slot ${s}`);
+      }
+      const slotFragments = html.split(/<figure class="media-slot/).slice(1);
+      slotFragments.forEach((frag, i) => {
+        const block = frag.slice(0, frag.indexOf('</figure>'));
+        const s = slotMatches[i];
+        const spec = MEDIA[s];
+        if (!spec) return;
+        if (!/<figcaption class="media-slot__caption">[^<]+<\/figcaption>/.test(block)) {
+          problems.push(`${rel}: visual slot ${s} missing figcaption`);
+        }
+        if (spec.src) {
+          if (!/<img\b[^>]*loading="lazy"[^>]*>/.test(block))
+            problems.push(`${rel}: visual slot ${s} <img> must be lazy-loaded`);
+          if (!/<img\b[^>]*width="\d+"[^>]*height="\d+"[^>]*>/.test(block))
+            problems.push(`${rel}: visual slot ${s} <img> must declare width/height`);
+          if (!/<img\b[^>]*alt="[^"]+"[^>]*>/.test(block))
+            problems.push(`${rel}: visual slot ${s} <img> missing alt`);
+        } else if (!/<div class="media-slot__frame" role="img" aria-label="[^"]+">/.test(block)) {
+          problems.push(`${rel}: visual slot ${s} placeholder missing accessible alt`);
+        }
+      });
+      const expectedSlots = /(?:^|\/)cities\/index\.html$/.test(rel)
+        ? 10
+        : (/(?:^|\/)cities\/[^/]+\/index\.html$/.test(rel)
+          ? 1
+          : (/^(?:zh\/|es\/)?(?:index\.html|treatments\/index\.html|guides\/index\.html)$/.test(rel) ? 1 : 0));
+      if (expectedSlots && slotMatches.length !== expectedSlots) {
+        problems.push(`${rel}: expected ${expectedSlots} visual slot(s), found ${slotMatches.length}`);
+      }
     }
   }
 
@@ -1173,6 +1212,7 @@ function main() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
 
+  assertMediaAssets(PUBLIC, fs);
   copyDir(PUBLIC, OUT);
   buildPages();
   buildErrors();

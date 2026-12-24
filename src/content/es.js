@@ -320,8 +320,8 @@ export default {
     },
 
     process: {
-      heading: 'Cómo funciona: seis pasos estandarizados',
-      sub: 'Cada caso sigue la misma ruta documentada. Siempre sabe qué ha ocurrido, qué viene después y cuánto cuesta.',
+      heading: 'Cómo funciona: seis pasos estandarizados y un paso previo opcional',
+      sub: 'Cada caso sigue la misma ruta documentada. Antes de reservar el vuelo puede añadir una preevaluación remota opcional; siempre sabe qué ha ocurrido, qué viene después y cuánto cuesta.',
       steps: [
         {
           n: '01',
@@ -512,6 +512,8 @@ export default {
     sensitiveLabel: 'Aviso de información sensible',
     legalLinksLabel: 'Documentación legal',
     optionalLabel: 'Datos de viaje opcionales (puede dejarlos en blanco)',
+    intentLabel: '¿Qué busca en esta fase? (opcional)',
+    intentHint: 'Opcional: ayuda a orientar la primera respuesta; no cambia la evaluación inicial gratuita y puede modificarse después.',
     optionalPassport: 'País / región del pasaporte',
     optionalPassportPlaceholder: 'p. ej., España',
     optionalStay: 'Ventana prevista de estancia',
@@ -2925,9 +2927,11 @@ export default {
             ['Evaluación inicial del caso', 'Gratuita', '—', 'No hay pago, nada que reembolsar'],
             ['Traducción de historial y revisión previa', '$99 – $299', 'Antes del envío al hospital', 'No reembolsable una vez entregadas las respuestas escritas del hospital; totalmente reembolsable si no se obtiene ninguna respuesta escrita'],
             ['Tarifa de coordinación', 'Cotizada por caso, por escrito', 'Día 1 de llegada', 'Totalmente reembolsable si cancela antes de llegar; proporcional si no entregamos un servicio comprometido'],
+            ['Coordinación de consulta previa al viaje (opcional)', 'Presupuesto escrito por solicitud o concepto real', 'Antes de gestionar la consulta remota', 'La tasa médica o de plataforma sigue las reglas del proveedor; la tarifa de coordinación y traducción se reembolsa antes del envío; sin vinculación a un tratamiento posterior'],
             ['Honorarios médicos', 'Precio del hospital', 'Pagados directamente al hospital', 'Se rigen por las políticas del hospital, no por las nuestras']
           ]
         },
+        pretravelFee: true,
         invoices: {
           title: 'Facturas y recibos',
           lead:
