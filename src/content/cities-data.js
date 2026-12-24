@@ -31,9 +31,6 @@ const NETWORK = Object.fromEntries(HOSPITAL_NETWORK.cities.map((c) => [c.id, c])
  * shorter waits, lower stay costs). This is also the second hub filter on
  * /cities/ — `HUB_KIND_KEYS` maps the two tiers to their filter keys.
  *
- * `position` is a short geographic cue, shown only as an auxiliary subtitle
- * inside the city card ("Beijing · Northern gateway"). It is never a filter.
- *
  * `specialties` is ordered — the first three become the card tags.
  * Every hub has its own city guide (`guide`), so the card link, the home-page
  * city network and the schema all point to a real guide page.
@@ -45,7 +42,6 @@ export const CITY_HUB = [
     region: 'east',
     airports: 'PVG / SHA',
     guide: 'city-shanghai',
-    position: { en: 'Eastern gateway', zh: '东部门户', es: 'Puerta del este' },
     specialties: ['oncology', 'cardiology', 'fertility', 'screening', 'ophthalmology'],
     firstVisit: { en: '1–2 days', zh: '1–2 天', es: '1–2 días' }
   },
@@ -55,7 +51,6 @@ export const CITY_HUB = [
     region: 'north',
     airports: 'PEK / PKX',
     guide: 'city-beijing',
-    position: { en: 'Northern gateway', zh: '北部门户', es: 'Puerta del norte' },
     specialties: ['neurosurgery', 'orthopedics', 'cardiology', 'oncology'],
     firstVisit: { en: '2–3 days', zh: '2–3 天', es: '2–3 días' }
   },
@@ -65,7 +60,6 @@ export const CITY_HUB = [
     region: 'south',
     airports: 'CAN',
     guide: 'city-guangzhou',
-    position: { en: 'Southern gateway', zh: '南部门户', es: 'Puerta del sur' },
     specialties: ['oncology', 'respiratory', 'fertility', 'dental', 'ophthalmology'],
     firstVisit: { en: '2–3 days', zh: '2–3 天', es: '2–3 días' }
   },
@@ -75,7 +69,6 @@ export const CITY_HUB = [
     region: 'south',
     airports: 'SZX',
     guide: 'city-shenzhen',
-    position: { en: 'Greater Bay Area hub', zh: '大湾区枢纽', es: 'Nodo del Gran Golfo' },
     specialties: ['screening', 'dental', 'ophthalmology', 'cardiology'],
     firstVisit: { en: '1–2 days', zh: '1–2 天', es: '1–2 días' }
   },
@@ -85,7 +78,6 @@ export const CITY_HUB = [
     region: 'southwest',
     airports: 'TFU / CTU',
     guide: 'city-chengdu',
-    position: { en: 'Western China hub', zh: '西部枢纽', es: 'Nodo del oeste' },
     specialties: ['tcm', 'orthopedics', 'oncology', 'screening'],
     firstVisit: { en: '2–3 days', zh: '2–3 天', es: '2–3 días' }
   },
@@ -95,7 +87,6 @@ export const CITY_HUB = [
     region: 'east',
     airports: 'HGH',
     guide: 'city-hangzhou',
-    position: { en: 'Yangtze Delta hub', zh: '长三角枢纽', es: 'Nodo del delta del Yangtsé' },
     specialties: ['oncology', 'cardiology', 'fertility', 'screening'],
     firstVisit: { en: '1–2 days', zh: '1–2 天', es: '1–2 días' }
   },
@@ -105,7 +96,6 @@ export const CITY_HUB = [
     region: 'southwest',
     airports: 'CKG',
     guide: 'city-chongqing',
-    position: { en: 'Upper Yangtze hub', zh: '长江上游枢纽', es: 'Nodo del alto Yangtsé' },
     specialties: ['oncology', 'cardiology', 'orthopedics', 'screening'],
     firstVisit: { en: '2–3 days', zh: '2–3 天', es: '2–3 días' }
   },
@@ -115,7 +105,6 @@ export const CITY_HUB = [
     region: 'central',
     airports: 'WUH',
     guide: 'city-wuhan',
-    position: { en: 'Central China hub', zh: '中部枢纽', es: 'Nodo del centro' },
     specialties: ['cardiology', 'neurosurgery', 'oncology', 'dental'],
     firstVisit: { en: '2–3 days', zh: '2–3 天', es: '2–3 días' }
   },
@@ -125,7 +114,6 @@ export const CITY_HUB = [
     region: 'east',
     airports: 'NKG',
     guide: 'city-nanjing',
-    position: { en: 'Lower Yangtze hub', zh: '长江下游枢纽', es: 'Nodo del bajo Yangtsé' },
     specialties: ['oncology', 'cardiology', 'orthopedics', 'screening'],
     firstVisit: { en: '2–3 days', zh: '2–3 天', es: '2–3 días' }
   },
@@ -135,7 +123,6 @@ export const CITY_HUB = [
     region: 'northwest',
     airports: 'XIY',
     guide: 'city-xian',
-    position: { en: 'North-west hub', zh: '西北枢纽', es: 'Nodo del noroeste' },
     specialties: ['orthopedics', 'oncology', 'cardiology', 'screening'],
     firstVisit: { en: '2–3 days', zh: '2–3 天', es: '2–3 días' }
   }

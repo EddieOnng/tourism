@@ -2393,10 +2393,8 @@ export default {
     navLabel: '全部枢纽城市',
     directory: {
       h2: '对比枢纽城市',
-      lead:
-        '可按城市名或机场代码快速定位，也可按所需专科与枢纽类型筛选——国际门户枢纽或区域专科枢纽。每张卡片列出机场代码、名录已收录的三甲医院数量、三个王牌专科，以及首次专家门诊的典型安排时效。',
-      searchLabel: '快速定位城市',
-      searchPlaceholder: '输入城市名或机场代码（如 成都、CTU）',
+      cityLabel: '城市',
+      allCities: '全部城市',
       specialtyLabel: '优势专科',
       allSpecialties: '全部专科',
       kindLabel: '枢纽类型',
@@ -2434,10 +2432,9 @@ export default {
         hospitals: '三甲医院（已收录）',
         hospitalsUnit: '家',
         hospitalsUnitOne: '家',
-        firstVisit: '首次门诊安排',
-        cityGuide: '查看城市指南'
+        firstVisit: '首次门诊安排'
       },
-      noResults: '没有符合当前搜索与筛选条件的城市。',
+      noResults: '没有符合当前筛选条件的城市。',
       resetLabel: '清除筛选'
     },
     compare: {

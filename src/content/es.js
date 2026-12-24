@@ -2449,10 +2449,8 @@ export default {
     navLabel: 'Todas las ciudades de entrada',
     directory: {
       h2: 'Compare las ciudades de entrada',
-      lead:
-        'Busque por nombre de ciudad o código de aeropuerto, o filtre por la especialidad que necesita y por el tipo de nodo: una gran puerta de entrada internacional o un nodo regional especializado. Cada tarjeta muestra los códigos de aeropuerto, cuántos hospitales terciarios hay en nuestro directorio, tres especialidades destacadas y la espera típica para una primera consulta especializada.',
-      searchLabel: 'Buscar una ciudad',
-      searchPlaceholder: 'Nombre de la ciudad o código de aeropuerto (p. ej. Chengdú, CTU)',
+      cityLabel: 'Ciudad',
+      allCities: 'Todas las ciudades',
       specialtyLabel: 'Especialidad',
       allSpecialties: 'Todas las especialidades',
       kindLabel: 'Tipo de nodo',
@@ -2490,10 +2488,9 @@ export default {
         hospitals: 'Hospitales terciarios',
         hospitalsUnit: 'hospitales',
         hospitalsUnitOne: 'hospital',
-        firstVisit: 'Primera consulta',
-        cityGuide: 'Ver la guía de la ciudad'
+        firstVisit: 'Primera consulta'
       },
-      noResults: 'Ninguna ciudad coincide con la búsqueda y los filtros actuales.',
+      noResults: 'Ninguna ciudad coincide con los filtros actuales.',
       resetLabel: 'Borrar filtros'
     },
     compare: {

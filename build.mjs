@@ -1157,7 +1157,7 @@ function runChecks() {
         const s = slotMatches[i];
         const spec = MEDIA[s];
         if (!spec) return;
-        if (!/<figcaption class="media-slot__caption">[^<]+<\/figcaption>/.test(block)) {
+        if (spec.caption && !/<figcaption class="media-slot__caption">[^<]+<\/figcaption>/.test(block)) {
           problems.push(`${rel}: visual slot ${s} missing figcaption`);
         }
         if (!/^ media-slot--[a-z]+ [^"]*(?:media-compact|media-thumb|media-thumb--card)/.test(block)) {
@@ -1174,12 +1174,13 @@ function runChecks() {
           problems.push(`${rel}: visual slot ${s} placeholder missing accessible alt`);
         }
       });
+      // Image slots are confined to the gateway-city pages: 10 cards on the
+      // /cities/ hub and one hero image per city guide. Home, /treatments/
+      // and /guides/ (including /guides/visa-entry/) carry none.
       const expectedSlots = /(?:^|\/)cities\/index\.html$/.test(rel)
         ? 10
-        : (/(?:^|\/)cities\/[^/]+\/index\.html$/.test(rel)
-          ? 1
-          : (/^(?:zh\/|es\/)?(?:index\.html|treatments\/index\.html|guides\/index\.html)$/.test(rel) ? 1 : 0));
-      if (expectedSlots && slotMatches.length !== expectedSlots) {
+        : (/(?:^|\/)cities\/[^/]+\/index\.html$/.test(rel) ? 1 : 0);
+      if (slotMatches.length !== expectedSlots) {
         problems.push(`${rel}: expected ${expectedSlots} visual slot(s), found ${slotMatches.length}`);
       }
       // Long-form prose must never be interrupted by inline illustrations.

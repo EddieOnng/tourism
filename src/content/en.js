@@ -2453,10 +2453,8 @@ export default {
     navLabel: 'All gateway cities',
     directory: {
       h2: 'Compare the gateway cities',
-      lead:
-        'Search by city name or airport code, or narrow the list by the specialty you need and by how you want to arrive — a major international gateway or a specialist regional hub. Each card shows the airport codes, how many tertiary hospitals are listed in our directory, three flagship specialties and the typical wait for a first specialist appointment.',
-      searchLabel: 'Find a city',
-      searchPlaceholder: 'City name or airport code (e.g. Chengdu, CTU)',
+      cityLabel: 'City',
+      allCities: 'All cities',
       specialtyLabel: 'Specialty',
       allSpecialties: 'All specialties',
       kindLabel: 'Hub type',
@@ -2494,10 +2492,9 @@ export default {
         hospitals: 'Tertiary hospitals',
         hospitalsUnit: 'hospitals',
         hospitalsUnitOne: 'hospital',
-        firstVisit: 'First consultation',
-        cityGuide: 'Read the city guide'
+        firstVisit: 'First consultation'
       },
-      noResults: 'No city matches the current search and filters.',
+      noResults: 'No city matches the current filters.',
       resetLabel: 'Clear filters'
     },
     compare: {

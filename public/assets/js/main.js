@@ -213,35 +213,24 @@
   if (hubTools) {
     var hubCards = Array.prototype.slice.call(document.querySelectorAll('[data-hub-card]'));
     var hubGroups = Array.prototype.slice.call(document.querySelectorAll('[data-tier-group]'));
+    var cityBtns = Array.prototype.slice.call(hubTools.querySelectorAll('[data-hub-city]'));
     var kindBtns = Array.prototype.slice.call(hubTools.querySelectorAll('[data-hub-kind]'));
     var specBtns = Array.prototype.slice.call(hubTools.querySelectorAll('[data-hub-specialty]'));
-    var hubSearch = hubTools.querySelector('[data-hub-search]');
     var hubNoResults = document.querySelector('[data-hub-noresults]');
     var hubReset = document.querySelector('[data-hub-reset]');
+    var activeCity = 'all';
     var activeKind = 'all';
     var activeSpec = 'all';
-    var hubQuery = '';
-
-    // Accent-folded lowercase so "Chengdu" and "Chengdú" (or "Nanjing" /
-    // "Nankín") find the same card.
-    var foldHub = function (str) {
-      return String(str || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-    };
 
     var applyHubFilter = function () {
       var visible = 0;
-      var q = foldHub(hubQuery.trim());
 
       hubCards.forEach(function (card) {
+        var cityOk = activeCity === 'all' || card.getAttribute('data-city') === activeCity;
         var kindOk = activeKind === 'all' || card.getAttribute('data-kind') === activeKind;
         var specs = (card.getAttribute('data-specialties') || '').split(' ');
         var specOk = activeSpec === 'all' || specs.indexOf(activeSpec) !== -1;
-        var haystack = foldHub(card.getAttribute('data-search'));
-        var queryOk = !q || haystack.indexOf(q) !== -1;
-        var show = kindOk && specOk && queryOk;
+        var show = cityOk && kindOk && specOk;
         card.hidden = !show;
         if (show) visible++;
       });
@@ -277,6 +266,9 @@
       });
     };
 
+    bindHubChips(cityBtns, 'data-hub-city', function (v) {
+      activeCity = v;
+    });
     bindHubChips(kindBtns, 'data-hub-kind', function (v) {
       activeKind = v;
     });
@@ -284,18 +276,11 @@
       activeSpec = v;
     });
 
-    if (hubSearch) {
-      hubSearch.addEventListener('input', function () {
-        hubQuery = hubSearch.value || '';
-        applyHubFilter();
-      });
-    }
-
     var resetHubFilters = function () {
+      activeCity = 'all';
       activeKind = 'all';
       activeSpec = 'all';
-      hubQuery = '';
-      if (hubSearch) hubSearch.value = '';
+      setHubChips(cityBtns, 'data-hub-city', 'all');
       setHubChips(kindBtns, 'data-hub-kind', 'all');
       setHubChips(specBtns, 'data-hub-specialty', 'all');
       applyHubFilter();
@@ -318,16 +303,15 @@
         setHubChips(specBtns, 'data-hub-specialty', presetSpec);
       }
     }
-    // Legacy ?city=<id> links narrow the list to that city.
+    // Legacy ?city=<id> links preselect that city's chip.
     var presetCity = hubParams.get('city');
     if (presetCity) {
-      var cityCard = hubCards.filter(function (c) {
-        return c.getAttribute('data-city') === presetCity;
-      })[0];
-      hubQuery = presetCity;
-      if (hubSearch) {
-        var nameEl = cityCard && cityCard.querySelector('.hub-city-name');
-        hubSearch.value = nameEl ? nameEl.childNodes[0].textContent.trim() : presetCity;
+      var cityKnown = cityBtns.some(function (b) {
+        return b.getAttribute('data-hub-city') === presetCity;
+      });
+      if (cityKnown && presetCity !== 'all') {
+        activeCity = presetCity;
+        setHubChips(cityBtns, 'data-hub-city', presetCity);
       }
     }
 

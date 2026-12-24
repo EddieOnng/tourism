@@ -1,14 +1,15 @@
 /**
  * SinoMedDesk — visual slots, single source of truth.
  *
- * Design stance: low density, high trust. Images are auxiliary anchors only —
- * never a full-screen band or an interruption between long-form paragraphs.
- * Every slot carries a unified size modifier (`media-compact`, `media-thumb`,
- * `media-thumb--card`), a short aspect ratio (21:9, 16:9 or 4:3) and a hard CSS
- * height cap (<= 260px desktop, <= 180px mobile). No stock photography (no
- * posed smiling doctors, staged handshakes or hospital beds), no identifiable
- * patient faces, no unlicensed clinician portraits and no hospital-brand
- * close-ups.
+ * Only the ten gateway-city slots remain: a 21:9 architectural skyline /
+ * arrival-hub thumbnail on each /cities/ card and on its city guide hero.
+ * The home page, /treatments/ and /guides/ carry no image slots.
+ *
+ * Images are auxiliary anchors only. No stock photography (no posed smiling
+ * doctors, staged handshakes or hospital beds), no identifiable patient faces,
+ * no unlicensed clinician portraits and no hospital-brand close-ups. Captions
+ * are intentionally absent — the city name next to each image is the label,
+ * and the trilingual `alt` carries the accessible description.
  *
  * To publish an authorised photograph, fill `avif`, `webp` and `src` for the
  * slot with hashed filenames under `public/assets/img/` (e.g.
@@ -33,124 +34,54 @@ export const MEDIA_SIZE_CLASSES = ['media-compact', 'media-thumb', 'media-thumb-
 /** City-specific architectural / arrival-hub scenes. Empty architecture only. */
 const CITY_SCENES = {
   shanghai: {
-    alt: {
-      en: "Empty architectural view of Shanghai's Pudong skyline",
-      zh: '上海陆家嘴城市天际线建筑空镜',
-      es: 'Vista arquitectónica sin personas del horizonte de Pudong en Shanghái'
-    },
-    caption: {
-      en: 'Shanghai · skyline',
-      zh: '上海 · 城市天际线',
-      es: 'Shanghái · horizonte'
-    }
+    en: "Empty architectural view of Shanghai's Pudong skyline",
+    zh: '上海陆家嘴城市天际线建筑空镜',
+    es: 'Vista arquitectónica sin personas del horizonte de Pudong en Shanghái'
   },
   beijing: {
-    alt: {
-      en: "Empty architectural view of Beijing's civic skyline and arrival boulevard",
-      zh: '北京城市天际线与抵达大道建筑空镜',
-      es: 'Vista arquitectónica sin personas del horizonte cívico de Pekín y su avenida de llegada'
-    },
-    caption: {
-      en: 'Beijing · arrival boulevard',
-      zh: '北京 · 抵达大道',
-      es: 'Pekín · avenida de llegada'
-    }
+    en: "Empty architectural view of Beijing's civic skyline and arrival boulevard",
+    zh: '北京城市天际线与抵达大道建筑空镜',
+    es: 'Vista arquitectónica sin personas del horizonte cívico de Pekín y su avenida de llegada'
   },
   guangzhou: {
-    alt: {
-      en: "Empty architectural view of Guangzhou's Pearl River skyline and transit hub",
-      zh: '广州珠江沿岸天际线与交通枢纽空镜',
-      es: 'Vista arquitectónica sin personas del río Perla y el nodo de transporte de Cantón'
-    },
-    caption: {
-      en: 'Guangzhou · Pearl River',
-      zh: '广州 · 珠江沿岸',
-      es: 'Cantón · río Perla'
-    }
+    en: "Empty architectural view of Guangzhou's Pearl River skyline and transit hub",
+    zh: '广州珠江沿岸天际线与交通枢纽空镜',
+    es: 'Vista arquitectónica sin personas del río Perla y el nodo de transporte de Cantón'
   },
   shenzhen: {
-    alt: {
-      en: "Empty architectural view of Shenzhen's Greater Bay Area waterfront skyline",
-      zh: '深圳大湾区滨海天际线建筑空镜',
-      es: 'Vista arquitectónica sin personas del frente marítimo de Shenzhen'
-    },
-    caption: {
-      en: 'Shenzhen · waterfront',
-      zh: '深圳 · 滨海天际线',
-      es: 'Shenzhen · frente marítimo'
-    }
+    en: "Empty architectural view of Shenzhen's Greater Bay Area waterfront skyline",
+    zh: '深圳大湾区滨海天际线建筑空镜',
+    es: 'Vista arquitectónica sin personas del frente marítimo de Shenzhen'
   },
   chengdu: {
-    alt: {
-      en: "Empty architectural view of Chengdu's city district and airport terminal",
-      zh: '成都现代城区与机场航站楼建筑空镜',
-      es: 'Vista arquitectónica sin personas del distrito urbano y la terminal de Chengdú'
-    },
-    caption: {
-      en: 'Chengdu · city & airport',
-      zh: '成都 · 城区与机场',
-      es: 'Chengdú · ciudad y aeropuerto'
-    }
+    en: "Empty architectural view of Chengdu's city district and airport terminal",
+    zh: '成都现代城区与机场航站楼建筑空镜',
+    es: 'Vista arquitectónica sin personas del distrito urbano y la terminal de Chengdú'
   },
   hangzhou: {
-    alt: {
-      en: "Empty architectural view of Hangzhou's Qiantang River waterfront",
-      zh: '杭州钱塘江两岸现代建筑空镜',
-      es: 'Vista arquitectónica sin personas de la ribera del río Qiantang en Hangzhou'
-    },
-    caption: {
-      en: 'Hangzhou · Qiantang River',
-      zh: '杭州 · 钱塘江岸',
-      es: 'Hangzhou · río Qiantang'
-    }
+    en: "Empty architectural view of Hangzhou's Qiantang River waterfront",
+    zh: '杭州钱塘江两岸现代建筑空镜',
+    es: 'Vista arquitectónica sin personas de la ribera del río Qiantang en Hangzhou'
   },
   chongqing: {
-    alt: {
-      en: "Empty architectural view of Chongqing's layered riverside skyline and bridges",
-      zh: '重庆层叠滨江天际线与跨江桥梁空镜',
-      es: 'Vista arquitectónica sin personas del horizonte fluvial y los puentes de Chongqing'
-    },
-    caption: {
-      en: 'Chongqing · riverside & bridges',
-      zh: '重庆 · 滨江与桥梁',
-      es: 'Chongqing · río y puentes'
-    }
+    en: "Empty architectural view of Chongqing's layered riverside skyline and bridges",
+    zh: '重庆层叠滨江天际线与跨江桥梁空镜',
+    es: 'Vista arquitectónica sin personas del horizonte fluvial y los puentes de Chongqing'
   },
   wuhan: {
-    alt: {
-      en: "Empty architectural view of Wuhan's Yangtze riverfront skyline",
-      zh: '武汉长江沿岸城市天际线空镜',
-      es: 'Vista arquitectónica sin personas de la ribera del Yangtsé en Wuhan'
-    },
-    caption: {
-      en: 'Wuhan · Yangtze riverfront',
-      zh: '武汉 · 长江沿岸',
-      es: 'Wuhan · ribera del Yangtsé'
-    }
+    en: "Empty architectural view of Wuhan's Yangtze riverfront skyline",
+    zh: '武汉长江沿岸城市天际线空镜',
+    es: 'Vista arquitectónica sin personas de la ribera del Yangtsé en Wuhan'
   },
   nanjing: {
-    alt: {
-      en: "Empty architectural view of Nanjing's lower Yangtze riverfront district",
-      zh: '南京长江下游滨江城区建筑空镜',
-      es: 'Vista arquitectónica sin personas de la ribera del bajo Yangtsé en Nankín'
-    },
-    caption: {
-      en: 'Nanjing · lower Yangtze',
-      zh: '南京 · 长江下游',
-      es: 'Nankín · bajo Yangtsé'
-    }
+    en: "Empty architectural view of Nanjing's lower Yangtze riverfront district",
+    zh: '南京长江下游滨江城区建筑空镜',
+    es: 'Vista arquitectónica sin personas de la ribera del bajo Yangtsé en Nankín'
   },
   xian: {
-    alt: {
-      en: "Empty architectural view of Xi'an's northern district and airport terminal",
-      zh: '西安北部城区与机场航站楼建筑空镜',
-      es: "Vista arquitectónica sin personas del distrito norte y la terminal de Xi'an"
-    },
-    caption: {
-      en: "Xi'an · city & airport",
-      zh: '西安 · 城区与机场',
-      es: "Xi'an · ciudad y aeropuerto"
-    }
+    en: "Empty architectural view of Xi'an's northern district and airport terminal",
+    zh: '西安北部城区与机场航站楼建筑空镜',
+    es: "Vista arquitectónica sin personas del distrito norte y la terminal de Xi'an"
   }
 };
 
@@ -161,74 +92,10 @@ const CITY_SCENES = {
  * minimal decorative line motif in the placeholder state. `avif`/`webp`/`src`
  * are intentionally empty until authorised photography is supplied.
  */
-export const MEDIA = {
-  'home-workbench': {
-    ratio: '4 / 3',
-    ratioLabel: '4:3',
-    sizeClass: 'media-compact',
-    width: 800,
-    height: 600,
-    art: 'workbench',
-    avif: '',
-    webp: '',
-    src: '',
-    alt: {
-      en: 'Quiet coordination desk with folders, a laptop and appointment notes, no people visible',
-      zh: '安静的协调工作台，桌面摆放病历文件夹、笔记本电脑与预约记录，画面中无人',
-      es: 'Mesa de coordinación tranquila con carpetas, portátil y notas de citas, sin personas visibles'
-    },
-    caption: {
-      en: 'Independent coordination · illustration',
-      zh: '独立协调与行前准备示例',
-      es: 'Coordinación independiente · ilustración'
-    }
-  },
-  'treatments-flow': {
-    ratio: '16 / 9',
-    ratioLabel: '16:9',
-    sizeClass: 'media-thumb',
-    width: 640,
-    height: 360,
-    art: 'flow',
-    avif: '',
-    webp: '',
-    src: '',
-    alt: {
-      en: 'Abstract four-stage coordination flow: records, specialist review, hospital options, visit planning',
-      zh: '抽象四阶段协调流程：病历整理、专科复核、医院选项、到院规划',
-      es: 'Flujo abstracto de cuatro etapas: historial, revisión, opciones hospitalarias y visita'
-    },
-    caption: {
-      en: 'Coordination flow · schematic',
-      zh: '协调流程 · 示意',
-      es: 'Flujo de coordinación · esquema'
-    }
-  },
-  'guides-cover': {
-    ratio: '16 / 9',
-    ratioLabel: '16:9',
-    sizeClass: 'media-thumb',
-    width: 640,
-    height: 360,
-    art: 'cover',
-    avif: '',
-    webp: '',
-    src: '',
-    alt: {
-      en: 'Minimal geometric cover of structured documents and a route line, no patient imagery',
-      zh: '极简几何封面：结构化文档与路线线条，不含患者影像',
-      es: 'Portada geométrica mínima de documentos y una línea de ruta, sin imágenes de pacientes'
-    },
-    caption: {
-      en: 'Guides · cover slot',
-      zh: '指南 · 封面占位',
-      es: 'Guías · portada'
-    }
-  }
-};
+export const MEDIA = {};
 
 // One 21:9 slot per gateway city, reused by its /cities/ card and its own
-// city guide hero side-banner; the frame geometry is identical in both places.
+// city guide hero; the frame geometry is identical in both places.
 CITY_HUB.forEach((hub, index) => {
   const scene = CITY_SCENES[hub.id];
   if (!scene) throw new Error(`Missing visual scene for city: ${hub.id}`);
@@ -242,8 +109,7 @@ CITY_HUB.forEach((hub, index) => {
     avif: '',
     webp: '',
     src: '',
-    alt: scene.alt,
-    caption: scene.caption
+    alt: scene
   };
 });
 

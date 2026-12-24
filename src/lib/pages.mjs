@@ -746,17 +746,10 @@ ${cityCards}
           <h2>${esc(h.process.heading)}</h2>
           <p class="lead">${esc(h.process.sub)}</p>
         </header>
-        <div class="process-grid">
-          <div class="process-grid__copy">
 ${pretravelBlock(lang, 'step')}
-            <ol class="timeline">
+        <ol class="timeline">
 ${steps}
-            </ol>
-          </div>
-          <div class="process-grid__visual">
-${mediaSlot('home-workbench', lang, 'media-slot--wide media-compact')}
-          </div>
-        </div>
+        </ol>
       </div>
     </section>
 
@@ -963,26 +956,21 @@ ${ctaHtml}
 
   return `    <article class="page treatments-page">
       <header class="page-hero">
-        <div class="container hero-with-media">
-          <div class="hero-with-media__copy">
-            <p class="eyebrow">${esc(p.eyebrow)}</p>
-            <h1>${esc(p.h1)}</h1>
-            <p class="hero-lead">${esc(p.lead)}</p>
-            <p class="treatment-flow-label">${esc(p.flow.label)}</p>
-            <ol class="treatment-flow">
+        <div class="container narrow">
+          <p class="eyebrow">${esc(p.eyebrow)}</p>
+          <h1>${esc(p.h1)}</h1>
+          <p class="hero-lead">${esc(p.lead)}</p>
+          <p class="treatment-flow-label">${esc(p.flow.label)}</p>
+          <ol class="treatment-flow">
 ${flowItems}
-            </ol>
+          </ol>
 ${pretravelBlock(lang, 'compact')}
-            <nav class="treatment-jump" aria-label="${esc(p.jumpLabel)}">
-              <p class="treatment-jump-label">${esc(p.jumpLabel)}</p>
-              <div class="city-chips">
+          <nav class="treatment-jump" aria-label="${esc(p.jumpLabel)}">
+            <p class="treatment-jump-label">${esc(p.jumpLabel)}</p>
+            <div class="city-chips">
 ${jumpChips}
-              </div>
-            </nav>
-          </div>
-          <div class="hero-with-media__visual">
-${mediaSlot('treatments-flow', lang, 'media-slot--hero')}
-          </div>
+            </div>
+          </nav>
         </div>
       </header>
 
@@ -1151,28 +1139,23 @@ ${group.cards.map(card).join('\n')}
 
   return `    <article class="page guides-hub">
       <header class="page-hero">
-        <div class="container hero-with-media">
-          <div class="hero-with-media__copy">
-            <p class="eyebrow">${esc(hub.eyebrow)}</p>
-            <h1>${esc(hub.h1)}</h1>
-            <p class="hero-lead">${esc(hub.lead)}</p>
-            <div class="guide-tools" data-guide-tools>
-              <div class="filter-row">
-                <label class="filter-label" for="guide-search">${esc(hub.searchLabel)}</label>
-                <div class="network-search guide-search">
-                  <input id="guide-search" type="search" data-guide-search placeholder="${esc(hub.searchPlaceholder)}" autocomplete="off">
-                </div>
-              </div>
-              <div class="filter-row">
-                <span class="filter-label" id="guide-filter-label">${esc(hub.filterLabel)}</span>
-                <div class="city-chips" role="group" aria-labelledby="guide-filter-label">
-${filterChips}
-                </div>
+        <div class="container narrow">
+          <p class="eyebrow">${esc(hub.eyebrow)}</p>
+          <h1>${esc(hub.h1)}</h1>
+          <p class="hero-lead">${esc(hub.lead)}</p>
+          <div class="guide-tools" data-guide-tools>
+            <div class="filter-row">
+              <label class="filter-label" for="guide-search">${esc(hub.searchLabel)}</label>
+              <div class="network-search guide-search">
+                <input id="guide-search" type="search" data-guide-search placeholder="${esc(hub.searchPlaceholder)}" autocomplete="off">
               </div>
             </div>
-          </div>
-          <div class="hero-with-media__visual">
-${mediaSlot('guides-cover', lang, 'media-slot--hero')}
+            <div class="filter-row">
+              <span class="filter-label" id="guide-filter-label">${esc(hub.filterLabel)}</span>
+              <div class="city-chips" role="group" aria-labelledby="guide-filter-label">
+${filterChips}
+              </div>
+            </div>
           </div>
         </div>
       </header>
@@ -2133,6 +2116,14 @@ export function renderCities(lang, content) {
     )
   ].join('\n');
 
+  const cityChips = [
+    `              <button type="button" class="chip is-active" data-hub-city="all" aria-pressed="true">${esc(d.allCities)}</button>`,
+    ...CITY_HUB.map((entry) => {
+      const city = hubCity(entry.id);
+      return `              <button type="button" class="chip" data-hub-city="${entry.id}" aria-pressed="false">${esc(cityName(city))}</button>`;
+    })
+  ].join('\n');
+
   const specialtyChips = [
     `              <button type="button" class="chip is-active" data-hub-specialty="all" aria-pressed="true">${esc(d.allSpecialties)}</button>`,
     ...HUB_SPECIALTY_KEYS.map(
@@ -2144,26 +2135,18 @@ export function renderCities(lang, content) {
   const card = (entry) => {
     const city = hubCity(entry.id);
     const count = city.hospitals.length;
-    // All ten hubs have a guide page: one link label, one destination pattern.
+    // All ten hubs have a guide page; the whole card is the click target via a
+    // stretched link on the city name (see .hub-card-link::after in CSS).
     const href = routePath(entry.guide, lang);
-    const linkText = d.card.cityGuide;
     const kind = HUB_KIND_BY_TIER[entry.tier];
-    // Keyword haystack: names in all three languages + id + airport codes, so
-    // typing "Chengdu", "成都", "Chengdú" or "TFU" all find the card.
-    const searchKey = [city.en, city.zh, city.es, entry.id, entry.airports]
-      .join(' ')
-      .toLowerCase();
     const tags = entry.specialties
       .slice(0, 3)
       .map((s) => `<li>${esc(d.specialties[s])}</li>`)
       .join('\n                  ');
-    return `              <article class="card hub-city-card" data-hub-card data-city="${entry.id}" data-kind="${kind}" data-specialties="${entry.specialties.join(' ')}" data-search="${esc(searchKey)}">
+    return `              <article class="card hub-city-card" data-hub-card data-city="${entry.id}" data-kind="${kind}" data-specialties="${entry.specialties.join(' ')}">
 ${mediaSlot(`hub-city-${entry.id}`, lang, 'media-slot--hub-card')}
                 <header class="hub-card-head">
-                  <div class="hub-card-title">
-                    <h4 class="hub-city-name">${esc(cityName(city))} <span class="city-alt" lang="${altLang}">${esc(cityAlt(city))}</span></h4>
-                    <p class="hub-position">${esc(entry.position[lang] || entry.position.en)}</p>
-                  </div>
+                  <h4 class="hub-city-name"><a class="hub-card-link" href="${href}">${esc(cityName(city))} <span class="city-alt" lang="${altLang}">${esc(cityAlt(city))}</span></a></h4>
                   <span class="hub-airport">
                     <span class="hub-airport-label">${esc(d.card.airports)}</span>
                     <span class="hub-airport-code">${esc(entry.airports)}</span>
@@ -2176,7 +2159,6 @@ ${mediaSlot(`hub-city-${entry.id}`, lang, 'media-slot--hub-card')}
                 <ul class="tag-list">
                   ${tags}
                 </ul>
-                <a class="card-link" href="${href}">${esc(linkText)}<span class="arrow" aria-hidden="true">→</span></a>
               </article>`;
   };
 
@@ -2221,14 +2203,13 @@ ${stats}
         <div class="container">
           <header class="section-head">
             <h2>${esc(d.h2)}</h2>
-            <p class="lead">${esc(d.lead)}</p>
           </header>
 
           <div class="network-tools hub-tools" data-hub-tools>
             <div class="filter-row">
-              <label class="filter-label" for="hub-search">${esc(d.searchLabel)}</label>
-              <div class="network-search guide-search">
-                <input id="hub-search" type="search" data-hub-search placeholder="${esc(d.searchPlaceholder)}" autocomplete="off">
+              <span class="filter-label" id="hub-city-label">${esc(d.cityLabel)}</span>
+              <div class="city-chips" role="group" aria-labelledby="hub-city-label">
+${cityChips}
               </div>
             </div>
             <div class="filter-row">
