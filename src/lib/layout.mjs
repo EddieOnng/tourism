@@ -100,18 +100,20 @@ ${socialItems}
           </nav>`
     : '';
 
-  // Top-level navigation in patient decision order — the locked five-slot IA:
-  // Treatments · Cities · Costs & Independence · Guides · Free Case Evaluation.
-  // The fifth slot is the primary CTA button in `.nav-cta` (not a plain link);
+  // Top-level navigation in patient decision order — the six-slot IA:
+  // Home · Treatments · Cities · Costs & Independence · Guides · Free Case Evaluation.
+  // The sixth slot is the primary CTA button in `.nav-cta` (not a plain link);
   // About stays in the footer and is cross-linked from the Costs & Independence
   // page instead of taking a slot here.
   const navItems = [
+    { key: 'home', label: n.home },
     { key: 'treatments', label: n.treatments },
     { key: 'cities', label: n.cities },
     { key: 'independence', label: n.pricing },
     { key: 'guides', label: n.guides }
   ];
   const activeGroups = {
+    home: ['home'],
     treatments: ['treatments'],
     cities: ['cities', 'city-shanghai', 'city-beijing', 'city-guangzhou', 'network'],
     independence: ['independence'],
