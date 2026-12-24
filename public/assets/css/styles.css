@@ -7254,11 +7254,12 @@ button.chip {
   }
 }
 
-/* ---------- visual slots: low-density, high-trust --------------------
-   Reserved image positions use a calm #EBF3F0 mint-mist frame with a hairline
-   border and a minimal line motif. Both the placeholder and a published photo
-   live inside `.media-slot__frame` with a fixed aspect-ratio, so swapping in
-   authorised AVIF/WebP/JPEG assets never changes layout or causes CLS.
+/* ---------- visual slots: compact, auxiliary-only --------------------
+   Images are anchors, never full-screen bands or paragraph interruptions.
+   Hard height caps: <= 260px desktop, <= 180px mobile. Short aspect ratios
+   (21:9 / 16:9) plus fixed `aspect-ratio` and intrinsic <img> dimensions
+   eliminate CLS. Placeholder keeps the calm #EBF3F0 hairline frame; both
+   placeholder and published <picture> share the same box geometry.
    ------------------------------------------------------------------------ */
 .media-slot {
   margin: 0;
@@ -7266,6 +7267,7 @@ button.chip {
 .media-slot__frame {
   position: relative;
   width: 100%;
+  max-height: 260px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7274,14 +7276,15 @@ button.chip {
   border: 1px solid var(--border);
   border-radius: 10px;
 }
+.media-slot--strip .media-slot__frame {
+  aspect-ratio: 21 / 9;
+}
 .media-slot--video .media-slot__frame {
   aspect-ratio: 16 / 9;
 }
-.media-slot--city .media-slot__frame {
-  aspect-ratio: 16 / 10;
-}
+.media-slot--city .media-slot__frame,
 .media-slot--card .media-slot__frame {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 21 / 9;
 }
 .media-slot__frame picture,
 .media-slot__frame img {
@@ -7305,37 +7308,80 @@ button.chip {
 }
 .media-slot__badge {
   position: absolute;
-  left: 0.85rem;
-  bottom: 0.75rem;
-  padding: 0.22rem 0.5rem;
+  left: 0.7rem;
+  bottom: 0.55rem;
+  padding: 0.18rem 0.45rem;
   background: rgba(255, 255, 255, 0.78);
   border: 1px solid rgba(0, 127, 102, 0.28);
   border-radius: 6px;
   color: var(--text-secondary-alt);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .media-slot__caption {
-  margin: 0.6rem 0 0;
-  font-size: 0.8rem;
-  line-height: 1.5;
+  margin: 0.45rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
   color: var(--text-secondary-alt);
 }
 
-/* Home: one wide horizontal environment slot inside #process. */
-.media-band {
-  margin: 1.8rem 0 2.4rem;
+/* Unified size modifiers (applied by mediaSlot() from src/content/media.js) */
+.media-compact {
+  max-width: 480px;
 }
-.media-slot--wide {
-  max-width: 760px;
-  margin: 0 auto;
+.media-compact .media-slot__frame {
+  aspect-ratio: 21 / 9;
+  max-height: 240px;
+}
+.media-thumb {
+  max-width: 320px;
+}
+.media-thumb .media-slot__frame {
+  aspect-ratio: 16 / 9;
+  max-height: 200px;
+}
+.media-thumb--card .media-slot__frame {
+  aspect-ratio: 21 / 9;
+  max-height: 160px;
 }
 
-/* /cities/: flush top image on every hub card, uniform 16:10. */
+/* Home #process: continuous left narrative (pre-travel step -> 6-step timeline),
+   with one restrained 4:3 workbench anchor in the right column. The image is
+   last in DOM so mobile stacks it below the text without any visual break
+   between the pre-assessment module and step 01. */
+.process-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+.process-grid__copy,
+.process-grid__visual {
+  min-width: 0;
+}
+.process-grid__copy .pretravel-step {
+  margin: 0 0 1.5rem;
+}
+.process-grid__visual {
+  position: sticky;
+  top: 88px;
+}
+.process-grid__visual .media-slot {
+  max-width: 100%;
+}
+.process-grid__visual .media-slot__frame {
+  aspect-ratio: 4 / 3;
+  max-height: 260px;
+}
+.media-slot--wide {
+  margin: 0;
+}
+
+/* /cities/: short 21:9 thumbnail flush to the top of every hub card. */
 .media-slot--hub-card {
-  margin: -1.5rem -1.6rem 1.25rem;
+  margin: -1.5rem -1.6rem 1.1rem;
 }
 .media-slot--hub-card .media-slot__frame {
   border: 0;
@@ -7344,14 +7390,14 @@ button.chip {
 }
 .media-slot--hub-card .media-slot__caption {
   margin: 0;
-  padding: 0.55rem 1.6rem 0;
-  font-size: 0.76rem;
+  padding: 0.45rem 1.6rem 0;
+  font-size: 0.72rem;
 }
 
-/* Hero with a restrained side figure: city guides, treatments, guides hub. */
+/* Hero side-banner / thumbnail: city guides, treatments, guides hub. */
 .hero-with-media {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
   gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: start;
 }
@@ -7361,6 +7407,9 @@ button.chip {
 }
 .city-page .city-hero-inner {
   max-width: 980px;
+}
+.city-page .city-hero-inner.hero-with-media {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 480px);
 }
 .city-page .city-hero-inner .stat-row {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -7375,26 +7424,61 @@ button.chip {
 .media-slot--hero .media-slot__frame {
   border-radius: 8px;
 }
+/* City hero side-banner overrides the card thumbnail cap (240px vs 160px). */
+.media-slot--hero.media-compact .media-slot__frame {
+  max-height: 240px;
+}
 
 @media (max-width: 900px) {
-  .hero-with-media {
+  .process-grid,
+  .hero-with-media,
+  .city-page .city-hero-inner.hero-with-media {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
+  .process-grid__visual {
+    position: static;
+    max-width: 320px;
+  }
   .hero-with-media__visual {
-    max-width: 420px;
+    max-width: 480px;
   }
 }
 
 @media (max-width: 640px) {
-  .media-slot--wide {
-    max-width: 100%;
+  .media-slot__frame {
+    max-height: 180px;
+  }
+  .media-compact .media-slot__frame {
+    max-height: 180px;
+  }
+  .media-thumb .media-slot__frame {
+    max-height: 180px;
+  }
+  .media-thumb--card .media-slot__frame {
+    max-height: 140px;
   }
   .media-slot--hub-card {
     margin: -1.5rem -1.6rem 1rem;
   }
   .media-slot--hub-card .media-slot__caption {
     padding: 0.5rem 1.6rem 0;
+  }
+  .media-slot__badge {
+    left: 0.6rem;
+    bottom: 0.45rem;
+    font-size: 0.6rem;
+  }
+  .media-slot__caption {
+    margin-top: 0.4rem;
+    font-size: 0.72rem;
+  }
+  .process-grid__visual .media-slot__frame {
+    max-height: 180px;
+  }
+  .process-grid__visual {
+    max-width: 240px;
+    margin-inline: auto;
   }
   .hero-with-media__visual {
     max-width: 100%;

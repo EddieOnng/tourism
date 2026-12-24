@@ -17,6 +17,7 @@ import { esc } from './html.mjs';
 import { MEDIA, MEDIA_BADGE } from '../content/media.js';
 
 const RATIO_CLASS = {
+  '21 / 9': 'media-slot--strip',
   '16 / 9': 'media-slot--video',
   '16 / 10': 'media-slot--city',
   '4 / 3': 'media-slot--card'
@@ -94,8 +95,8 @@ export function mediaSlot(slotId, lang, extraClass = '') {
 
   const alt = spec.alt[lang] || spec.alt.en;
   const caption = spec.caption[lang] || spec.caption.en;
-  const ratioClass = RATIO_CLASS[spec.ratio] || 'media-slot--video';
-  const cls = ['media-slot', ratioClass, extraClass].filter(Boolean).join(' ');
+  const ratioClass = RATIO_CLASS[spec.ratio] || 'media-slot--strip';
+  const cls = [...new Set(['media-slot', ratioClass, spec.sizeClass, extraClass].filter(Boolean))].join(' ');
   const hasPhoto = Boolean(spec.src);
 
   const frameInner = hasPhoto

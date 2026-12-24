@@ -746,13 +746,17 @@ ${cityCards}
           <h2>${esc(h.process.heading)}</h2>
           <p class="lead">${esc(h.process.sub)}</p>
         </header>
+        <div class="process-grid">
+          <div class="process-grid__copy">
 ${pretravelBlock(lang, 'step')}
-        <div class="media-band">
-${mediaSlot('home-workbench', lang, 'media-slot--wide')}
-        </div>
-        <ol class="timeline">
+            <ol class="timeline">
 ${steps}
-        </ol>
+            </ol>
+          </div>
+          <div class="process-grid__visual">
+${mediaSlot('home-workbench', lang, 'media-slot--wide media-compact')}
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2058,7 +2062,7 @@ ${stats}
             </ul>
           </div>
           <div class="hero-with-media__visual">
-${mediaSlot(`hub-city-${key}`, lang, 'media-slot--hero')}
+${mediaSlot(`hub-city-${key}`, lang, 'media-slot--hero media-compact')}
           </div>
         </div>
       </header>

@@ -1160,6 +1160,9 @@ function runChecks() {
         if (!/<figcaption class="media-slot__caption">[^<]+<\/figcaption>/.test(block)) {
           problems.push(`${rel}: visual slot ${s} missing figcaption`);
         }
+        if (!/^ media-slot--[a-z]+ [^"]*(?:media-compact|media-thumb|media-thumb--card)/.test(block)) {
+          problems.push(`${rel}: visual slot ${s} missing unified size modifier`);
+        }
         if (spec.src) {
           if (!/<img\b[^>]*loading="lazy"[^>]*>/.test(block))
             problems.push(`${rel}: visual slot ${s} <img> must be lazy-loaded`);
@@ -1178,6 +1181,11 @@ function runChecks() {
           : (/^(?:zh\/|es\/)?(?:index\.html|treatments\/index\.html|guides\/index\.html)$/.test(rel) ? 1 : 0));
       if (expectedSlots && slotMatches.length !== expectedSlots) {
         problems.push(`${rel}: expected ${expectedSlots} visual slot(s), found ${slotMatches.length}`);
+      }
+      // Long-form prose must never be interrupted by inline illustrations.
+      const guideMain = html.indexOf('class="guide-main"');
+      if (guideMain !== -1 && html.indexOf('data-media-slot') > guideMain) {
+        problems.push(`${rel}: illustration found inside long-form guide body`);
       }
     }
   }
