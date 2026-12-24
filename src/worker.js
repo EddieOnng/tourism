@@ -33,6 +33,34 @@ export default {
       return jsonResponse({ ok: false, error: 'not_found' });
     }
 
+    // Permanent redirects for retired page URLs (path is already slash-trimmed).
+    // Kept in sync with buildRedirects() in build.mjs (the _redirects file is
+    // the primary mechanism; this map covers requests that reach the Worker).
+    const legacyPairs = [
+      ['independence-and-pricing', 'independence'],
+      ['pricing', 'independence'],
+      ['about-us', 'about'],
+      ['contact-us', 'contact'],
+      ['clinical-updates', 'guides/updates'],
+      ['guides/clinical-updates', 'guides/updates'],
+      ['privacy', 'legal/privacy'],
+      ['terms', 'legal/terms'],
+      ['disclaimer', 'legal/disclaimer'],
+      ['cookies', 'legal/cookies'],
+      ['hospital-network', 'cities'],
+      ['case-notes', 'guides/cases'],
+      ['guides/case-notes', 'guides/cases']
+    ];
+    const legacy = {};
+    for (const [from, to] of legacyPairs) {
+      legacy['/' + from] = '/' + to + '/';
+      legacy['/zh/' + from] = '/zh/' + to + '/';
+      legacy['/es/' + from] = '/es/' + to + '/';
+    }
+    if (legacy[path]) {
+      return Response.redirect(url.origin + legacy[path] + url.search, 301);
+    }
+
     // Everything else: static assets (includes the 404 page via not_found_handling)
     if (env.ASSETS && typeof env.ASSETS.fetch === 'function') {
       return env.ASSETS.fetch(request);

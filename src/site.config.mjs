@@ -1,3 +1,27 @@
+import { GUIDE_UPDATES, updatePath } from './content/updates-data.js';
+import { GUIDE_CASES, casePath } from './content/cases-data.js';
+import { LEGAL_ROUTES } from './content/legal-docs.js';
+
+/**
+ * Legal / compliance placeholders. Counsel must review these before launch and
+ * replace each empty string with the real operating entity, registered address,
+ * governing law and contact details. They are also listed visibly on every
+ * legal page (see LEGAL_PLACEHOLDERS in src/content/legal-docs.js), so a
+ * missing value can never be silently implied.
+ */
+export const LEGAL = {
+  entity: '',
+  registeredAddress: '',
+  registrationNo: '',
+  governingLaw: '',
+  disputeChannel: 'contact@sinomeddesk.com',
+  dataController: '',
+  dpoContact: '',
+  retentionPeriod: '',
+  transferMechanism: '',
+  lastVerified: '2026-12-24'
+};
+
 /**
  * Global site configuration.
  * Change the placeholder values below before going live, then re-run `npm run build`.
@@ -31,10 +55,45 @@ export const SITE = {
   bingVerification: 'REPLACE_WITH_BING_MSVALIDATE_TOKEN',
   // Cloudflare Turnstile site key (public). Leave empty to disable the widget.
   turnstileSiteKey: '',
+  /**
+   * Social profiles shown as small monochrome icon links in the footer contact
+   * column (and mirrored into Organization JSON-LD `sameAs`).
+   * Leave a value empty to omit that icon completely — no placeholder, no dead
+   * link, no empty `sameAs` entry. Each value must be a full http(s) URL.
+   * Values can be set here, or overridden at build time with the environment
+   * variables SITE_SOCIAL_YOUTUBE / SITE_SOCIAL_TIKTOK / SITE_SOCIAL_INSTAGRAM.
+   */
+  social: {
+    youtube: (process.env.SITE_SOCIAL_YOUTUBE || '').trim(),
+    tiktok: (process.env.SITE_SOCIAL_TIKTOK || '').trim(),
+    instagram: (process.env.SITE_SOCIAL_INSTAGRAM || '').trim()
+  },
   // Used for <time datetime> and sitemap <lastmod>
-  lastmod: '2026-12-21',
-  lastmodHuman: 'December 21, 2026'
+  lastmod: '2026-12-24',
+  lastmodHuman: 'December 24, 2026',
+  // Cache-busting stamp appended to CSS/JS asset URLs (`?v=`). Bump it whenever
+  // styles.css, main.js or any static asset changes. Combined with the
+  // `_headers` rule (`/assets/*` immutable), old hashes stay cached while the
+  // new build gets fresh URLs immediately after a Cloudflare deploy.
+  assetVersion: '2026-12-24'
 };
+
+/**
+ * Enabled social profiles, in display order. Only entries whose configured
+ * value is a valid http(s) URL survive, so an empty string, a `#` placeholder
+ * or a disabled flag never produces an icon or a `sameAs` entry.
+ */
+export const SOCIAL_KEYS = ['youtube', 'tiktok', 'instagram'];
+
+export function socialLinks() {
+  const out = [];
+  for (const key of SOCIAL_KEYS) {
+    const raw = SITE.social && SITE.social[key];
+    const url = typeof raw === 'string' ? raw.trim() : '';
+    if (/^https?:\/\/[^\s"'<>]+$/i.test(url)) out.push({ key, url });
+  }
+  return out;
+}
 
 export const LANGS = ['en', 'zh', 'es'];
 export const DEFAULT_LANG = 'en';
@@ -79,23 +138,48 @@ export const UI_LABELS = {
  */
 export const ROUTES = [
   { key: 'home', path: '/' },
+  { key: 'treatments', path: '/treatments/' },
+  { key: 'guides', path: '/guides/' },
   { key: 'guide-costs', path: '/guides/china-medical-tourism-costs/' },
   { key: 'guide-visa', path: '/guides/china-medical-visa-and-payment/' },
+  // Clinical Updates sub-column: list/filter view + one route per published article.
+  { key: 'updates', path: '/guides/updates/' },
+  ...GUIDE_UPDATES.map((u) => ({ key: u.route, path: updatePath(u.slug) })),
+  // Case Notes sub-column: list/filter view + one route per published case note.
+  { key: 'cases', path: '/guides/cases/' },
+  ...GUIDE_CASES.map((u) => ({ key: u.route, path: casePath(u.slug) })),
+  { key: 'cities', path: '/cities/' },
   { key: 'city-shanghai', path: '/cities/shanghai/' },
   { key: 'city-beijing', path: '/cities/beijing/' },
   { key: 'city-guangzhou', path: '/cities/guangzhou/' },
-  { key: 'independence', path: '/independence-and-pricing/' },
-  { key: 'about', path: '/about-us/' },
-  { key: 'contact', path: '/contact-us/' },
-  { key: 'privacy', path: '/privacy/' },
-  { key: 'terms', path: '/terms/' },
-  { key: 'disclaimer', path: '/disclaimer/' },
-  { key: 'cookies', path: '/cookies/' }
+  { key: 'guide-visa-entry', path: '/guides/visa-entry/' },
+  { key: 'independence', path: '/independence/' },
+  { key: 'about', path: '/about/' },
+  { key: 'contact', path: '/contact/' },
+  // Legal & compliance documents (three languages each). The old flat URLs
+  // /privacy/, /terms/, /disclaimer/, /cookies/ and /hospital-network/ are
+  // kept as 301 aliases in buildRedirects() / src/worker.js.
+  ...LEGAL_ROUTES.map((r) => ({ key: r.routeKey, path: r.path }))
 ];
+
+/**
+ * Retired route keys that still appear in content files, footer data, related
+ * links and historical URLs. Resolving them here keeps every existing
+ * `routePath('privacy')` call working while the canonical URL moves to
+ * /legal/privacy/. The hospital-network directory was retired in favour of
+ * shortlists on the city and specialty pages.
+ */
+export const ROUTE_ALIASES = {
+  privacy: 'legal-privacy',
+  terms: 'legal-terms',
+  disclaimer: 'legal-disclaimer',
+  cookies: 'legal-cookies',
+  network: 'cities'
+};
 
 /** Build the localized URL path for a route key. */
 export function routePath(key, lang) {
-  const r = ROUTES.find((x) => x.key === key);
+  const r = ROUTES.find((x) => x.key === (ROUTE_ALIASES[key] || key));
   if (!r) throw new Error(`Unknown route: ${key}`);
   if (lang === DEFAULT_LANG) return r.path;
   if (r.path === '/') return `/${lang}/`;

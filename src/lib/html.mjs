@@ -59,7 +59,7 @@ export function faqBlock(items, cls = 'faq') {
     .map(
       (it, i) => `  <details class="faq-item"${i === 0 ? ' open' : ''}>
     <summary><span class="faq-q">${esc(it.q)}</span><span class="faq-icon" aria-hidden="true"></span></summary>
-    <div class="faq-a">${esc(it.a)}</div>
+    <div class="faq-a">${esc(it.a)}${it.linkHref ? `<a class="faq-link" href="${esc(it.linkHref)}">${esc(it.linkLabel || it.linkHref)}<span class="arrow" aria-hidden="true">→</span></a>` : ''}</div>
   </details>`
     )
     .join('\n');

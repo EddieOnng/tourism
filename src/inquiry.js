@@ -199,6 +199,14 @@ export async function handleInquiry(request, env) {
   const inquiry = clean(body.inquiry, 4000);
   const lang = clean(body.lang, 10) || 'en';
   const sourceUrl = clean(body.sourceUrl, 300);
+  // Additive consent-audit metadata and optional travel fields. Older clients
+  // that do not send them keep working: every value is optional and clamped.
+  const consentVersion = clean(body.consent_version, 40);
+  const consentTimestamp = clean(body.consent_timestamp, 40);
+  const locale = clean(body.locale, 10) || lang;
+  const passportCountry = clean(body.passport_country, 80);
+  const stayWindow = clean(body.stay_window, 80);
+  const familyCompanion = clean(body.family_companion, 80);
 
   const errors = [];
   if (name.length < 2) errors.push('name');
@@ -231,8 +239,12 @@ export async function handleInquiry(request, env) {
     'Inquiry:',
     inquiry,
     '',
-    'Consent: privacy & non-medical consent confirmed by the submitter.'
-  ].join('\n');
+    'Consent: privacy & non-medical consent confirmed by the submitter.',
+    `Consent record: accepted=${body.consent === true}; version=${consentVersion || 'n/a'}; timestamp=${consentTimestamp || 'n/a'}; locale=${locale}`,
+    passportCountry ? `Passport country / region (optional): ${passportCountry}` : '',
+    stayWindow ? `Expected stay window (optional): ${stayWindow}` : '',
+    familyCompanion ? `Family / companion (optional): ${familyCompanion}` : ''
+  ].filter(Boolean).join('\n');
 
   const html = `<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#2B3235">
   <h2 style="color:#007F66;margin:0 0 12px">New free case evaluation request</h2>
@@ -246,6 +258,10 @@ export async function handleInquiry(request, env) {
     <tr><td style="color:#6B7377">Language</td><td>${escapeHtml(lang)}</td></tr>
     <tr><td style="color:#6B7377">Source</td><td>${escapeHtml(sourceUrl)}</td></tr>
     <tr><td style="color:#6B7377">Submitted</td><td>${new Date().toISOString()}</td></tr>
+    <tr><td style="color:#6B7377">Consent record</td><td>accepted=${body.consent === true} · version=${escapeHtml(consentVersion || 'n/a')} · ${escapeHtml(consentTimestamp || 'n/a')} · locale=${escapeHtml(locale)}</td></tr>
+    ${passportCountry ? `<tr><td style="color:#6B7377">Passport country</td><td>${escapeHtml(passportCountry)}</td></tr>` : ''}
+    ${stayWindow ? `<tr><td style="color:#6B7377">Stay window</td><td>${escapeHtml(stayWindow)}</td></tr>` : ''}
+    ${familyCompanion ? `<tr><td style="color:#6B7377">Family / companion</td><td>${escapeHtml(familyCompanion)}</td></tr>` : ''}
   </table>
   <h3 style="color:#007F66;margin:18px 0 6px">Inquiry</h3>
   <p style="white-space:pre-wrap;background:#F6FAF8;border-left:4px solid #007F66;padding:12px 14px;margin:0">${escapeHtml(inquiry)}</p>

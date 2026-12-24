@@ -1,8 +1,35 @@
+/** One legal-entry row shared by the footer company column and footer bottom. */
+function legalFooterRow(lang, cls) {
+  const label = LEGAL_NAV[lang];
+  const links = LEGAL_DOC_KEYS.map(
+    (k) => `<a href="${routePath(legalRouteKey(k), lang)}">${esc(label[k])}</a>`
+  ).join(' <span aria-hidden="true">·</span> ');
+  return `<p class="legal-links${cls ? ` ${cls}` : ''}"><span class="legal-links-label">${esc(label.group)}:</span> ${links}</p>`;
+}
+
 /**
  * Page shell: <head>, header, footer, cookie banner, floating WhatsApp.
  */
-import { SITE, LANGS, LANG_META, DEFAULT_LANG, routePath, routeUrl } from '../site.config.mjs';
+import { SITE, LANGS, LANG_META, DEFAULT_LANG, routePath, routeUrl, socialLinks } from '../site.config.mjs';
+import { GUIDE_UPDATES } from '../content/updates-data.js';
+import { GUIDE_CASES } from '../content/cases-data.js';
+import { HUB_CITIES, hubName } from '../content/facts.js';
+import { LEGAL_DOC_KEYS, LEGAL_NAV, legalRouteKey } from '../content/legal-docs.js';
+import { VISA_ENTRY } from '../content/visa-entry.js';
 import { esc, jsonLd } from './html.mjs';
+
+/**
+ * Footer social icons — monochrome, minimal, 24px grid, inheriting currentColor.
+ * Rendered only when the matching SITE.social URL is configured (see socialLinks).
+ */
+const SOCIAL_ICONS = {
+  youtube:
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
+  tiktok:
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 2.5c.4 2.1 1.8 3.6 3.9 3.9v2.7c-1.4.1-2.7-.3-3.9-1.1v6.4a5.9 5.9 0 1 1-5.1-5.8v2.8a3.1 3.1 0 1 0 2.3 3V2.5h2.8z"/></svg>',
+  instagram:
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/></g><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>'
+};
 
 /**
  * @param {object} o
@@ -55,9 +82,61 @@ export function layout(o) {
 
   const waHref = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(c.whatsappMsg)}`;
 
+  // Social profiles: empty config = nothing rendered (footer and JSON-LD alike).
+  const socials = socialLinks();
+  const socialItems = socials
+    .map(
+      (s) =>
+        `            <li><a class="footer-social-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(
+          content.footer.social[s.key]
+        )}" data-social="${esc(s.key)}">${SOCIAL_ICONS[s.key]}</a></li>`
+    )
+    .join('\n');
+  const socialHtml = socials.length
+    ? `          <nav class="footer-social" aria-label="${esc(content.footer.socialNav)}" data-footer-social>
+            <ul class="footer-social-list">
+${socialItems}
+            </ul>
+          </nav>`
+    : '';
+
+  // Top-level navigation in patient decision order — the locked five-slot IA:
+  // Treatments · Cities · Costs & Independence · Guides · Free Case Evaluation.
+  // The fifth slot is the primary CTA button in `.nav-cta` (not a plain link);
+  // About stays in the footer and is cross-linked from the Costs & Independence
+  // page instead of taking a slot here.
+  const navItems = [
+    { key: 'treatments', label: n.treatments },
+    { key: 'cities', label: n.cities },
+    { key: 'independence', label: n.pricing },
+    { key: 'guides', label: n.guides }
+  ];
+  const activeGroups = {
+    treatments: ['treatments'],
+    cities: ['cities', 'city-shanghai', 'city-beijing', 'city-guangzhou', 'network'],
+    independence: ['independence'],
+    guides: [
+      'guides',
+      'guide-costs',
+      'guide-visa',
+      'updates',
+      ...GUIDE_UPDATES.map((u) => u.route),
+      'cases',
+      ...GUIDE_CASES.map((u) => u.route)
+    ]
+  };
+  const navHtml = navItems
+    .map((it) => {
+      const current = (activeGroups[it.key] || [it.key]).includes(routeKey);
+      return `          <li><a href="${routePath(it.key, lang)}" data-nav-slot="${it.key}"${
+        current ? ' aria-current="page"' : ''
+      }>${esc(it.label)}</a></li>`;
+    })
+    .join('\n');
+
   const orgSchema = {
     '@context': 'https://schema.org',
-    '@type': 'MedicalBusiness',
+    '@type': ['Organization', 'MedicalBusiness'],
     '@id': `${SITE.origin}/#organization`,
     name: SITE.name,
     url: SITE.origin,
@@ -84,6 +163,8 @@ export function layout(o) {
       'China medical visa'
     ]
   };
+  // Reserve the sameAs slot only when at least one social URL is configured.
+  if (socials.length) orgSchema.sameAs = socials.map((s) => s.url);
 
   const schemaTags = [orgSchema, ...schema]
     .filter(Boolean)
@@ -131,7 +212,7 @@ ${LANGS.filter((l) => l !== lang)
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=${SITE.assetVersion}">
 
   <!--
     Google Analytics 4 — consent-gated.
@@ -177,18 +258,13 @@ ${LANGS.filter((l) => l !== lang)
 
       <nav class="primary-nav" id="primary-nav" aria-label="${esc(n.menu)}">
         <ul class="nav-list">
-          <li><a href="${routePath('home', lang)}">${esc(n.home)}</a></li>
-          <li><a href="${routePath('guide-costs', lang)}">${esc(n.guides)}</a></li>
-          <li><a href="${routePath('city-shanghai', lang)}">${esc(n.cities)}</a></li>
-          <li><a href="${routePath('independence', lang)}">${esc(n.pricing)}</a></li>
-          <li><a href="${routePath('about', lang)}">${esc(n.about)}</a></li>
-          <li><a href="${routePath('contact', lang)}">${esc(n.contact)}</a></li>
+${navHtml}
         </ul>
         <div class="nav-cta">
           <div class="lang-switch" role="group" aria-label="${esc(c.languageSwitch)}">
             ${langLinks}
           </div>
-          <a class="btn btn-primary btn-sm" href="${routePath('home', lang)}#evaluation">${esc(n.freeEval)}</a>
+          <a class="btn btn-primary btn-sm" data-nav-slot="free-evaluation" href="${routePath('contact', lang)}#contact-form">${esc(n.freeEval)}</a>
         </div>
       </nav>
     </div>
@@ -210,11 +286,27 @@ ${body}
           <p class="footer-disclaimer">${esc(content.footer.noGuarantee)}</p>
         </div>
 
+        <nav class="footer-col" aria-label="${esc(content.footer.colTreatments)}">
+          <h2 class="footer-heading">${esc(content.footer.colTreatments)}</h2>
+          <ul>
+            <li><a href="${routePath('treatments', lang)}">${esc(content.footer.colTreatmentsAll)}</a></li>
+${content.treatments.cards
+  .map(
+    (card) =>
+      `            <li><a href="${routePath('treatments', lang)}#${card.id}">${esc(card.short)}</a></li>`
+  )
+  .join('\n')}
+          </ul>
+        </nav>
+
         <nav class="footer-col" aria-label="${esc(content.footer.colGuides)}">
           <h2 class="footer-heading">${esc(content.footer.colGuides)}</h2>
           <ul>
+            <li><a href="${routePath('guides', lang)}">${esc(content.guidesHub.navLabel)}</a></li>
             <li><a href="${routePath('guide-costs', lang)}">${esc(content.meta['guide-costs'].title.split(':')[0])}</a></li>
             <li><a href="${routePath('guide-visa', lang)}">${esc(content.meta['guide-visa'].title.split(':')[0])}</a></li>
+            <li><a href="${routePath('updates', lang)}">${esc(content.updates.navLabel)}</a></li>
+            <li><a href="${routePath('cases', lang)}">${esc(content.cases.navLabel)}</a></li>
             <li><a href="${routePath('independence', lang)}">${esc(n.pricing)}</a></li>
           </ul>
         </nav>
@@ -222,9 +314,14 @@ ${body}
         <nav class="footer-col" aria-label="${esc(content.footer.colCities)}">
           <h2 class="footer-heading">${esc(content.footer.colCities)}</h2>
           <ul>
-            <li><a href="${routePath('city-shanghai', lang)}">${esc(content.home.cities.items[0].name)}</a></li>
-            <li><a href="${routePath('city-beijing', lang)}">${esc(content.home.cities.items[1].name)}</a></li>
-            <li><a href="${routePath('city-guangzhou', lang)}">${esc(content.home.cities.items[2].name)}</a></li>
+            <li><a href="${routePath('cities', lang)}">${esc(content.citiesHub.navLabel)}</a></li>
+${HUB_CITIES.slice(0, 3)
+  .map(
+    (h) =>
+      `            <li><a href="${routePath(h.guide, lang)}">${esc(hubName(h.id, lang))}</a></li>`
+  )
+  .join('\n')}
+            <li><a href="${routePath('guide-visa-entry', lang)}">${esc(VISA_ENTRY[lang].cta.primary)}</a></li>
           </ul>
         </nav>
 
@@ -233,10 +330,9 @@ ${body}
           <ul>
             <li><a href="${routePath('about', lang)}">${esc(n.about)}</a></li>
             <li><a href="${routePath('contact', lang)}">${esc(n.contact)}</a></li>
-            <li><a href="${routePath('privacy', lang)}">${esc(n.privacy)}</a></li>
-            <li><a href="${routePath('terms', lang)}">${esc(n.terms)}</a></li>
-            <li><a href="${routePath('disclaimer', lang)}">${esc(n.disclaimer)}</a></li>
-            <li><a href="${routePath('cookies', lang)}">${esc(n.cookies)}</a></li>
+${LEGAL_DOC_KEYS.map(
+    (k) => `            <li><a href="${routePath(legalRouteKey(k), lang)}">${esc(LEGAL_NAV[lang][k])}</a></li>`
+  ).join('\n')}
             <li><button type="button" class="link-btn" data-cookie-open>${esc(content.consent.settings)}</button></li>
           </ul>
         </nav>
@@ -247,7 +343,7 @@ ${body}
             <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
             <li><a href="${waHref}" rel="noopener noreferrer" target="_blank">WhatsApp ${SITE.whatsappDisplay}</a></li>
           </ul>
-          <div class="footer-lang" role="group" aria-label="${esc(c.languageSwitch)}">
+${socialHtml ? socialHtml + '\n' : ''}          <div class="footer-lang" role="group" aria-label="${esc(c.languageSwitch)}">
             ${langLinks}
           </div>
         </div>
@@ -256,6 +352,7 @@ ${body}
       <div class="footer-bottom">
         <p>&copy; ${new Date().getFullYear()} ${SITE.name}. ${esc(content.footer.rights)}</p>
         <p class="footer-note">${esc(c.notMedicalAdvice)}</p>
+${legalFooterRow(lang, 'footer-legal')}
       </div>
     </div>
   </footer>
@@ -280,7 +377,7 @@ ${body}
     </div>
   </div>
 
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v=${SITE.assetVersion}" defer></script>
 </body>
 </html>
 `;
@@ -288,9 +385,11 @@ ${body}
 
 /** BreadcrumbList JSON-LD. */
 export function breadcrumbSchema(lang, crumbs) {
+  const last = crumbs[crumbs.length - 1];
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': `${routeUrl(last.key, lang)}#breadcrumb`,
     itemListElement: crumbs.map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,

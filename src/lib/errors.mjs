@@ -22,7 +22,7 @@ function head(title, description) {
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=${SITE.assetVersion}">
   <script>
   (function () {
     var supported = ${JSON.stringify(LANGS)};
